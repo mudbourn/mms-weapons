@@ -23,6 +23,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import java.util.Set;
 import org.joml.Quaternionf;
 
 // Draws a thrown Chainlink weapon and the iron chain linking it back to its thrower's hand.
@@ -30,10 +31,15 @@ public class ThrownChainRenderer extends EntityRenderer<ThrownChainEntity, Throw
 
     private static final float LINK_LENGTH = 0.5F;
     private static final float ANCHOR_SCALE = 0.6F;
-    // Centre-to-corner distance of a 1x1 item sprite at ANCHOR_SCALE, pulled in
-    // slightly because the handle's last pixel sits just inside the corner.
+    // Handle tip of a diagonal item sprite, just inside its corner
     private static final double HANDLE_REACH = Math.sqrt(0.5) * ANCHOR_SCALE * 0.9;
+    // Bottom of an upright 3D model's handle, half a block below its centre
+    private static final double POMMEL_REACH = 0.5 * ANCHOR_SCALE;
     private static final Identifier BOUNTIFUL_ANCHOR = Identifier.fromNamespaceAndPath("bountiful-fish", "anchor");
+    // Paladins mace models: shaft along +Y with the head on top and the pommel at the bottom
+    private static final Set<Identifier> UPRIGHT = Set.of(
+        Identifier.fromNamespaceAndPath("mms_weapons", "phoenix_morningstar"),
+        Identifier.fromNamespaceAndPath("mms_weapons", "shadoline_morningstar"));
 
     private final ItemModelResolver itemModels;
     private ItemStack chainStack;
@@ -57,7 +63,9 @@ public class ThrownChainRenderer extends EntityRenderer<ThrownChainEntity, Throw
     public void extractRenderState(ThrownChainEntity entity, State state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         this.itemModels.updateForNonLiving(state.anchor, entity.weaponForRender(), ItemDisplayContext.NONE, entity);
-        state.diagonal = !BuiltInRegistries.ITEM.getKey(entity.weaponForRender().getItem()).equals(BOUNTIFUL_ANCHOR);
+        Identifier id = BuiltInRegistries.ITEM.getKey(entity.weaponForRender().getItem());
+        state.upright = UPRIGHT.contains(id);
+        state.diagonal = !state.upright && !id.equals(BOUNTIFUL_ANCHOR);
         if (this.chainStack == null) {
             this.chainStack = new ItemStack(Items.IRON_CHAIN);
         }
@@ -87,10 +95,7 @@ public class ThrownChainRenderer extends EntityRenderer<ThrownChainEntity, Throw
     }
 
     private void submitChain(State state, PoseStack poseStack, SubmitNodeCollector collector) {
-        // A diagonal weapon points its head away from the hand, so the chain
-        // starts at the handle's tip (the sprite's bottom-left corner) instead
-        // of the sprite centre, which sits at the base of the head.
-        double start = state.diagonal ? HANDLE_REACH : 0.0;
+        double start = state.upright ? POMMEL_REACH : state.diagonal ? HANDLE_REACH : 0.0;
         double length = state.toHand.length() - start;
         if (length <= 0.0) {
             return;
@@ -138,5 +143,6 @@ public class ThrownChainRenderer extends EntityRenderer<ThrownChainEntity, Throw
         final ItemStackRenderState chain = new ItemStackRenderState();
         Vec3 toHand;
         boolean diagonal;
+        boolean upright;
     }
 }
