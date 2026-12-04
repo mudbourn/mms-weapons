@@ -64,6 +64,7 @@ public class MmsWeapons implements ModInitializer {
             info.mudbourn.mmsweapons.spellengine.DownedCasting.register();
             info.mudbourn.mmsweapons.spellengine.SpellRevive.register();
             WeaponSkills.register();
+            info.mudbourn.mmsweapons.spellengine.TomeCasters.register();
         }
 
         if (FabricLoader.getInstance().isModLoaded("paladins")) {

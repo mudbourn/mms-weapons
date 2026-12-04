@@ -1,0 +1,104 @@
+{
+  "values": [
+    {
+      "id": "alexscaves:desolate_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:bronze_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:diamond_dagger",
+      "required": false
+    },
+    {
+      "id": "basicweapons:iron_dagger",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:diamond_hammer",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:diamond_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:iron_hammer",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:iron_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:azurite_sickle",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:azurite_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_sickle",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadoline_sickle",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadoline_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadow_sickle",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadow_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:stellar_stone_sickle",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:stellar_stone_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "paladins:aether_mace",
+      "required": false
+    },
+    {
+      "id": "paladins:ruby_mace",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:diamond_sickle",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:iron_morningstar",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:iron_sickle",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:iron_warhammer",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:ritual_dagger",
+      "required": false
+    }
+  ]
+}

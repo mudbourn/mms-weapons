@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import info.mudbourn.mmsweapons.spellengine.SkillLimits;
+import info.mudbourn.mmsweapons.spellengine.TomeCasters;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.spell_engine.api.spell.Spell;
@@ -14,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.List;
 
-// Resolves a player's usable skills without the off hand and within the skill cap, on both client and server.
 @Mixin(value = SpellContainerSource.class, remap = false)
 public abstract class SpellActivesMixin {
 
@@ -33,10 +33,11 @@ public abstract class SpellActivesMixin {
         Operation<SpellContainerSource.MergeResult> original,
         @Local(argsOnly = true) Player player
     ) {
+        List<SpellContainerSource.SourcedContainer> castable = TomeCasters.withoutLockedBooks(player, sources);
         if (type != Spell.Type.ACTIVE) {
-            return original.call(sources, held, type, world);
+            return original.call(castable, held, type, world);
         }
-        List<SpellContainerSource.SourcedContainer> usable = SkillLimits.withoutOffHand(sources);
+        List<SpellContainerSource.SourcedContainer> usable = SkillLimits.withoutOffHand(castable);
         return SkillLimits.cap(player, usable, original.call(usable, held, type, world));
     }
 }
