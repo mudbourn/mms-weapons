@@ -56,12 +56,12 @@ public final class ShieldRam {
     }
 
     // The shield a player can ram with right now: a main-hand shield, not a blocking weapon, on the ground with no ram
-    // already running. It may be raised or down; a lowered one (even one still cooling down from being lowered or
+    // already running, on the ground or mid-jump. It may be raised or down; a lowered one (even one still cooling down from being lowered or
     // from a block) is put up by the ram.
     public static ItemStack ramShield(Player player) {
         ItemStack shield = player.getMainHandItem();
         boolean otherUse = player.isUsingItem() && player.getUsedItemHand() != InteractionHand.MAIN_HAND;
-        if (shield.isEmpty() || otherUse || !ShieldWeapons.isShield(shield.getItem()) || player.isSpectator() || player.isPassenger() || player.isSwimming() || !player.onGround() || RAMS.containsKey(player.getUUID())) {
+        if (shield.isEmpty() || otherUse || !ShieldWeapons.isShield(shield.getItem()) || player.isSpectator() || player.isPassenger() || player.isSwimming() || RAMS.containsKey(player.getUUID())) {
             return null;
         }
         return shield;
@@ -99,9 +99,9 @@ public final class ShieldRam {
                 hit(player, ram, target);
             }
             if (ram.ticksLeft() <= 1) {
-                // The dash ends here; a ram that connected stops the player dead behind its shield.
+                // The dash ends here; a ram that connected stops the player's forward motion behind its shield.
                 if (!ram.hit().isEmpty()) {
-                    player.setDeltaMovement(Vec3.ZERO);
+                    player.setDeltaMovement(0.0, player.getDeltaMovement().y, 0.0);
                     player.needsSync = true;
                 }
                 RAMS.remove(entry.getKey());

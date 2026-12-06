@@ -79,7 +79,7 @@ public final class ShieldWeapons {
         "aether", "diamond"
     );
 
-    private static boolean isKiteShield(Item item) {
+    public static boolean isKiteShield(Item item) {
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
         return id.getPath().endsWith("_kite_shield")
             && (id.getNamespace().equals("paladins") || id.getNamespace().equals("mms_weapons"));

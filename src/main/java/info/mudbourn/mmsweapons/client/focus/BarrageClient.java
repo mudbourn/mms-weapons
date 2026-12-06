@@ -7,15 +7,16 @@ import info.mudbourn.mmsweapons.focus.FocusSkill;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
 import info.mudbourn.mmsweapons.throwable.sickle.SickleThrowing;
 import net.bettercombat.client.animation.PlayerAttackAnimatable;
-import net.bettercombat.logic.WeaponRegistry;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BlocksAttacks;
 
 // Plays the barrage swings on the local player, and tags each weapon's tooltip with what its skill does.
 public final class BarrageClient {
@@ -52,12 +53,12 @@ public final class BarrageClient {
             return Component.translatable("tooltip.mms_weapons.chain_throw").withStyle(ChatFormatting.GRAY);
         }
         if (info.mudbourn.mmsweapons.focus.Whirlwind.guardWeapon(stack)) {
-            return Component.translatable("tooltip.mms_weapons.blockable").withStyle(ChatFormatting.GRAY).append(" · ")
+            return guardTag(stack).append(" - ")
                 .append(Component.translatable("tooltip.mms_weapons.focus", Component.translatable("spell.mms_weapons.whirlwind.name"), (int) Focus.focus(stack), (int) Focus.MAX_FOCUS)
                     .withStyle(Focus.focused(stack) ? ChatFormatting.DARK_RED : ChatFormatting.GRAY));
         }
-        if (stack.has(DataComponents.BLOCKS_ATTACKS) && WeaponRegistry.getAttributes(stack) != null) {
-            return Component.translatable("tooltip.mms_weapons.blockable").withStyle(ChatFormatting.GRAY);
+        if (stack.has(DataComponents.BLOCKS_ATTACKS)) {
+            return guardTag(stack);
         }
         if (stack.is(MmsThrowables.THROWABLE_WEAPONS) || SickleThrowing.isSickle(stack) || stack.is(Items.TRIDENT) || stack.is(Items.MACE)) {
             return Component.translatable("tooltip.mms_weapons.throwable").withStyle(ChatFormatting.GRAY);
@@ -70,6 +71,16 @@ public final class BarrageClient {
                     .withStyle(Focus.focused(stack) ? ChatFormatting.DARK_RED : ChatFormatting.GRAY);
         }
         return null;
+    }
+
+    private static MutableComponent guardTag(ItemStack stack) {
+        BlocksAttacks guard = stack.get(DataComponents.BLOCKS_ATTACKS);
+
+        boolean whole = guard != null && guard.damageReductions().stream().allMatch(reduction -> reduction.factor() >= 1.0F);
+
+        return Component.translatable("tooltip.mms_weapons.parry").withStyle(ChatFormatting.GRAY).append(" - ")
+            .append(Component.translatable(whole ? "tooltip.mms_weapons.damage_blocking" : "tooltip.mms_weapons.damage_absorbing")
+                .withStyle(ChatFormatting.GRAY));
     }
 
     private static void tick(Minecraft client) {

@@ -6,6 +6,7 @@
   "client": [
     "BlockingCastMixin",
     "SpellHotbarMouseMixin",
-    "HideWeaponSkillsMixin"
+    "HideWeaponSkillsMixin",
+    "SpellCastingTooltipMixin"
   ]
 }

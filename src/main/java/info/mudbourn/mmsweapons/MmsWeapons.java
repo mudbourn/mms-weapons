@@ -47,6 +47,7 @@ public class MmsWeapons implements ModInitializer {
         // Shields as main-hand weapons, and the guard ram.
         ShieldWeapons.register();
         ShieldRam.register();
+        info.mudbourn.mmsweapons.shieldbash.KiteGuard.register();
 
         // Heavy armor in other mods' materials
         HeavyArmors.register();
