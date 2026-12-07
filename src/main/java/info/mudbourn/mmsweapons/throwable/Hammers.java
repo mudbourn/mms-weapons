@@ -95,6 +95,8 @@ public final class Hammers {
                         new AttributeModifier(SLOW_ID.withPath("hulk_knockback"), HULK_KNOCKBACK, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
                 }
                 builder.set(DataComponents.ATTRIBUTE_MODIFIERS, attributes);
+                // Hammers do not strip logs, scrape copper or remove wax.
+                builder.set(DataComponents.BLOCK_TRANSFORMER, null);
             });
             // The hulk hammer throws on a chain; our item model hides it in hand while it's out (see Chainlink).
             context.modify(item -> BuiltInRegistries.ITEM.getKey(item).equals(Identifier.fromNamespaceAndPath("mutantmonsters", "hulk_hammer")),
