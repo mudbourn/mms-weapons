@@ -1,6 +1,7 @@
 package info.mudbourn.mmsweapons.focus;
 
 import info.mudbourn.mmsweapons.MmsSounds;
+import info.mudbourn.mmsweapons.WeaponReach;
 import info.mudbourn.mmsweapons.chainlink.ThrownChainEntity;
 import net.bettercombat.api.WeaponAttributes;
 import net.bettercombat.logic.AnimatedHand;
@@ -46,9 +47,10 @@ public final class Barrage {
     private static final double DASH_LIFT = 0.05;
     // Edge-to-edge spacing the first swing places the player at.
     private static final double ENGAGE_GAP = 3.5;
-    // Every weapon's barrage swings reach the same distance, whatever its own attack range, so the 3.5-block placement
-    // is always in reach: the player's 0.3 half width + 3.5 gap, plus height and lunge slack.
+    // The shortest barrage reach, so the 3.5-block placement is always in reach: the player's 0.3 half width + 3.5
+    // gap, plus height and lunge slack. Longer weapons reach their own range plus the same 1.5 slack.
     private static final double REACH = 4.5;
+    private static final double REACH_SLACK = 1.5;
     private static final double ARC_COS = Math.cos(Math.toRadians(60.0));
     private static final int GUARD_BREAK_HITS = 2;
     private static final float GUARD_BREAK_SECONDS = 5.0F;
@@ -138,7 +140,7 @@ public final class Barrage {
                 animation(weapon, swing),
                 SWING_LENGTH,
                 SWING_UPSWING,
-                (float) REACH,
+                (float) reach(weapon),
                 (int) (SWING_LENGTH * SWING_UPSWING),
                 Packets.SwingParticles.EMPTY);
         for (ServerPlayer viewer : PlayerLookup.tracking(player)) {
@@ -158,7 +160,7 @@ public final class Barrage {
     // Hits everything in front of the player inside their reach, ignoring the brief invulnerability between hits.
     private static void strike(ServerPlayer player, Run run) {
         ServerLevel level = player.level();
-        double reach = REACH;
+        double reach = reach(run.weapon);
         float damage = (float) (player.getAttributeValue(Attributes.ATTACK_DAMAGE) * DAMAGE_SHARE);
         Vec3 eye = player.getEyePosition();
         Vec3 look = player.getLookAngle();
@@ -248,6 +250,10 @@ public final class Barrage {
     }
 
     // One player's barrage in progress: when it started, the weapon, how many swings have played and landed, and blocked hits per target.
+    private static double reach(ItemStack weapon) {
+        return Math.max(REACH, WeaponReach.of(weapon) + REACH_SLACK);
+    }
+
     private static final class Run {
         final long started;
         final ItemStack weapon;

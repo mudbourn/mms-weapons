@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable;
 
+import info.mudbourn.mmsweapons.WeaponReach;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -58,7 +59,7 @@ public final class MaceSmash {
     /**
      * Reach of a slam: it lands SLAM_REACH in front and hits an oval skewed forward around that point, SLAM_LENGTH
      * deep along the look direction and SLAM_WIDTH either side, so it covers from just behind the impact to about
-     * 6.5 blocks ahead.
+     * 6.5 blocks ahead. A hammer with more Better Combat range than 3 scales all three by its range over 3.
      */
     private static final double SLAM_REACH = 3.0;
     private static final double SLAM_LENGTH = 3.5;
@@ -78,9 +79,10 @@ public final class MaceSmash {
         player.swing(InteractionHand.MAIN_HAND, new net.minecraft.world.item.component.SwingAnimation(
                 net.minecraft.world.item.component.SwingAnimation.DEFAULT.type(), 12), true);
 
+        double scale = WeaponReach.scale(weapon);
         Vec3 look = player.getLookAngle().multiply(1.0, 0.0, 1.0);
         look = look.lengthSqr() < 1.0E-4 ? Vec3.ZERO : look.normalize();
-        Vec3 impact = player.position().add(look.scale(SLAM_REACH));
+        Vec3 impact = player.position().add(look.scale(SLAM_REACH * scale));
         level.levelEvent(2013, BlockPos.containing(impact).below(), 750);
         level.playSound(null, impact.x, impact.y, impact.z,
                 fall > SMASH_ATTACK_HEAVY_THRESHOLD ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.MACE_SMASH_GROUND,
@@ -88,18 +90,18 @@ public final class MaceSmash {
 
         float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE)
                 + (float) fallBonus(fall) * Hammers.smashScale(weapon.getItem());
-        AABB area = new AABB(impact, impact).inflate(SLAM_LENGTH, 1.5, SLAM_LENGTH);
+        AABB area = new AABB(impact, impact).inflate(SLAM_LENGTH * scale, 1.5, SLAM_LENGTH * scale);
         Vec3 forward = look;
         double kick = info.mudbourn.mmsweapons.spellengine.WeaponSkills.isHulkHammer(weapon) ? HULK_KNOCKBACK : 1.0;
         List<LivingEntity> hit = level.getEntitiesOfClass(LivingEntity.class, area, nearby ->
                 nearby != player && nearby.isAlive() && !nearby.isSpectator() && !player.isAlliedTo(nearby)
                         && !(nearby instanceof ArmorStand stand && stand.isMarker())
-                        && oval(nearby.position().subtract(impact), forward) <= 1.0);
+                        && oval(nearby.position().subtract(impact), forward, scale) <= 1.0);
         for (LivingEntity target : hit) {
             target.hurtServer(level, player.damageSources().mace(player), damage);
             Vec3 away = target.position().subtract(impact);
             // Strongest at the impact, fading to nothing at the oval's edge.
-            double power = (1.0 - oval(away, forward)) * SMASH_ATTACK_KNOCKBACK_RADIUS * SMASH_ATTACK_KNOCKBACK_POWER * kick
+            double power = (1.0 - oval(away, forward, scale)) * SMASH_ATTACK_KNOCKBACK_RADIUS * SMASH_ATTACK_KNOCKBACK_POWER * kick
                     * (fall > SMASH_ATTACK_HEAVY_THRESHOLD ? 2 : 1)
                     * (1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
             if (power > 0.0 && away.lengthSqr() > 1.0E-4) {
@@ -116,12 +118,13 @@ public final class MaceSmash {
     }
 
     /** Where an offset from the impact sits in the slam's oval: 0 at the centre, 1 on its edge. */
-    private static double oval(Vec3 offset, Vec3 forward) {
+    private static double oval(Vec3 offset, Vec3 forward, double scale) {
+        double width = SLAM_WIDTH * scale;
         double along = offset.x * forward.x + offset.z * forward.z;
         double side = forward == Vec3.ZERO ? Math.sqrt(offset.x * offset.x + offset.z * offset.z)
                 : Math.abs(offset.x * forward.z - offset.z * forward.x);
-        double length = forward == Vec3.ZERO ? SLAM_WIDTH : SLAM_LENGTH;
-        return Math.sqrt((along / length) * (along / length) + (side / SLAM_WIDTH) * (side / SLAM_WIDTH));
+        double length = forward == Vec3.ZERO ? width : SLAM_LENGTH * scale;
+        return Math.sqrt((along / length) * (along / length) + (side / width) * (side / width));
     }
 
     /** The mace's fall-distance curve. */

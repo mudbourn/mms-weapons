@@ -28,7 +28,7 @@
   "spell.mms_weapons.chain_throw.name": "Chain Throw",
   "spell.mms_weapons.chain_throw.description": "Hurl your weapon out on a chain that reels it back in.",
   "spell.mms_weapons.shield_ram.name": "Shield Ram",
-  "spell.mms_weapons.shield_ram.description": "Dash forward behind a raised shield and ram the first thing in your way.",
+  "spell.mms_weapons.shield_ram.description": "While guarding, dash forward behind your shield and ram the first thing in your way. You cannot jump mid-ram.",
   "spell.mms_weapons.empty.name": "",
   "spell.mms_weapons.empty.description": "",
   "item.mms_weapons.heavy_azurite_helmet": "Heavy Azurite Crystal Helmet",

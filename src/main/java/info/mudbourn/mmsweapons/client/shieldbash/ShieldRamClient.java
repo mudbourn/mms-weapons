@@ -14,15 +14,13 @@ public final class ShieldRamClient {
     private ShieldRamClient() {
     }
 
-    // Whether the ram is still holding the local player's guard up, so letting go of right click does not drop it.
+    // Whether the ram is still running for the local player, holding their guard up and their feet down.
     public static boolean holdsGuard() {
         return guardTicks > 0;
     }
 
     public static void register() {
         ClientPlayNetworking.registerGlobalReceiver(ShieldRam.DashPayload.TYPE, (payload, context) -> {
-            // A ram cast with the guard down puts the shield up and holds it there for the dash.
-            ShieldRam.raiseGuard(context.player());
             guardTicks = GUARD_HOLD_TICKS;
             Vec3 direction = Vec3.directionFromRotation(0.0F, context.player().getYRot());
             Vec3 motion = context.player().getDeltaMovement();

@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "info.mudbourn.mmsweapons.mixin.spellengine.SpellEngineMixinGate",
   "mixins": [
+    "MeleeAttackRangeMixin",
+    "SkillRangeCurvedMixin",
     "SpellActivesMixin",
     "SpellContainerEmpowerMixin",
     "SpellPowerEmpowerMixin",

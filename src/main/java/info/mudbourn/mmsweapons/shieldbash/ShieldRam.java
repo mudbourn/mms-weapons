@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.shieldbash;
 
+import info.mudbourn.mmsweapons.WeaponReach;
 import info.mudbourn.mmsweapons.material.VoidCharge;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -37,6 +38,7 @@ public final class ShieldRam {
 
     public static final double RAM_IMPULSE = 1.6;
     private static final int RAM_TICKS = 10;
+    // Scaled up by the shield's Better Combat range over 3, for shields that have one.
     private static final double RAM_REACH = 0.8;
     // How far the shield's front reaches either side of the player, so a ram clears a line of mobs, not just one.
     private static final double RAM_WIDTH = 0.7;
@@ -55,30 +57,17 @@ public final class ShieldRam {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> RAMS.remove(handler.getPlayer().getUUID()));
     }
 
-    // The shield a player can ram with right now: a main-hand shield, not a blocking weapon, on the ground with no ram
-    // already running, on the ground or mid-jump. It may be raised or down; a lowered one (even one still cooling down from being lowered or
-    // from a block) is put up by the ram.
+    // The shield a player can ram with right now: a main-hand shield already raised in guard, with no ram already running.
     public static ItemStack ramShield(Player player) {
         ItemStack shield = player.getMainHandItem();
-        boolean otherUse = player.isUsingItem() && player.getUsedItemHand() != InteractionHand.MAIN_HAND;
-        if (shield.isEmpty() || otherUse || !ShieldWeapons.isShield(shield.getItem()) || player.isSpectator() || player.isPassenger() || player.isSwimming() || RAMS.containsKey(player.getUUID())) {
+        boolean guarding = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND;
+        if (shield.isEmpty() || !guarding || !ShieldWeapons.isShield(shield.getItem()) || player.isSpectator() || player.isPassenger() || player.isSwimming() || RAMS.containsKey(player.getUUID())) {
             return null;
         }
         return shield;
     }
 
-    // Puts the main-hand shield up for a ram cast with the guard down, clearing any cooldown that would stop it rising.
-    public static void raiseGuard(Player player) {
-        if (player.isUsingItem()) {
-            return;
-        }
-        ItemStack shield = player.getMainHandItem();
-        player.getCooldowns().removeCooldown(player.getCooldowns().getCooldownGroup(shield));
-        player.startUsingItem(InteractionHand.MAIN_HAND);
-    }
-
     public static void start(ServerPlayer player, ItemStack shield) {
-        raiseGuard(player);
         Ram ram = new Ram(Vec3.directionFromRotation(0.0F, player.getYRot()), shield.copy(), RAM_TICKS, ConcurrentHashMap.newKeySet());
         player.level().playSound(null, player, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.7F);
         VoidCharge.activate(player, shield, RAM_TICKS + 10);
@@ -118,7 +107,7 @@ public final class ShieldRam {
 
     // Every valid entity in front of the shield that this ram has not hit yet.
     private static List<LivingEntity> targets(ServerPlayer player, Ram ram) {
-        AABB path = player.getBoundingBox().inflate(RAM_WIDTH, 0.0, RAM_WIDTH).expandTowards(ram.direction().scale(RAM_REACH));
+        AABB path = player.getBoundingBox().inflate(RAM_WIDTH, 0.0, RAM_WIDTH).expandTowards(ram.direction().scale(RAM_REACH * WeaponReach.scale(ram.shield())));
         return player.level().getEntitiesOfClass(
             LivingEntity.class,
             path,
