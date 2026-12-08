@@ -25,6 +25,7 @@
     "mms_weapons.downed.mixins.json",
     "mms_weapons.aerial.mixins.json",
     "mms_weapons.aerialcompat.mixins.json",
+    "mms_weapons.enchant.mixins.json",
     {
       "config": "mms_weapons.combatamenities.client.mixins.json",
       "environment": "client"
@@ -75,6 +76,7 @@
         "expanded_weaponry",
         "weaponsexpanded",
         "bountiful-fish",
+        "hurl",
         "mutantmonsters",
         "bettercombat",
         "paladins",

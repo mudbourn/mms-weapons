@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:enchantable/weapon",
+    {
+      "id": "#hurl:enchantable/throwable_weapon",
+      "required": false
+    }
+  ]
+}

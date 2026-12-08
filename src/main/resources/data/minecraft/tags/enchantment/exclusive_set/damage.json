@@ -1,0 +1,13 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "weaponsexpanded:nethers_scourge",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:ends_bane",
+      "required": false
+    }
+  ]
+}
