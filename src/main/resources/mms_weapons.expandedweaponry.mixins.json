@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "info.mudbourn.mmsweapons.mixin.expandedweaponry.ExpandedWeaponryMixinGate",
   "mixins": [
-    "LongbowVelocityMixin"
+    "AbstractArrowAccessor",
+    "CustomBowMixin",
+    "SlingshotHitMixin"
   ],
   "injectors": {
     "defaultRequire": 1

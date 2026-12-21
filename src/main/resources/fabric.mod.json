@@ -43,6 +43,10 @@
       "environment": "client"
     },
     {
+      "config": "mms_weapons.expandedweaponry.client.mixins.json",
+      "environment": "client"
+    },
+    {
       "config": "mms_weapons.focus.client.mixins.json",
       "environment": "client"
     },

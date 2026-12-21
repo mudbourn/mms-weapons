@@ -9,6 +9,7 @@ import info.mudbourn.mmsweapons.material.HeavyArmors;
 import info.mudbourn.mmsweapons.material.MaterialpackTab;
 import info.mudbourn.mmsweapons.shieldbash.ShieldRam;
 import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
+import info.mudbourn.mmsweapons.slingshot.SlingshotShots;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
 import info.mudbourn.mmsweapons.spellengine.SpellEngineBarrage;
 import info.mudbourn.mmsweapons.spellengine.WeaponSkills;
@@ -32,6 +33,8 @@ public class MmsWeapons implements ModInitializer {
         MmsThrowables.register();
 
         Chainlink.register();
+
+        SlingshotShots.register();
 
         Focus.register();
         FocusUses.register();

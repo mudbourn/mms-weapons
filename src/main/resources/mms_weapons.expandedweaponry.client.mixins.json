@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "info.mudbourn.mmsweapons.client.mixin.expandedweaponry",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ArrowRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

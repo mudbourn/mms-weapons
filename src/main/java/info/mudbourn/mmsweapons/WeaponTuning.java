@@ -16,101 +16,42 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 import java.util.Map;
 
-/**
- * Per-item combat tuning that can't be expressed as data.
- *
- * <p>Better Combat's {@code weapon_attributes} files cover reach, hitboxes,
- * animations and sounds, but attack speed and knockback are vanilla item
- * attributes and blocking is a vanilla component — none of which a datapack
- * can change on another mod's item. Fabric's {@code DefaultItemComponentEvents}
- * rewrites the item's default components at load instead, which keeps this to
- * plain API calls with no mixins.
- *
- * <p>Five changes, all requested for MMS:
- * <ul>
- *   <li>Anchor swings on a 2.35-second cooldown, large tuna on 1.8.</li>
- *   <li>Large tuna gets a small knockback bonus over a plain weapon, the anchor a large one.</li>
- *   <li>Basic Weapons glaives, katanas, longswords and greatswords gain shield blocking.</li>
- *   <li>The endersoul hand swings faster than an Expanded Weaponry dagger.</li>
- *   <li>The longbow hits for 12 instead of 8.5.</li>
- * </ul>
- *
- * <p>Attack speed is expressed as attacks per second off a player base of
- * {@value #BASE_ATTACK_SPEED}, so the {@code ADD_VALUE} deltas below read as
- * "this much slower than bare-handed" — {@code -3.45} leaves 0.55 swings a
- * second. Existing attack-speed entries are dropped rather than stacked with,
- * so the result is exact regardless of what the mod shipped; every other
- * modifier the item had (damage in particular) is copied through untouched.
- */
 public final class WeaponTuning {
 
-    /** Player base attack speed, in attacks per second. */
     private static final double BASE_ATTACK_SPEED = 4.0;
 
-    /**
-     * Swing speed for the large tuna, as an {@code ADD_VALUE} delta off the
-     * player's base — 0.55 attacks/sec, or a 1.8-second cooldown.
-     */
     private static final double HEAVY_SWING_ATTACK_SPEED = -3.45;
 
-    /**
-     * Swing speed for the anchor — 0.4255 attacks/sec, or a 2.35-second
-     * cooldown, matching MMS Arsenal's Dragon Slayer and Crucible.
-     */
     private static final double ANCHOR_ATTACK_SPEED = -3.5745;
 
-    /** Knockback bonus on the large tuna. Vanilla weapons sit at 0. */
     private static final double TUNA_KNOCKBACK_BONUS = 0.5;
 
-    /** Knockback bonus on the anchor, so its swings throw victims as hard as they hit. */
     private static final double ANCHOR_KNOCKBACK_BONUS = 1.5;
 
-    /** Player base attack damage, bare-handed. */
     private static final double BASE_ATTACK_DAMAGE = 1.0;
 
     private static final Identifier ANCHOR = Identifier.fromNamespaceAndPath("bountiful-fish", "anchor");
     private static final Identifier LARGE_TUNA = Identifier.fromNamespaceAndPath("bountiful-fish", "large_tuna");
 
-    /**
-     * Tooltip attack damage, replacing whatever the mod shipped. Better
-     * Combat's per-attack multipliers apply on top, and those are tuned in the
-     * matching {@code weapon_attributes} file to land each weapon in its
-     * intended band — 14-17 for the anchor, 9-10 for the tuna.
-     */
     private static final Map<Identifier, Double> ATTACK_DAMAGE = Map.of(
             ANCHOR, 16.0,
             LARGE_TUNA, 10.0);
 
-    /**
-     * The endersoul hand's swing speed, as an {@code ADD_VALUE} delta off the
-     * player's base. Mutant Monsters ships {@code -2.4} (1.6 attacks/sec); MMS
-     * wants it a step quicker than an Expanded Weaponry dagger, which sits at
-     * {@code -1.8} (2.2/sec). Damage is left at the mod's 6.
-     */
     private static final double ENDERSOUL_HAND_ATTACK_SPEED = -1.5;
 
-    /**
-     * Longbow full-draw damage, replacing Kielson's 8.5.
-     *
-     * <p>{@code CustomBow} divides the shooter's {@code RANGED_DAMAGE} by the
-     * bow's projectile velocity and hands the result to
-     * {@code AbstractArrow#setBaseDamage}, which vanilla then multiplies back
-     * out by the arrow's speed. The two cancel, so this number is the damage a
-     * full-draw hit actually deals and is independent of the velocity bump in
-     * {@code LongbowVelocityMixin}.
-     */
     private static final double LONGBOW_RANGED_DAMAGE = 12.0;
+
+    private static final int SLINGSHOT_DURABILITY = 384;
 
     private static final Identifier ENDERSOUL_HAND =
             Identifier.fromNamespaceAndPath("mutantmonsters", "endersoul_hand");
     private static final Identifier LONGBOW =
             Identifier.fromNamespaceAndPath("expanded_weaponry", "longbow");
+    private static final Identifier SLINGSHOT = Identifier.fromNamespaceAndPath(
+        "expanded_weaponry",
+        "slingshot"
+    );
 
-    /**
-     * Kielson's API attribute the longbow's damage rides on. Referenced by id
-     * rather than by class so this stays loadable without Expanded Weaponry;
-     * with the mod absent the item never resolves and none of it runs.
-     */
     private static final Identifier RANGED_DAMAGE_ATTRIBUTE =
             Identifier.fromNamespaceAndPath("kielsonsapi", "ranged_damage");
 
@@ -130,8 +71,6 @@ public final class WeaponTuning {
 
                 Double damage = ATTACK_DAMAGE.get(BuiltInRegistries.ITEM.getKey(item));
 
-                // Attack speed and damage are replaced outright; everything
-                // else the mod shipped is kept.
                 for (ItemAttributeModifiers.Entry entry : currentModifiers(item).modifiers()) {
                     boolean replaced = entry.attribute().equals(Attributes.ATTACK_SPEED)
                             || (damage != null && entry.attribute().equals(Attributes.ATTACK_DAMAGE));
@@ -164,9 +103,6 @@ public final class WeaponTuning {
                 builder.set(DataComponents.ATTRIBUTE_MODIFIERS, rebuilt.build());
             });
 
-            // The endersoul hand keeps its 6 damage and only loses the mod's
-            // sluggish swing. Better Combat handles its reach separately, in
-            // data/mutantmonsters/weapon_attributes/endersoul_hand.json.
             context.modify(item -> is(item, ENDERSOUL_HAND), (builder, item) ->
                     builder.set(DataComponents.ATTRIBUTE_MODIFIERS,
                             replacing(item, Attributes.ATTACK_SPEED,
@@ -174,8 +110,6 @@ public final class WeaponTuning {
                                             AttributeModifier.Operation.ADD_VALUE),
                                     EquipmentSlotGroup.MAINHAND)));
 
-            // Longbow damage. The attribute is looked up rather than imported
-            // so this class stays loadable with Expanded Weaponry absent.
             BuiltInRegistries.ATTRIBUTE.get(RANGED_DAMAGE_ATTRIBUTE).ifPresent(rangedDamage ->
                     context.modify(item -> is(item, LONGBOW), (builder, item) ->
                             builder.set(DataComponents.ATTRIBUTE_MODIFIERS,
@@ -184,7 +118,14 @@ public final class WeaponTuning {
                                                     AttributeModifier.Operation.ADD_VALUE),
                                             EquipmentSlotGroup.HAND))));
 
-            // Glaives, swords and the large tuna block like their material's shield, weakened.
+            context.modify(
+                item -> is(item, SLINGSHOT),
+                (builder, item) -> builder.set(
+                    DataComponents.MAX_DAMAGE,
+                    SLINGSHOT_DURABILITY
+                )
+            );
+
             BlocksAttacks shieldBlocking = Items.SHIELD.components().get(DataComponents.BLOCKS_ATTACKS);
             if (shieldBlocking != null) {
                 context.modify(WeaponTuning::blocksAttacks,
@@ -194,11 +135,6 @@ public final class WeaponTuning {
         });
     }
 
-    /**
-     * The item's modifiers with every entry for {@code attribute} dropped and
-     * {@code replacement} put in their place, so the result is exact no matter
-     * what the mod shipped. Everything else is copied through untouched.
-     */
     private static ItemAttributeModifiers replacing(Item item,
                                                     Holder<Attribute> attribute,
                                                     AttributeModifier replacement,
@@ -218,12 +154,10 @@ public final class WeaponTuning {
         return current == null ? ItemAttributeModifiers.EMPTY : current;
     }
 
-    /** Items given vanilla shield blocking: glaives, katanas, longswords, greatswords and the large tuna. */
     public static boolean blocksAttacks(Item item) {
         return isGlaive(item) || isBlockingSword(item) || is(item, LARGE_TUNA);
     }
 
-    /** Weapons Expanded katanas and longswords, plus Expanded Weaponry greatswords, matched by id suffix. */
     private static boolean isBlockingSword(Item item) {
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
         String path = id.getPath();
@@ -238,10 +172,6 @@ public final class WeaponTuning {
         return is(item, ANCHOR) || is(item, LARGE_TUNA);
     }
 
-    /**
-     * Basic Weapons registers a glaive per material, so match on the id suffix
-     * rather than naming all nine.
-     */
     private static boolean isGlaive(Item item) {
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
         return "basicweapons".equals(id.getNamespace()) && id.getPath().endsWith("_glaive");
