@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.shieldbash;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.WeaponReach;
 import info.mudbourn.mmsweapons.material.VoidCharge;
 import io.netty.buffer.ByteBuf;
@@ -33,14 +34,11 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-// The shield ram skill: a short dash that ploughs through a crowd, hitting every valid entity in its path once.
 public final class ShieldRam {
 
     public static final double RAM_IMPULSE = 1.6;
     private static final int RAM_TICKS = 10;
-    // Scaled up by the shield's Better Combat range over 3, for shields that have one.
     private static final double RAM_REACH = 0.8;
-    // How far the shield's front reaches either side of the player, so a ram clears a line of mobs, not just one.
     private static final double RAM_WIDTH = 0.7;
     private static final double RAM_KNOCKBACK = 1.6;
     private static final double RAM_LIFT = 0.35;
@@ -57,7 +55,6 @@ public final class ShieldRam {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> RAMS.remove(handler.getPlayer().getUUID()));
     }
 
-    // The shield a player can ram with right now: a main-hand shield already raised in guard, with no ram already running.
     public static ItemStack ramShield(Player player) {
         ItemStack shield = player.getMainHandItem();
         boolean guarding = player.isUsingItem() && player.getUsedItemHand() == InteractionHand.MAIN_HAND;
@@ -88,7 +85,6 @@ public final class ShieldRam {
                 hit(player, ram, target);
             }
             if (ram.ticksLeft() <= 1) {
-                // The dash ends here; a ram that connected stops the player's forward motion behind its shield.
                 if (!ram.hit().isEmpty()) {
                     player.setDeltaMovement(0.0, player.getDeltaMovement().y, 0.0);
                     player.needsSync = true;
@@ -100,12 +96,10 @@ public final class ShieldRam {
         }
     }
 
-    // Whether this entity is a player mid-ram.
     public static boolean isRamming(LivingEntity entity) {
         return RAMS.containsKey(entity.getUUID());
     }
 
-    // Every valid entity in front of the shield that this ram has not hit yet.
     private static List<LivingEntity> targets(ServerPlayer player, Ram ram) {
         AABB path = player.getBoundingBox().inflate(RAM_WIDTH, 0.0, RAM_WIDTH).expandTowards(ram.direction().scale(RAM_REACH * WeaponReach.scale(ram.shield())));
         return player.level().getEntitiesOfClass(
@@ -119,6 +113,9 @@ public final class ShieldRam {
 
     private static void hit(ServerPlayer player, Ram ram, LivingEntity target) {
         ram.hit().add(target.getUUID());
+
+        WeaponAdvancements.SHIELD_RAM.grant(player);
+
         ServerLevel level = player.level();
         DamageSource source = level.damageSources().playerAttack(player);
         float damage = EnchantmentHelper.modifyDamage(level, ram.shield(), target, source, bashDamage(player, ram.shield()));
@@ -131,7 +128,6 @@ public final class ShieldRam {
         level.playSound(null, target, SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
     }
 
-    // The shield's attack damage as if held in the main hand, before enchantment damage effects such as might.
     private static float bashDamage(ServerPlayer player, ItemStack shield) {
         AttributeInstance damage = new AttributeInstance(Attributes.ATTACK_DAMAGE, instance -> {
         });
@@ -147,7 +143,6 @@ public final class ShieldRam {
     private record Ram(Vec3 direction, ItemStack shield, int ticksLeft, Set<UUID> hit) {
     }
 
-    // Server to client: the caster's own ram started, so the local player dashes.
     public record DashPayload() implements CustomPacketPayload {
         public static final Type<DashPayload> TYPE = new Type<>(Identifier.fromNamespaceAndPath("mms_weapons", "shield_ram"));
         public static final StreamCodec<ByteBuf, DashPayload> CODEC = StreamCodec.unit(new DashPayload());

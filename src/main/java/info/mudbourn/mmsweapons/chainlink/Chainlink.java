@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.chainlink;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import com.mojang.serialization.Codec;
 import info.mudbourn.mmsweapons.material.NebuliteFuel;
 import info.mudbourn.mmsweapons.material.VoidCharge;
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-// The chain throw of the Bountiful Fish anchor, the hulk hammer and the morningstars: the weapon flies out on a chain that reels back in.
 public final class Chainlink {
 
     public static final int MAX_FLIGHT_COOLDOWN = 200;
@@ -35,7 +35,6 @@ public final class Chainlink {
             Identifier.fromNamespaceAndPath("weaponsexpanded", "netherite_morningstar"),
             Identifier.fromNamespaceAndPath("mms_weapons", "phoenix_morningstar"));
 
-    // Set while this stack is out on its chain.
     public static final DataComponentType<Boolean> CHAIN_OUT = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             Identifier.fromNamespaceAndPath("mms_weapons", "chain_out"),
@@ -56,11 +55,9 @@ public final class Chainlink {
     private Chainlink() {
     }
 
-    // Called from the mod initializer to force the registrations above to load.
     public static void register() {
     }
 
-    // Whether this stack throws on a chain: the Bountiful Fish anchor, a chain morningstar or the hulk hammer.
     public static boolean throwable(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -69,27 +66,22 @@ public final class Chainlink {
         return id.equals(BOUNTIFUL_ANCHOR) || MORNINGSTARS.contains(id) || id.equals(HULK_HAMMER);
     }
 
-    // The shadoline morningstar keeps the focus barrage alongside its chain throw; the anchor does not.
     public static boolean keepsBarrage(ItemStack stack) {
         return fueled(stack);
     }
 
-    // The heavy chain weapons, the anchor and the hulk hammer, ground slam where they land on the floor.
     public static boolean slams(ItemStack stack) {
         return throwable(stack) && !MORNINGSTARS.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }
 
-    // Whether this stack spends Nebulite fuel on the throw.
     private static boolean fueled(ItemStack stack) {
         return BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(SHADOLINE_MORNINGSTAR);
     }
 
-    // Whether this stack is out on its chain.
     public static boolean out(ItemStack stack) {
         return stack.getOrDefault(CHAIN_OUT, false);
     }
 
-    // Whether this stack can be thrown now: not already out, off cooldown, fuelled, and it survives the durability cost.
     public static boolean canThrow(Player player, ItemStack stack) {
         if (!throwable(stack) || out(stack) || player.getCooldowns().isOnCooldown(stack) || stack.nextDamageWillBreak()) {
             return false;
@@ -97,8 +89,6 @@ public final class Chainlink {
         return !fueled(stack) || NebuliteFuel.canSpend(stack, player) && wearsShadoline(player);
     }
 
-    // Whether the shadoline morningstar's chain throw is offered to this player: always for the other chain weapons,
-    // and for the morningstar only in a full set of shadoline armor, Enderscape's or our heavy one (mixed per slot).
     public static boolean offered(Player player, ItemStack stack) {
         return !fueled(stack) || wearsShadoline(player);
     }
@@ -120,14 +110,12 @@ public final class Chainlink {
         return true;
     }
 
-    // Clears the out flag once the cooldown has run out, in case the weapon never made it back.
     public static void tick(ItemStack stack, Entity holder) {
         if (out(stack) && holder instanceof Player player && !player.getCooldowns().isOnCooldown(stack)) {
             stack.remove(CHAIN_OUT);
         }
     }
 
-    // Hurls the held weapon out on its chain at full charge.
     public static void throwChain(ServerPlayer player, ItemStack stack) {
         ServerLevel level = player.level();
         if (fueled(stack)) {
@@ -144,7 +132,12 @@ public final class Chainlink {
                 SoundSource.PLAYERS,
                 1.0F,
                 0.6F);
-        stack.set(CHAIN_OUT, true);
+        WeaponAdvancements.CHAINLINK.grant(player);
+
+        stack.set(
+            CHAIN_OUT,
+            true
+        );
         player.getCooldowns().addCooldown(stack, MAX_FLIGHT_COOLDOWN);
         stack.hurtAndBreak(1, player, InteractionHand.MAIN_HAND);
     }

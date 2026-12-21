@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.focus;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
 import net.bettercombat.api.WeaponAttributes;
@@ -27,8 +28,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-// The focus skill of weapons that block (glaives, katanas, longswords, greatswords): a spinning swing that hits
-// all around the player in three heavy waves at double the weapon's reach. Slower and harder hitting than the barrage.
 public final class Whirlwind {
 
     public static final int WAVES = 3;
@@ -52,7 +51,6 @@ public final class Whirlwind {
         ServerTickEvents.END_SERVER_TICK.register(Whirlwind::tick);
     }
 
-    // Whether damage with this stack builds focus for the whirlwind: a Better Combat weapon that blocks without being a shield.
     public static boolean guardWeapon(ItemStack stack) {
         return !stack.isEmpty() && WeaponRegistry.getAttributes(stack) != null && ShieldWeapons.isBlockingWeapon(stack.getItem());
     }
@@ -61,7 +59,6 @@ public final class Whirlwind {
         local = spin;
     }
 
-    // Starts a whirlwind with a full-focus weapon. Called on both sides from the skill cast.
     public static void start(Player player, ItemStack stack) {
         if (!(player.level() instanceof ServerLevel level)) {
             local.accept(player);
@@ -69,13 +66,18 @@ public final class Whirlwind {
         }
         stack.set(Focus.FOCUS, 0.0F);
         RUNS.put(player.getUUID(), new Run(level.getGameTime(), stack));
-        // Steps up one-block gaps while spinning, as the barrage does.
         if (player instanceof ServerPlayer server) {
-            DashStep.boost(server, (WAVES - 1) * WAVE_GAP_TICKS + (int) SWING_LENGTH + 10);
+            DashStep.boost(
+                server,
+                (WAVES - 1) * WAVE_GAP_TICKS + (int) SWING_LENGTH + 10
+            );
+
+            FocusUses.used(server);
+
+            WeaponAdvancements.WHIRLWIND.grant(server);
         }
     }
 
-    // Double the weapon's own Better Combat reach.
     public static double reach(ItemStack stack) {
         WeaponAttributes attributes = WeaponRegistry.getAttributes(stack);
         double range = attributes != null && attributes.attackRange() > 0.0 ? attributes.attackRange() : DEFAULT_RANGE;
@@ -127,7 +129,6 @@ public final class Whirlwind {
         player.level().playSound(null, player.blockPosition(), MmsSounds.BARRAGE_SWING, SoundSource.PLAYERS, 1.2F, 0.7F + wave * 0.05F);
     }
 
-    // Hits every living thing in a full circle around the player within the doubled reach.
     private static void strike(ServerPlayer player, ItemStack weapon) {
         ServerLevel level = player.level();
         double reach = reach(weapon);

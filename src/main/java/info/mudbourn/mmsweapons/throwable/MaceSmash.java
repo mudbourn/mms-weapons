@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.WeaponReach;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -26,22 +27,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * The mace's falling smash attack, lent to tagged weapons.
- *
- * <p>This exists because of Density. Breach and Wind Burst are generic — an
- * armour-effectiveness modifier and a post-attack effect, both of which fire for
- * any weapon whose {@code supported_items} tag accepts the enchantment. Density
- * is not: it only writes {@code smash_damage_per_fallen_block}, a component that
- * nothing anywhere reads except the mace's own smash calculation. Tagging a
- * hammer as mace-enchantable without this would let players spend levels on a
- * enchantment that does exactly nothing.
- *
- * <p>The numbers are vanilla's, unchanged: the same 1.5-block threshold, the
- * same three-segment damage curve, the same 3.5-block knockback burst. A hammer
- * that smashes for less than a mace would be its own balance question; matching
- * is the one choice that needs no justification beyond "it is the mace attack".
- */
 public final class MaceSmash {
 
     private MaceSmash() {
@@ -56,26 +41,14 @@ public final class MaceSmash {
         return item.builtInRegistryHolder().is(MmsThrowables.MACE_SMASH_WEAPONS);
     }
 
-    /**
-     * Reach of a slam: it lands SLAM_REACH in front and hits an oval skewed forward around that point, SLAM_LENGTH
-     * deep along the look direction and SLAM_WIDTH either side, so it covers from just behind the impact to about
-     * 6.5 blocks ahead. A hammer with more Better Combat range than 3 scales all three by its range over 3.
-     */
     private static final double SLAM_REACH = 3.0;
     private static final double SLAM_LENGTH = 3.5;
     private static final double SLAM_WIDTH = 2.5;
-    /** The hulk hammer throws what it slams twice as far. */
     private static final double HULK_KNOCKBACK = 2.0;
 
-    /**
-     * The heavy hammers' Slam: the holder swings the hammer down into the ground in front of them and it lands as a
-     * smash from {@code fall} blocks, hitting everything around the impact for the weapon's hit plus that smash
-     * bonus (scaled by weight), with the mace's ground burst, sound and knockback.
-     */
     public static void slam(ServerPlayer player, float fall) {
         ServerLevel level = player.level();
         ItemStack weapon = player.getMainHandItem();
-        // A slow, full swing, so the hammer visibly comes down.
         player.swing(InteractionHand.MAIN_HAND, new net.minecraft.world.item.component.SwingAnimation(
                 net.minecraft.world.item.component.SwingAnimation.DEFAULT.type(), 12), true);
 
@@ -100,7 +73,6 @@ public final class MaceSmash {
         for (LivingEntity target : hit) {
             target.hurtServer(level, player.damageSources().mace(player), damage);
             Vec3 away = target.position().subtract(impact);
-            // Strongest at the impact, fading to nothing at the oval's edge.
             double power = (1.0 - oval(away, forward, scale)) * SMASH_ATTACK_KNOCKBACK_RADIUS * SMASH_ATTACK_KNOCKBACK_POWER * kick
                     * (fall > SMASH_ATTACK_HEAVY_THRESHOLD ? 2 : 1)
                     * (1.0 - target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
@@ -117,7 +89,6 @@ public final class MaceSmash {
         }
     }
 
-    /** Where an offset from the impact sits in the slam's oval: 0 at the centre, 1 on its edge. */
     private static double oval(Vec3 offset, Vec3 forward, double scale) {
         double width = SLAM_WIDTH * scale;
         double along = offset.x * forward.x + offset.z * forward.z;
@@ -127,7 +98,6 @@ public final class MaceSmash {
         return Math.sqrt((along / length) * (along / length) + (side / width) * (side / width));
     }
 
-    /** The mace's fall-distance curve. */
     private static double fallBonus(double fall) {
         if (fall <= 3.0) {
             return 4.0 * fall;
@@ -146,12 +116,10 @@ public final class MaceSmash {
         return attacker.fallDistance > SMASH_ATTACK_FALL_THRESHOLD && !attacker.isFallFlying();
     }
 
-    /** Ends a smash: the fall resets. */
     public static void spend(LivingEntity attacker) {
         attacker.resetFallDistance();
     }
 
-    /** Mirrors {@code MaceItem.hurtEnemy}: kill the attacker's fall, make noise, shove the crowd. */
     public static void hurtEnemy(LivingEntity target, LivingEntity attacker) {
         if (!canSmashAttack(attacker)) {
             return;
@@ -160,6 +128,8 @@ public final class MaceSmash {
         ServerLevel serverLevel = (ServerLevel) attacker.level();
         attacker.setDeltaMovement(attacker.getDeltaMovement().with(Direction.Axis.Y, 0.01F));
         if (attacker instanceof ServerPlayer serverPlayer) {
+            WeaponAdvancements.MACE_SMASH.grant(serverPlayer);
+
             serverPlayer.currentImpulseImpactPos = impactPosition(serverPlayer);
             serverPlayer.setIgnoreFallDamageFromCurrentImpulse(true, serverPlayer.currentImpulseImpactPos);
             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
@@ -191,11 +161,6 @@ public final class MaceSmash {
                 : player.position();
     }
 
-    /**
-     * The fall-distance damage curve. Density multiplies the fall distance,
-     * which is why {@code modifyFallBasedDamage} is scaled by it rather than
-     * simply added.
-     */
     public static float attackDamageBonus(Entity target, DamageSource source) {
         if (!(source.getDirectEntity() instanceof LivingEntity attacker) || !canSmashAttack(attacker)) {
             return 0.0F;

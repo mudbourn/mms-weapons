@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.spellengine;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.downed.Downed;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -14,10 +15,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
-// A healing spell that lands on a downed player starts a revive that takes half as long as AbsolutRevive's crouch rescue and brings them back with more health.
 public final class SpellRevive {
 
-    // AbsolutRevive's crouch rescue takes 160 ticks and leaves 8 health.
     private static final int REVIVE_TICKS = 80;
     private static final float REVIVE_HEALTH = 14.0F;
     private static final double MAX_DISTANCE_SQR = 16.0 * 16.0;
@@ -60,6 +59,10 @@ public final class SpellRevive {
             }
             it.remove();
             if (Downed.revive(target)) {
+                WeaponAdvancements.HEALED_UP.grant(target);
+
+                WeaponAdvancements.REVIVE_TEAMMATE.grant(caster);
+
                 target.setHealth(Math.min(REVIVE_HEALTH, target.getMaxHealth()));
                 caster.sendOverlayMessage(Component.translatable("mms_weapons.spell_revive.done", target.getDisplayName()).withStyle(ChatFormatting.GREEN));
                 target.sendOverlayMessage(Component.translatable("mms_weapons.spell_revive.received", caster.getDisplayName()).withStyle(ChatFormatting.GREEN));

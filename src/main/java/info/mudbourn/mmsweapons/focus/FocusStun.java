@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.focus;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,16 +24,12 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
-// The focus skill: a full focus bar unleashed as a shockwave that stuns every enemy within 7 blocks for as long as
-// the weapon takes to swing three times, and takes a quarter of each non-boss's maximum health.
 public final class FocusStun {
 
     private static final double RADIUS = 7.0;
     private static final int STUN_SWINGS = 3;
     private static final float HEALTH_SHARE = 0.25F;
 
-    // Bosses are stunned but take no share of their health: anything tagged c:bosses, or with 200+ max health
-    // (Aerial Hell's bosses aren't tagged; its strongest regular mobs top out at 150).
     private static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
     private static final float BOSS_HEALTH = 200.0F;
 
@@ -43,7 +40,15 @@ public final class FocusStun {
 
     public static void unleash(ServerPlayer player, ItemStack stack) {
         ServerLevel level = player.level();
-        stack.set(Focus.FOCUS, 0.0F);
+        stack.set(
+            Focus.FOCUS,
+            0.0F
+        );
+
+        FocusUses.used(player);
+
+        WeaponAdvancements.SHOCKWAVE.grant(player);
+
         player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WARDEN_SONIC_BOOM, player.getSoundSource(), 0.8F, 1.2F);
@@ -57,7 +62,6 @@ public final class FocusStun {
         AABB area = player.getBoundingBox().inflate(RADIUS);
         List<LivingEntity> enemies = level.getEntitiesOfClass(LivingEntity.class, area,
             target -> target.isAlive() && target.distanceToSqr(player) <= RADIUS * RADIUS && isEnemy(player, target));
-        // Swings a second come from the held weapon's attack speed; the stun lasts three of them.
         double swingsPerSecond = Math.max(0.1, player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED));
         int stunTicks = (int) Math.ceil(STUN_SWINGS * 20.0 / swingsPerSecond);
         Holder<MobEffect> stun = BuiltInRegistries.MOB_EFFECT.get(STUN).<Holder<MobEffect>>map(h -> h).orElse(MobEffects.SLOWNESS);
@@ -71,7 +75,6 @@ public final class FocusStun {
         });
     }
 
-    // Hostile mobs, and any mob currently targeting the player. Players, pets and allies are left alone.
     private static boolean isEnemy(ServerPlayer player, LivingEntity target) {
         if (target == player || target instanceof Player || player.isAlliedTo(target)) {
             return false;

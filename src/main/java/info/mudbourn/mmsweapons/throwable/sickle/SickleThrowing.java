@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable.sickle;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.material.VoidCharge;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 
-// Throwing for any sickle, from any mod whose item id ends in "_sickle".
 public final class SickleThrowing {
 
     private static final float THROW_SPEED = 2.0F;
@@ -23,7 +23,6 @@ public final class SickleThrowing {
         return !stack.isEmpty() && BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("_sickle");
     }
 
-    // Whether this stack is a sickle that is ready to throw.
     public static boolean canThrow(Player player, ItemStack stack) {
         return isSickle(stack) && !player.getCooldowns().isOnCooldown(stack);
     }
@@ -46,6 +45,9 @@ public final class SickleThrowing {
             stack.shrink(1);
         }
         level.addFreshEntity(sickle);
+
+        WeaponAdvancements.THROW_SICKLE.grant(player);
+
         level.playSound(
             null,
             sickle,

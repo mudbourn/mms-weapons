@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.focus;
 
+import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponReach;
 import info.mudbourn.mmsweapons.chainlink.ThrownChainEntity;
@@ -34,7 +35,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-// The focus barrage skill: three quick dashing swings at 70% of the weapon's damage, breaking the guard of a shield held through two of them.
 public final class Barrage {
 
     public static final int SWINGS = 3;
@@ -45,17 +45,13 @@ public final class Barrage {
     private static final double DAMAGE_SHARE = 0.7;
     private static final double DASH_SPEED = 0.75;
     private static final double DASH_LIFT = 0.05;
-    // Edge-to-edge spacing the first swing places the player at.
     private static final double ENGAGE_GAP = 3.5;
-    // The shortest barrage reach, so the 3.5-block placement is always in reach: the player's 0.3 half width + 3.5
-    // gap, plus height and lunge slack. Longer weapons reach their own range plus the same 1.5 slack.
     private static final double REACH = 4.5;
     private static final double REACH_SLACK = 1.5;
     private static final double ARC_COS = Math.cos(Math.toRadians(60.0));
     private static final int GUARD_BREAK_HITS = 2;
     private static final float GUARD_BREAK_SECONDS = 5.0F;
 
-    // Ticks after a weapon or shield parries a barrage swing in which raising it again blocks at once, with no wind-up.
     private static final int PARRY_WINDOW_TICKS = 20;
 
     private static final Map<UUID, Run> RUNS = new HashMap<>();
@@ -71,12 +67,10 @@ public final class Barrage {
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, base, taken, blocked) -> interruptThrow(entity, source.getDirectEntity()));
     }
 
-    // Plays the swings on the local player, who gets no Better Combat packet for their own attack.
     public static void setLocalBarrage(Consumer<Player> barrage) {
         localBarrage = barrage;
     }
 
-    // Starts a barrage with a full-focus weapon. Called on both sides from the skill cast.
     public static void start(Player player, ItemStack stack) {
         if (!(player.level() instanceof ServerLevel level)) {
             localBarrage.accept(player);
@@ -84,22 +78,26 @@ public final class Barrage {
         }
         stack.set(Focus.FOCUS, 0.0F);
         Run run = new Run(level.getGameTime(), stack);
-        // Only the opening swing is placed; the later swings keep their own lunges.
         run.placed = player instanceof ServerPlayer server && Engage.snap(server, ENGAGE_GAP);
         RUNS.put(player.getUUID(), run);
         if (player instanceof ServerPlayer server) {
-            DashStep.boost(server, SWINGS * SWING_GAP_TICKS + 10);
+            DashStep.boost(
+                server,
+                SWINGS * SWING_GAP_TICKS + 10
+            );
+
+            FocusUses.used(server);
+
+            WeaponAdvancements.BARRAGE.grant(server);
         }
         info.mudbourn.mmsweapons.material.VoidCharge.activate(player, stack, SWINGS * SWING_GAP_TICKS + 20);
     }
 
-    // The Better Combat hand a weapon swings with.
     public static AnimatedHand hand(ItemStack stack) {
         WeaponAttributes attributes = WeaponRegistry.getAttributes(stack);
         return AnimatedHand.from(false, attributes != null && attributes.isTwoHanded());
     }
 
-    // The animation for one swing of the barrage, cycling through the weapon's own combo.
     public static String animation(ItemStack stack, int swing) {
         WeaponAttributes attributes = WeaponRegistry.getAttributes(stack);
         if (attributes == null || attributes.attacks().length == 0) {
@@ -147,7 +145,6 @@ public final class Barrage {
             ServerPlayNetworking.send(viewer, packet);
         }
         player.level().playSound(null, player.blockPosition(), MmsSounds.BARRAGE_SWING, SoundSource.PLAYERS, 1.0F, 1.0F + swing * 0.1F);
-        // Each swing lunges the player forward along where they face, unless the opening swing already placed them.
         Vec3 look = player.getLookAngle();
         Vec3 flat = new Vec3(look.x, 0.0, look.z);
         if (!placed && flat.lengthSqr() > 1.0E-4) {
@@ -157,7 +154,6 @@ public final class Barrage {
         }
     }
 
-    // Hits everything in front of the player inside their reach, ignoring the brief invulnerability between hits.
     private static void strike(ServerPlayer player, Run run) {
         ServerLevel level = player.level();
         double reach = reach(run.weapon);
@@ -177,7 +173,6 @@ public final class Barrage {
                 target.damageCooldownTime = 0;
                 target.hurtServer(level, player.damageSources().playerAttack(player), damage);
                 if (blocking) {
-                    // Any blocking item parries: weapons that block and shields alike.
                     if (guard != null) {
                         PARRIED.put(target.getUUID(), level.getGameTime() + PARRY_WINDOW_TICKS);
                     }
@@ -189,12 +184,10 @@ public final class Barrage {
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, front.x, front.y - 0.3, front.z, 1, 0.0, 0.0, 0.0, 0.0);
     }
 
-    // Whether this entity is swinging a focus barrage, during which it takes no knockback.
     public static boolean knockbackImmune(Entity entity) {
         return entity instanceof Player player && (RUNS.containsKey(player.getUUID()) || Whirlwind.active(player));
     }
 
-    // Whether this entity parried a barrage swing with a weapon or shield recently enough to block again at once.
     public static boolean inParryWindow(LivingEntity entity) {
         Long until = PARRIED.get(entity.getUUID());
         if (until == null) {
@@ -207,7 +200,6 @@ public final class Barrage {
         return true;
     }
 
-    // Counts swings blocked in one unbroken hold. Letting go and raising the shield again starts the count over.
     private static void trackGuard(ServerLevel level, Run run, LivingEntity target) {
         long now = level.getGameTime();
         int held = target.getTicksUsingItem();
@@ -234,7 +226,6 @@ public final class Barrage {
         }
     }
 
-    // A hit from a thrown weapon or an arrow knocks a charging throw out of the thrower's hands.
     private static void interruptThrow(LivingEntity target, Entity direct) {
         if (!(direct instanceof AbstractArrow) && !(direct instanceof ThrownChainEntity)) {
             return;
@@ -249,7 +240,6 @@ public final class Barrage {
         }
     }
 
-    // One player's barrage in progress: when it started, the weapon, how many swings have played and landed, and blocked hits per target.
     private static double reach(ItemStack weapon) {
         return Math.max(REACH, WeaponReach.of(weapon) + REACH_SLACK);
     }
@@ -268,7 +258,6 @@ public final class Barrage {
         }
     }
 
-    // The last blocked swing on a target: the tick it landed, how long the shield had been held then, and the blocked count.
     private record Guard(long at, int heldAt, int hits) {
     }
 }
