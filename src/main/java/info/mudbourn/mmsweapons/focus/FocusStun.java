@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.focus;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -8,7 +9,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,7 +51,16 @@ public final class FocusStun {
 
         player.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
 
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.WARDEN_SONIC_BOOM, player.getSoundSource(), 0.8F, 1.2F);
+        level.playSound(
+            null,
+            player.getX(),
+            player.getY(),
+            player.getZ(),
+            MmsSounds.FOCUS_STUN,
+            player.getSoundSource(),
+            0.8F,
+            1.2F
+        );
         level.sendParticles(ParticleTypes.SONIC_BOOM, player.getX(), player.getY() + 1.0, player.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
         for (int i = 0; i < 48; i++) {
             double angle = i * Math.PI * 2.0 / 48.0;

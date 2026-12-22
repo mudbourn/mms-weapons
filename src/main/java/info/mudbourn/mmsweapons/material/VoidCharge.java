@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.material;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
@@ -90,7 +91,14 @@ public final class VoidCharge {
             return;
         }
         CHARGES.put(user.getUUID(), new Charge(level.getGameTime() + ticks, new HashSet<>()));
-        level.playSound(null, user, SoundEvents.ENDERMAN_AMBIENT, SoundSource.PLAYERS, 0.4F, 1.6F);
+        level.playSound(
+            null,
+            user,
+            MmsSounds.VOID_CHARGE,
+            SoundSource.PLAYERS,
+            0.4F,
+            1.6F
+        );
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, user.getX(), user.getY(0.6), user.getZ(), 20, 0.3, 0.4, 0.3, 0.05);
     }
 
@@ -143,7 +151,16 @@ public final class VoidCharge {
         target.teleportTo(dest.x, dest.y, dest.z);
         target.setDeltaMovement(Vec3.ZERO);
         target.needsSync = true;
-        level.playSound(null, dest.x, dest.y, dest.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8F, 1.2F);
+        level.playSound(
+            null,
+            dest.x,
+            dest.y,
+            dest.z,
+            MmsSounds.VOID_SNATCH,
+            SoundSource.PLAYERS,
+            0.8F,
+            1.2F
+        );
     }
 
     private static void onDeath(LivingEntity dead, DamageSource source) {

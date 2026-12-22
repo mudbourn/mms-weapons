@@ -52,17 +52,30 @@ public final class MmsSounds {
 
     private MmsSounds() {}
 
-    /** The focus barrage's sword cut, played once per swing. */
     public static final Identifier BARRAGE_SWING_ID =
             Identifier.fromNamespaceAndPath("mms_weapons", "barrage_swing");
 
     public static final SoundEvent BARRAGE_SWING = SoundEvent.createVariableRangeEvent(BARRAGE_SWING_ID);
 
-    // The focus barrage's wind-up, the same charge the Dragon Slayer and Odachi use.
     public static final Identifier FOCUS_CHARGE_ID =
             Identifier.fromNamespaceAndPath("mms_weapons", "focus_charge");
 
     public static final SoundEvent FOCUS_CHARGE = SoundEvent.createVariableRangeEvent(FOCUS_CHARGE_ID);
+
+    public static final Identifier FOCUS_STUN_ID =
+            Identifier.fromNamespaceAndPath("mms_weapons", "focus_stun");
+
+    public static final SoundEvent FOCUS_STUN = SoundEvent.createVariableRangeEvent(FOCUS_STUN_ID);
+
+    public static final Identifier VOID_CHARGE_ID =
+            Identifier.fromNamespaceAndPath("mms_weapons", "void_charge");
+
+    public static final SoundEvent VOID_CHARGE = SoundEvent.createVariableRangeEvent(VOID_CHARGE_ID);
+
+    public static final Identifier VOID_SNATCH_ID =
+            Identifier.fromNamespaceAndPath("mms_weapons", "void_snatch");
+
+    public static final SoundEvent VOID_SNATCH = SoundEvent.createVariableRangeEvent(VOID_SNATCH_ID);
 
     public static void register() {
         Registry.register(BuiltInRegistries.SOUND_EVENT, FOCUS_CHARGE_ID, FOCUS_CHARGE);
@@ -71,5 +84,8 @@ public final class MmsSounds {
         Registry.register(BuiltInRegistries.SOUND_EVENT, SWING_LEFT_ID, SWING_LEFT);
         Registry.register(BuiltInRegistries.SOUND_EVENT, SWING_RIGHT_ID, SWING_RIGHT);
         Registry.register(BuiltInRegistries.SOUND_EVENT, SLAM_ID, SLAM);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, FOCUS_STUN_ID, FOCUS_STUN);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VOID_CHARGE_ID, VOID_CHARGE);
+        Registry.register(BuiltInRegistries.SOUND_EVENT, VOID_SNATCH_ID, VOID_SNATCH);
     }
 }

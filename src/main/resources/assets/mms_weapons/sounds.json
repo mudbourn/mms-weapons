@@ -43,5 +43,35 @@
     "sounds": [
       "mms_weapons:focus_charge"
     ]
+  },
+  "focus_stun": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.focus_stun",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "void_charge": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.void_charge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "void_snatch": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.void_snatch",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event"
+      }
+    ]
   }
 }
