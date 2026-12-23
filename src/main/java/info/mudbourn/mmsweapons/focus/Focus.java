@@ -1,6 +1,7 @@
 package info.mudbourn.mmsweapons.focus;
 
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
+import info.mudbourn.mmsweapons.jousting.Jousting;
 
 import com.mojang.serialization.Codec;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
@@ -161,7 +162,6 @@ public final class Focus {
         return focused(stack) && builds(stack);
     }
 
-    // A Better Combat weapon with no right click of its own: it does not block, eat, equip, throw, or override use.
     public static boolean eligible(ItemStack stack) {
         if (stack.isEmpty() || WeaponRegistry.getAttributes(stack) == null) {
             return false;
@@ -175,9 +175,7 @@ public final class Focus {
         if (stack.is(MmsThrowables.THROWABLE_WEAPONS) || SickleThrowing.isSickle(stack) || stack.is(Items.TRIDENT) || stack.is(Items.MACE)) {
             return false;
         }
-        // Spears have their own charged attack, vanilla's through the kinetic component and modded ones by name. A
-        // piercing component alone is a left-click jab (Weapons Expanded's halberd pierce mode), which leaves the skill free.
-        if (stack.has(DataComponents.KINETIC_WEAPON)
+        if ((stack.has(DataComponents.KINETIC_WEAPON) && !Jousting.jousts(stack.getItem()))
                 || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("spear")) {
             return false;
         }

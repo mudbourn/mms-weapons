@@ -37,6 +37,8 @@ public final class WeaponTuning {
             ANCHOR, 16.0,
             LARGE_TUNA, 10.0);
 
+    private static final double HATCHET_ATTACK_SPEED = 1.5;
+
     private static final double ENDERSOUL_HAND_ATTACK_SPEED = -1.5;
 
     private static final double LONGBOW_RANGED_DAMAGE = 12.0;
@@ -110,6 +112,23 @@ public final class WeaponTuning {
                                             AttributeModifier.Operation.ADD_VALUE),
                                     EquipmentSlotGroup.MAINHAND)));
 
+            context.modify(
+                WeaponTuning::isHatchet,
+                (builder, item) -> builder.set(
+                    DataComponents.ATTRIBUTE_MODIFIERS,
+                    replacing(
+                        item,
+                        Attributes.ATTACK_SPEED,
+                        new AttributeModifier(
+                            Item.BASE_ATTACK_SPEED_ID,
+                            HATCHET_ATTACK_SPEED - BASE_ATTACK_SPEED,
+                            AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.MAINHAND
+                    )
+                )
+            );
+
             BuiltInRegistries.ATTRIBUTE.get(RANGED_DAMAGE_ATTRIBUTE).ifPresent(rangedDamage ->
                     context.modify(item -> is(item, LONGBOW), (builder, item) ->
                             builder.set(DataComponents.ATTRIBUTE_MODIFIERS,
@@ -156,6 +175,12 @@ public final class WeaponTuning {
 
     public static boolean blocksAttacks(Item item) {
         return isGlaive(item) || isBlockingSword(item) || is(item, LARGE_TUNA);
+    }
+
+    public static boolean isHatchet(Item item) {
+        Identifier id = BuiltInRegistries.ITEM.getKey(item);
+
+        return "weaponsexpanded".equals(id.getNamespace()) && id.getPath().endsWith("_hatchet");
     }
 
     private static boolean isBlockingSword(Item item) {

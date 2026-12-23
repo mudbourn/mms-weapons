@@ -4,6 +4,7 @@ import info.mudbourn.mmsweapons.focus.FocusUses;
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
 import info.mudbourn.mmsweapons.focus.Barrage;
 import info.mudbourn.mmsweapons.focus.Focus;
+import info.mudbourn.mmsweapons.jousting.Jousting;
 import info.mudbourn.mmsweapons.material.CompatWeapons;
 import info.mudbourn.mmsweapons.material.HeavyArmors;
 import info.mudbourn.mmsweapons.material.MaterialpackTab;
@@ -27,6 +28,9 @@ public class MmsWeapons implements ModInitializer {
         info.mudbourn.mmsweapons.downed.Downed.register();
 
         WeaponTuning.register();
+
+        Jousting.register();
+
         info.mudbourn.mmsweapons.aerial.AerialGear.register();
         info.mudbourn.mmsweapons.throwable.Hammers.register();
 

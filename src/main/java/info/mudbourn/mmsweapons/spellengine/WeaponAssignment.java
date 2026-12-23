@@ -1,10 +1,10 @@
 package info.mudbourn.mmsweapons.spellengine;
 
-import info.mudbourn.mmsweapons.throwable.Hammers;
-
+import info.mudbourn.mmsweapons.WeaponTuning;
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
 import info.mudbourn.mmsweapons.focus.Focus;
 import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
+import info.mudbourn.mmsweapons.throwable.Hammers;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
 import info.mudbourn.mmsweapons.throwable.sickle.SickleThrowing;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,7 +20,6 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-// Lays out each weapon's skills by slot: the barrage second, its own skill third, and the shield ram first.
 public final class WeaponAssignment {
     private static final Logger LOG = LoggerFactory.getLogger("mms_weapons");
 
@@ -41,15 +40,10 @@ public final class WeaponAssignment {
             SpellContainer container = SpellAssignments.containers.get(id);
             List<String> spells = new ArrayList<>(container == null ? List.of() : container.spell_ids());
             boolean changed = false;
-            // A spellcaster's weapon gets Empower instead of the barrage, added by SpellContainerEmpowerMixin.
             if (Focus.spellFocus(stack)) {
                 continue;
             }
-            // Heavy weapons take the shockwave in the barrage's place.
             String focusSkill = info.mudbourn.mmsweapons.aerial.AerialGear.isHeavy(item) ? SpellEngineBarrage.SHOCKWAVE_ID : SpellEngineBarrage.SPELL_ID;
-            // Every weapon that charges focus gets a skill to spend it on, whether or not Spell Engine already gave it a
-            // container: compat weapons such as the shadoline rapier have Better Combat attributes but no container.
-            // Weapons that block cannot take the barrage (their right click blocks); they get the whirlwind.
             if (info.mudbourn.mmsweapons.focus.Whirlwind.guardWeapon(stack)) {
                 focusSkill = SpellEngineBarrage.WHIRLWIND_ID;
             }
@@ -64,7 +58,6 @@ public final class WeaponAssignment {
                 skills++;
                 changed = true;
             }
-            // Slam hammers: the slam takes the own-skill slot, or the one after a throw.
             if (Hammers.slamFall(item) > 0.0F) {
                 String slam = WeaponSkills.HAMMER_SLAM.toString();
                 spells.remove(slam);
@@ -73,7 +66,6 @@ public final class WeaponAssignment {
                 }
                 int at = own == null ? OWN_SKILL_SLOT : Math.min(OWN_SKILL_SLOT + 1, spells.size());
                 spells.add(at, slam);
-                // The hulk hammer adds the mutant zombie's smash after its slam.
                 if (WeaponSkills.isHulkHammer(stack)) {
                     String smash = WeaponSkills.HULK_SMASH.toString();
                     spells.remove(smash);
@@ -88,7 +80,6 @@ public final class WeaponAssignment {
         LOG.info("Added the barrage skill to {} and an own skill to {} Spell Engine items.", barrages, skills);
     }
 
-    // The skill this item casts on its own, or null when it has none.
     private static Identifier ownSkill(ItemStack stack) {
         if (stack.is(MmsThrowables.THROWABLE_WEAPONS)) {
             return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("dagger")
@@ -100,10 +91,14 @@ public final class WeaponAssignment {
         if (Chainlink.throwable(stack)) {
             return WeaponSkills.CHAIN_THROW;
         }
+
+        if (WeaponTuning.isHatchet(stack.getItem())) {
+            return WeaponSkills.TOMAHAWK_THROW;
+        }
+
         return null;
     }
 
-    // Puts the skill in the third slot, padding with empty skills; the shield ram goes first.
     private static void place(List<String> spells, Identifier skill) {
         String id = skill.toString();
         spells.remove(id);
@@ -117,7 +112,6 @@ public final class WeaponAssignment {
         spells.add(OWN_SKILL_SLOT, id);
     }
 
-    // A shield's container is a main-hand weapon container, so only a shield held in the main hand gives skills.
     private static SpellContainer build(SpellContainer existing, List<String> spells, boolean shield) {
         if (shield) {
             return SpellContainers.forWeapon(SpellContainer.ContentType.MAGIC, spells.stream().map(Identifier::parse).toList());

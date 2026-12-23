@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "info.mudbourn.mmsweapons.client.mixin.jousting",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "JoustAimMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

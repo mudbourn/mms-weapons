@@ -26,8 +26,13 @@
     "mms_weapons.aerial.mixins.json",
     "mms_weapons.aerialcompat.mixins.json",
     "mms_weapons.enchant.mixins.json",
+    "mms_weapons.jousting.mixins.json",
     {
       "config": "mms_weapons.combatamenities.client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "mms_weapons.jousting.client.mixins.json",
       "environment": "client"
     },
     {

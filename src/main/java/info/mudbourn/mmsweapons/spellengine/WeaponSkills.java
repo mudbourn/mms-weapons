@@ -19,12 +19,15 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-// The weapon throws, shield ram, hammer slam and empty placeholder as Spell Engine skills.
 public final class WeaponSkills {
 
     public static final Identifier EMPTY = Identifier.fromNamespaceAndPath("mms_weapons", "empty");
     public static final Identifier WEAPON_THROW = Identifier.fromNamespaceAndPath("mms_weapons", "weapon_throw");
     public static final Identifier DAGGER_THROW = Identifier.fromNamespaceAndPath("mms_weapons", "dagger_throw");
+    public static final Identifier TOMAHAWK_THROW = Identifier.fromNamespaceAndPath(
+        "mms_weapons",
+        "tomahawk_throw"
+    );
     public static final Identifier SICKLE_THROW = Identifier.fromNamespaceAndPath("mms_weapons", "sickle_throw");
     public static final Identifier CHAIN_THROW = Identifier.fromNamespaceAndPath("mms_weapons", "chain_throw");
     public static final Identifier SHIELD_RAM = Identifier.fromNamespaceAndPath("mms_weapons", "shield_ram");

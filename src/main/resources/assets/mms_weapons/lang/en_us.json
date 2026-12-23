@@ -26,6 +26,8 @@
   "spell.mms_weapons.weapon_throw.description": "Hurl your weapon at full draw. Riptide launches you instead.",
   "spell.mms_weapons.dagger_throw.name": "Dagger Throw",
   "spell.mms_weapons.dagger_throw.description": "Hurl your dagger at full draw. Riptide launches you instead.",
+  "spell.mms_weapons.tomahawk_throw.name": "Tomahawk Throw",
+  "spell.mms_weapons.tomahawk_throw.description": "Throws several copies of your hatchet in a cone, dealing {damage} damage, bouncing off terrain up to {bounce} times.",
   "spell.mms_weapons.sickle_throw.name": "Sickle Throw",
   "spell.mms_weapons.sickle_throw.description": "Hurl your sickle.",
   "spell.mms_weapons.chain_throw.name": "Chain Throw",
