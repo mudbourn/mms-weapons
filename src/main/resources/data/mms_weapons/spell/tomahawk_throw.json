@@ -9,7 +9,7 @@
       "id": "spell_engine:weapon_dual_throw"
     },
     "sound": {
-      "id": "spell_engine:weapon_dagger_throw"
+      "id": "mms_weapons:tomahawk_throw"
     }
   },
   "target": {
@@ -73,7 +73,7 @@
         }
       },
       "sound": {
-        "id": "spell_engine:weapon_dagger_impact"
+        "id": "mms_weapons:tomahawk_hit"
       }
     }
   ],

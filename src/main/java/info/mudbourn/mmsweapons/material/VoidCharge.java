@@ -9,7 +9,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
@@ -167,7 +166,17 @@ public final class VoidCharge {
         if (source.getEntity() instanceof LivingEntity killer && killer != dead
             && dead.level() instanceof ServerLevel level && active(killer) != null) {
             FIELDS.add(new Field(level, dead.position().add(0.0, dead.getBbHeight() / 2.0, 0.0), killer.getUUID(), level.getGameTime() + FIELD_TICKS));
-            level.playSound(null, dead.getX(), dead.getY(), dead.getZ(), SoundEvents.PORTAL_TRIGGER, SoundSource.PLAYERS, 0.35F, 1.8F);
+
+            level.playSound(
+                null,
+                dead.getX(),
+                dead.getY(),
+                dead.getZ(),
+                MmsSounds.VOID_OPEN,
+                SoundSource.PLAYERS,
+                0.35F,
+                1.8F
+            );
         }
     }
 

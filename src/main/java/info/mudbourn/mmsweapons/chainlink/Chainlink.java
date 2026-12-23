@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.chainlink;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import com.mojang.serialization.Codec;
 import info.mudbourn.mmsweapons.material.NebuliteFuel;
@@ -13,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -124,14 +124,16 @@ public final class Chainlink {
         }
         level.addFreshEntity(new ThrownChainEntity(level, player, stack, 1.0F));
         level.playSound(
-                null,
-                player.getX(),
-                player.getY(),
-                player.getZ(),
-                SoundEvents.TRIDENT_THROW,
-                SoundSource.PLAYERS,
-                1.0F,
-                0.6F);
+            null,
+            player.getX(),
+            player.getY(),
+            player.getZ(),
+            MmsSounds.CHAIN_THROW,
+            SoundSource.PLAYERS,
+            1.0F,
+            0.6F
+        );
+
         WeaponAdvancements.CHAINLINK.grant(player);
 
         stack.set(

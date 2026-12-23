@@ -1,11 +1,11 @@
 package info.mudbourn.mmsweapons.throwable.sickle;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.material.VoidCharge;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -51,9 +51,10 @@ public final class SickleThrowing {
         level.playSound(
             null,
             sickle,
-            SoundEvents.TRIDENT_THROW.value(),
+            MmsSounds.SICKLE_THROW,
             SoundSource.PLAYERS,
             1.0F,
-            1.0F);
+            1.0F
+        );
     }
 }

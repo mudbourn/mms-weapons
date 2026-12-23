@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.slingshot;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import com.kielson.item.ExpandedWeaponryItems;
 import info.mudbourn.mmsweapons.mixin.expandedweaponry.AbstractArrowAccessor;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -16,7 +17,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Unit;
@@ -153,7 +153,7 @@ public final class SlingshotShots {
             arrow.needsSync = true;
 
             arrow.playSound(
-                SoundEvents.AMETHYST_BLOCK_FALL,
+                MmsSounds.SHARD_BOUNCE,
                 1.0F,
                 1.0F
             );

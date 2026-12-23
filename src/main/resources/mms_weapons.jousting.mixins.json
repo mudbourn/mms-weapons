@@ -3,7 +3,8 @@
   "package": "info.mudbourn.mmsweapons.mixin.jousting",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "JoustReachMixin"
+    "JoustReachMixin",
+    "JoustTwoHandedMixin"
   ],
   "injectors": {
     "defaultRequire": 1

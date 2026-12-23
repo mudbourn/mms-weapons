@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable.sickle;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
 import java.util.Collection;
 import java.util.List;
@@ -9,7 +10,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -91,7 +91,12 @@ public class ThrownSickleEntity extends AbstractArrow {
         this.setPosRaw(this.getX(), this.getY() + toOwner.y * 0.015 * loyalty, this.getZ());
         this.setDeltaMovement(this.getDeltaMovement().scale(0.95).add(toOwner.normalize().scale(0.05 * loyalty)));
         if (!this.returnSoundPlayed) {
-            this.playSound(SoundEvents.TRIDENT_RETURN, 10.0F, 1.0F);
+            this.playSound(
+                MmsSounds.SICKLE_RETURN,
+                10.0F,
+                1.0F
+            );
+
             this.returnSoundPlayed = true;
         }
     }
@@ -149,7 +154,12 @@ public class ThrownSickleEntity extends AbstractArrow {
             this.doPostHurtEffects(living);
         }
         this.setDeltaMovement(this.getDeltaMovement().multiply(-0.01, -0.1, -0.01));
-        this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
+
+        this.playSound(
+            MmsSounds.SICKLE_HIT,
+            1.0F,
+            1.0F
+        );
     }
 
     private float thrownDamage() {
@@ -169,7 +179,7 @@ public class ThrownSickleEntity extends AbstractArrow {
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return SoundEvents.TRIDENT_HIT_GROUND;
+        return MmsSounds.SICKLE_LAND;
     }
 
     @Override

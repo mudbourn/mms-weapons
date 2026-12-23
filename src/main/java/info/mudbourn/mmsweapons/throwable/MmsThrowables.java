@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.material.VoidCharge;
 import info.mudbourn.mmsweapons.throwable.sickle.ThrownSickleEntity;
@@ -111,9 +112,6 @@ public final class MmsThrowables {
     public static void throwWeapon(ServerPlayer player, ItemStack stack) {
         ServerLevel level = player.level();
         float riptide = EnchantmentHelper.getTridentSpinAttackStrength(stack, player);
-        Holder<SoundEvent> throwSound = EnchantmentHelper
-                .pickHighestLevel(stack, EnchantmentEffectComponents.TRIDENT_SOUND)
-                .orElse(SoundEvents.TRIDENT_THROW);
         player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         stack.hurtWithoutBreaking(throwDurabilityCost(stack), player);
 
@@ -134,7 +132,15 @@ public final class MmsThrowables {
                 weapon.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             }
 
-            level.playSound(null, weapon, throwSound.value(), SoundSource.PLAYERS, 1.0F, throwPitch(thrown));
+            level.playSound(
+                null,
+                weapon,
+                MmsSounds.WEAPON_THROW,
+                SoundSource.PLAYERS,
+                1.0F,
+                throwPitch(thrown)
+            );
+
             return;
         }
 
@@ -151,7 +157,33 @@ public final class MmsThrowables {
         }
         player.syncVelocity = true;
 
-        level.playSound(null, player, throwSound.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(
+            null,
+            player,
+            riptideSound(stack),
+            SoundSource.PLAYERS,
+            1.0F,
+            1.0F
+        );
+    }
+
+    private static SoundEvent riptideSound(ItemStack stack) {
+        Holder<SoundEvent> sound = EnchantmentHelper
+            .pickHighestLevel(
+                stack,
+                EnchantmentEffectComponents.TRIDENT_SOUND
+            )
+            .orElse(SoundEvents.TRIDENT_RIPTIDE_1);
+
+        if (sound.value() == SoundEvents.TRIDENT_RIPTIDE_3.value()) {
+            return MmsSounds.WEAPON_RIPTIDE_3;
+        }
+
+        if (sound.value() == SoundEvents.TRIDENT_RIPTIDE_2.value()) {
+            return MmsSounds.WEAPON_RIPTIDE_2;
+        }
+
+        return MmsSounds.WEAPON_RIPTIDE_1;
     }
 
     public static float throwDamage(ItemStack stack) {

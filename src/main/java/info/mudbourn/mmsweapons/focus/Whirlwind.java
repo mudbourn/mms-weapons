@@ -126,7 +126,14 @@ public final class Whirlwind {
         for (ServerPlayer viewer : PlayerLookup.tracking(player)) {
             ServerPlayNetworking.send(viewer, packet);
         }
-        player.level().playSound(null, player.blockPosition(), MmsSounds.BARRAGE_SWING, SoundSource.PLAYERS, 1.2F, 0.7F + wave * 0.05F);
+        player.level().playSound(
+            null,
+            player.blockPosition(),
+            MmsSounds.WHIRLWIND_SWING,
+            SoundSource.PLAYERS,
+            1.2F,
+            0.7F + wave * 0.05F
+        );
     }
 
     private static void strike(ServerPlayer player, ItemStack weapon) {

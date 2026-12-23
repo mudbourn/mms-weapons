@@ -10,7 +10,7 @@
         "upswing": 0.5,
         "animation": "mms_weapons:shield_slash_right",
         "swing_sound": {
-          "id": "bettercombat:sword_slash"
+          "id": "mms_weapons:shield_swing"
         }
       },
       {
@@ -20,7 +20,7 @@
         "upswing": 0.5,
         "animation": "mms_weapons:shield_slash_left",
         "swing_sound": {
-          "id": "bettercombat:sword_slash"
+          "id": "mms_weapons:shield_swing"
         }
       },
       {
@@ -30,7 +30,7 @@
         "upswing": 0.5,
         "animation": "mms_weapons:shield_stab",
         "swing_sound": {
-          "id": "bettercombat:sword_slash",
+          "id": "mms_weapons:shield_swing",
           "pitch": 1.2
         }
       }

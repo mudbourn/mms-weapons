@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.WeaponReach;
 import java.util.List;
@@ -14,7 +15,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -57,9 +57,17 @@ public final class MaceSmash {
         look = look.lengthSqr() < 1.0E-4 ? Vec3.ZERO : look.normalize();
         Vec3 impact = player.position().add(look.scale(SLAM_REACH * scale));
         level.levelEvent(2013, BlockPos.containing(impact).below(), 750);
-        level.playSound(null, impact.x, impact.y, impact.z,
-                fall > SMASH_ATTACK_HEAVY_THRESHOLD ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.MACE_SMASH_GROUND,
-                player.getSoundSource(), 1.0F, 0.8F);
+
+        level.playSound(
+            null,
+            impact.x,
+            impact.y,
+            impact.z,
+            fall > SMASH_ATTACK_HEAVY_THRESHOLD ? MmsSounds.HAMMER_SMASH_HEAVY : MmsSounds.HAMMER_SMASH,
+            player.getSoundSource(),
+            1.0F,
+            0.8F
+        );
 
         float damage = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE)
                 + (float) fallBonus(fall) * Hammers.smashScale(weapon.getItem());
@@ -141,13 +149,30 @@ public final class MaceSmash {
             }
 
             SoundEvent sound = effectiveFall(attacker) > SMASH_ATTACK_HEAVY_THRESHOLD
-                    ? SoundEvents.MACE_SMASH_GROUND_HEAVY
-                    : SoundEvents.MACE_SMASH_GROUND;
-            serverLevel.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
-                    sound, attacker.getSoundSource(), 1.0F, 1.0F);
+                    ? MmsSounds.HAMMER_SMASH_HEAVY
+                    : MmsSounds.HAMMER_SMASH;
+
+            serverLevel.playSound(
+                null,
+                attacker.getX(),
+                attacker.getY(),
+                attacker.getZ(),
+                sound,
+                attacker.getSoundSource(),
+                1.0F,
+                1.0F
+            );
         } else {
-            serverLevel.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
-                    SoundEvents.MACE_SMASH_AIR, attacker.getSoundSource(), 1.0F, 1.0F);
+            serverLevel.playSound(
+                null,
+                attacker.getX(),
+                attacker.getY(),
+                attacker.getZ(),
+                MmsSounds.HAMMER_SMASH_AIR,
+                attacker.getSoundSource(),
+                1.0F,
+                1.0F
+            );
         }
 
         knockback(serverLevel, target, attacker);

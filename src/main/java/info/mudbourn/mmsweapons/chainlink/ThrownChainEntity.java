@@ -1,10 +1,10 @@
 package info.mudbourn.mmsweapons.chainlink;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -150,17 +150,30 @@ public class ThrownChainEntity extends Projectile {
         if (result.getDirection() == net.minecraft.core.Direction.UP && Chainlink.slams(this.weapon)) {
             this.groundSlam(result.getLocation());
         } else {
-            this.playSound(SoundEvents.ANVIL_LAND, 0.5F, 0.6F);
+            this.playSound(
+                MmsSounds.CHAIN_LAND,
+                0.5F,
+                0.6F
+            );
         }
         this.startReeling();
     }
 
-    // The anchor or hulk hammer hitting the floor: every enemy within SLAM_RADIUS takes a hit and is thrown up and out.
     private void groundSlam(Vec3 at) {
         if (!(this.level() instanceof ServerLevel server)) {
             return;
         }
-        server.playSound(null, at.x, at.y, at.z, SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1.0F, 0.8F);
+        server.playSound(
+            null,
+            at.x,
+            at.y,
+            at.z,
+            MmsSounds.CHAIN_SLAM,
+            SoundSource.PLAYERS,
+            1.0F,
+            0.8F
+        );
+
         server.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, at.x, at.y + 0.2, at.z, 1, 0.0, 0.0, 0.0, 0.0);
         server.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
             server.getBlockState(net.minecraft.core.BlockPos.containing(at.x, at.y - 0.1, at.z))), at.x, at.y + 0.1, at.z, 40, SLAM_RADIUS / 2.0, 0.1, SLAM_RADIUS / 2.0, 0.15);
@@ -182,10 +195,14 @@ public class ThrownChainEntity extends Projectile {
         this.struck.add(target.getId());
         Entity owner = this.getOwner();
         if (target.hurtServer(server, this.damageSources().trident(this, owner == null ? this : owner), damage)) {
-            // Same launch for every mob, replacing vanilla knockback and ignoring weight
             target.setDeltaMovement(push.x, LIFT, push.z);
             target.syncVelocity = true;
-            this.playSound(SoundEvents.CHAIN_HIT, 1.0F, 0.7F);
+
+            this.playSound(
+                MmsSounds.CHAIN_HIT,
+                1.0F,
+                0.7F
+            );
         }
     }
 
@@ -195,7 +212,12 @@ public class ThrownChainEntity extends Projectile {
         }
         this.struck.clear();
         this.entityData.set(DATA_REELING, true);
-        this.playSound(SoundEvents.CHAIN_HIT, 1.0F, 1.2F);
+
+        this.playSound(
+            MmsSounds.CHAIN_REEL,
+            1.0F,
+            1.2F
+        );
     }
 
     private void finish(Entity owner) {
@@ -209,7 +231,7 @@ public class ThrownChainEntity extends Projectile {
                 owner.getX(),
                 owner.getY(),
                 owner.getZ(),
-                SoundEvents.TRIDENT_RETURN,
+                MmsSounds.CHAIN_RETURN,
                 SoundSource.PLAYERS,
                 1.0F,
                 0.6F

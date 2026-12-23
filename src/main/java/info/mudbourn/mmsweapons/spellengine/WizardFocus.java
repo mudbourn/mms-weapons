@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.spellengine;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.focus.FocusUses;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +12,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -61,7 +61,15 @@ public final class WizardFocus {
             FocusUses.used(player);
 
             ServerLevel server = player.level();
-            server.playSound(null, player, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.6F, 1.6F);
+            server.playSound(
+                null,
+                player,
+                MmsSounds.FOCUS_EMPOWER,
+                SoundSource.PLAYERS,
+                0.6F,
+                1.6F
+            );
+
             server.sendParticles(ParticleTypes.ENCHANT, player.getX(), player.getY(0.6), player.getZ(), 40, 0.5, 0.7, 0.5, 0.4);
             return true;
         });

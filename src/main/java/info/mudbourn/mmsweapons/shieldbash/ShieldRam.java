@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.shieldbash;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import info.mudbourn.mmsweapons.WeaponAdvancements;
 import info.mudbourn.mmsweapons.WeaponReach;
 import info.mudbourn.mmsweapons.material.VoidCharge;
@@ -14,7 +15,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -66,7 +66,16 @@ public final class ShieldRam {
 
     public static void start(ServerPlayer player, ItemStack shield) {
         Ram ram = new Ram(Vec3.directionFromRotation(0.0F, player.getYRot()), shield.copy(), RAM_TICKS, ConcurrentHashMap.newKeySet());
-        player.level().playSound(null, player, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0F, 0.7F);
+
+        player.level().playSound(
+            null,
+            player,
+            MmsSounds.SHIELD_RAM,
+            SoundSource.PLAYERS,
+            1.0F,
+            0.7F
+        );
+
         VoidCharge.activate(player, shield, RAM_TICKS + 10);
         RAMS.put(player.getUUID(), ram);
         info.mudbourn.mmsweapons.focus.DashStep.boost(player, RAM_TICKS + 4);
@@ -124,8 +133,24 @@ public final class ShieldRam {
         target.knockback(RAM_KNOCKBACK, -ram.direction().x, -ram.direction().z, source, damage);
         target.setDeltaMovement(target.getDeltaMovement().x, RAM_LIFT, target.getDeltaMovement().z);
         target.needsSync = true;
-        level.playSound(null, target, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.8F);
-        level.playSound(null, target, SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 1.0F, 0.8F);
+
+        level.playSound(
+            null,
+            target,
+            MmsSounds.SHIELD_RAM_KNOCKBACK,
+            SoundSource.PLAYERS,
+            1.0F,
+            0.8F
+        );
+
+        level.playSound(
+            null,
+            target,
+            MmsSounds.SHIELD_RAM_BLOCK,
+            SoundSource.PLAYERS,
+            1.0F,
+            0.8F
+        );
     }
 
     private static float bashDamage(ServerPlayer player, ItemStack shield) {

@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.throwable;
 
+import info.mudbourn.mmsweapons.MmsSounds;
 import java.util.Collection;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -93,8 +94,6 @@ public class ThrownWeaponEntity extends AbstractArrow {
         super(MmsThrowables.THROWN_WEAPON, owner, level, stack, null);
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(stack));
         this.entityData.set(ID_WEAPON, stack.copy());
-        // AbstractArrow caches its ground-hit sound in its constructor, before the weapon is set,
-        // so every throw got the trident thunk. Pick it again now that we know if it is a hammer.
         this.setSoundEvent(this.getDefaultHitGroundSoundEvent());
     }
 
@@ -142,7 +141,11 @@ public class ThrownWeaponEntity extends AbstractArrow {
                 double pull = 0.05 * loyalty;
                 this.setDeltaMovement(this.getDeltaMovement().scale(0.95).add(toOwner.normalize().scale(pull)));
                 if (this.clientSideReturnTickCount == 0) {
-                    this.playSound(SoundEvents.TRIDENT_RETURN, 10.0F, 1.0F);
+                    this.playSound(
+                        MmsSounds.WEAPON_RETURN,
+                        10.0F,
+                        1.0F
+                    );
                 }
 
                 this.clientSideReturnTickCount++;
@@ -174,9 +177,6 @@ public class ThrownWeaponEntity extends AbstractArrow {
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
         Entity target = hitResult.getEntity();
-        // Scaled off the weapon rather than the trident's flat 8, so a wooden
-        // pike and a netherite one are not the same projectile — and further by
-        // how far the throw was drawn, up to 1.25x the weapon's melee damage.
         float damage = MmsThrowables.throwDamage(this.getWeaponItem(), this.chargeScale);
         Entity owner = this.getOwner();
         DamageSource source = this.damageSources().trident(this, owner == null ? this : owner);
@@ -206,8 +206,12 @@ public class ThrownWeaponEntity extends AbstractArrow {
         }
 
         this.deflect(ProjectileDeflection.REVERSE, target, this.owner, false, new Vec3(0.02, 0.2, 0.02));
-        // Heavy weapons sound like Hurl's thrown mace: an air smash on a mob, a heavy ground smash on a block.
-        this.playSound(this.isHeavy() ? SoundEvents.MACE_SMASH_AIR : SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
+
+        this.playSound(
+            this.isHeavy() ? MmsSounds.HAMMER_SMASH_AIR : MmsSounds.WEAPON_HIT,
+            1.0F,
+            1.0F
+        );
     }
 
     /** Whether the weapon is stuck in a block, synched so the renderer can see it. */
@@ -225,7 +229,6 @@ public class ThrownWeaponEntity extends AbstractArrow {
         return MmsThrowables.gravity(this.getRenderedWeapon());
     }
 
-    // Heavy weapons bounce off walls and smash the ground like Hurl's mace, scaled by their weight.
     @Override
     protected void onHitBlock(BlockHitResult hitResult) {
         if (!this.isHeavy()) {
@@ -239,7 +242,11 @@ public class ThrownWeaponEntity extends AbstractArrow {
         if (this.level() instanceof ServerLevel serverLevel && this.getDeltaMovement().y < -SMASH_SPEED) {
             this.smash(serverLevel, this.position(), null);
         } else {
-            this.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.0F, 0.9F + this.random.nextFloat() * 0.1F);
+            this.playSound(
+                MmsSounds.HAMMER_SMASH_HEAVY,
+                1.0F,
+                0.9F + this.random.nextFloat() * 0.1F
+            );
         }
         this.setSoundEvent(SoundEvents.EMPTY);
         super.onHitBlock(hitResult);
@@ -254,10 +261,14 @@ public class ThrownWeaponEntity extends AbstractArrow {
         Vec3 reflected = motion.subtract(normal.scale(2.0 * motion.dot(normal))).scale(BOUNCE_DAMPING);
         this.setPos(this.position().add(normal.scale(0.05)));
         this.setDeltaMovement(reflected);
-        this.playSound(SoundEvents.MACE_SMASH_AIR, 1.0F, 0.85F + this.random.nextFloat() * 0.3F);
+
+        this.playSound(
+            MmsSounds.HAMMER_SMASH_AIR,
+            1.0F,
+            0.85F + this.random.nextFloat() * 0.3F
+        );
     }
 
-    // Ground smash at the impact: knockback and damage, both strongest at the centre and fading to the edge.
     private void smash(ServerLevel level, Vec3 impact, Entity alreadyHit) {
         float weight = MmsThrowables.weight(this.getRenderedWeapon());
         double radius = SMASH_RADIUS * weight;
@@ -286,7 +297,12 @@ public class ThrownWeaponEntity extends AbstractArrow {
             living.push(push.x, SMASH_LIFT * weight, push.z);
             living.needsSync = true;
         }
-        this.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 2.0F * weight, 0.9F + this.random.nextFloat() * 0.1F);
+
+        this.playSound(
+            MmsSounds.HAMMER_SMASH_HEAVY,
+            2.0F * weight,
+            0.9F + this.random.nextFloat() * 0.1F
+        );
     }
 
     /** Channeling's lightning strike hangs off this. */
@@ -327,7 +343,7 @@ public class ThrownWeaponEntity extends AbstractArrow {
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return this.isHeavy() ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.TRIDENT_HIT_GROUND;
+        return this.isHeavy() ? MmsSounds.HAMMER_SMASH_HEAVY : MmsSounds.WEAPON_LAND;
     }
 
     @Override

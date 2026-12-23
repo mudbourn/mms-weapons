@@ -73,5 +73,305 @@
         "type": "event"
       }
     ]
+  },
+  "whirlwind_swing": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.whirlwind_swing",
+    "sounds": [
+      {
+        "name": "mms_weapons:barrage_swing",
+        "type": "event"
+      }
+    ]
+  },
+  "focus_empower": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.focus_empower",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event"
+      }
+    ]
+  },
+  "void_open": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.void_open",
+    "sounds": [
+      {
+        "name": "minecraft:block.portal.trigger",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_throw": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_throw",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_hit": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_hit",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_land": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_land",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit_ground",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_return": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_return",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_riptide_1": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_riptide",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_1",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_riptide_2": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_riptide",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_2",
+        "type": "event"
+      }
+    ]
+  },
+  "weapon_riptide_3": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_riptide",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.riptide_3",
+        "type": "event"
+      }
+    ]
+  },
+  "sickle_throw": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.sickle_throw",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "sickle_hit": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.sickle_hit",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "sickle_land": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.sickle_land",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.hit_ground",
+        "type": "event"
+      }
+    ]
+  },
+  "sickle_return": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.sickle_return",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
+  },
+  "hammer_smash": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.hammer_smash",
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground",
+        "type": "event"
+      }
+    ]
+  },
+  "hammer_smash_heavy": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.hammer_smash",
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event"
+      }
+    ]
+  },
+  "hammer_smash_air": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.hammer_smash",
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_air",
+        "type": "event"
+      }
+    ]
+  },
+  "chain_throw": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.chain_throw",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event"
+      }
+    ]
+  },
+  "chain_hit": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.chain_hit",
+    "sounds": [
+      {
+        "name": "minecraft:block.chain.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "chain_land": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.chain_land",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.land",
+        "type": "event"
+      }
+    ]
+  },
+  "chain_slam": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.chain_slam",
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event"
+      }
+    ]
+  },
+  "chain_reel": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.chain_reel",
+    "sounds": [
+      {
+        "name": "minecraft:block.chain.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "chain_return": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.chain_return",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.return",
+        "type": "event"
+      }
+    ]
+  },
+  "shield_swing": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.shield_swing",
+    "sounds": [
+      {
+        "name": "bettercombat:sword_slash",
+        "type": "event"
+      }
+    ]
+  },
+  "shield_ram": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.shield_ram",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ]
+  },
+  "shield_ram_knockback": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.shield_ram_hit",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.knockback",
+        "type": "event"
+      }
+    ]
+  },
+  "shield_ram_block": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.shield_ram_hit",
+    "sounds": [
+      {
+        "name": "minecraft:item.shield.block",
+        "type": "event"
+      }
+    ]
+  },
+  "shard_bounce": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.shard_bounce",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.fall",
+        "type": "event"
+      }
+    ]
+  },
+  "tomahawk_throw": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.tomahawk_throw",
+    "sounds": [
+      {
+        "name": "spell_engine:weapon_dagger_throw",
+        "type": "event"
+      }
+    ]
+  },
+  "tomahawk_hit": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.tomahawk_hit",
+    "sounds": [
+      {
+        "name": "spell_engine:weapon_dagger_impact",
+        "type": "event"
+      }
+    ]
   }
 }
