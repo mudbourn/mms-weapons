@@ -6,6 +6,7 @@ import fr.factionbedrock.aerialhell.Util.EntityHelper;
 import fr.factionbedrock.aerialhell.Util.EquippedItemStack;
 import fr.factionbedrock.aerialhell.Util.FieldAccessor;
 import fr.factionbedrock.aerialhell.Util.MutableFloat;
+import info.mudbourn.mmsweapons.material.ArmorExtras;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,7 +15,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.DamageResistant;
@@ -123,29 +123,18 @@ public final class AerialCompat {
                 String kind = kind(item, BuiltInRegistries.ITEM.getKey(item).getPath());
                 ItemAttributeModifiers extras = original.components().get(DataComponents.ATTRIBUTE_MODIFIERS);
                 if (isArmor(kind) && extras != null) {
-                    builder.set(DataComponents.ATTRIBUTE_MODIFIERS, withExtras(item.components().get(DataComponents.ATTRIBUTE_MODIFIERS), extras));
+                    builder.set(
+                        DataComponents.ATTRIBUTE_MODIFIERS,
+                        ArmorExtras.add(
+                            item.components().getOrDefault(
+                                DataComponents.ATTRIBUTE_MODIFIERS,
+                                ItemAttributeModifiers.EMPTY
+                            ),
+                            extras
+                        )
+                    );
                 }
             }));
-    }
-
-    // Adds the original armor's extra attributes (burning time, heat resistance...) to the piece's own.
-    private static ItemAttributeModifiers withExtras(ItemAttributeModifiers own, ItemAttributeModifiers original) {
-        ItemAttributeModifiers.Builder rebuilt = ItemAttributeModifiers.builder();
-        if (own != null) {
-            for (ItemAttributeModifiers.Entry entry : own.modifiers()) {
-                rebuilt.add(entry.attribute(), entry.modifier(), entry.slot());
-            }
-        }
-        for (ItemAttributeModifiers.Entry entry : original.modifiers()) {
-            boolean base = entry.attribute().equals(Attributes.ARMOR)
-                || entry.attribute().equals(Attributes.ARMOR_TOUGHNESS)
-                || entry.attribute().equals(Attributes.KNOCKBACK_RESISTANCE);
-            boolean owned = own != null && own.modifiers().stream().anyMatch(mine -> mine.attribute().equals(entry.attribute()));
-            if (!base && !owned) {
-                rebuilt.add(entry.attribute(), entry.modifier(), entry.slot());
-            }
-        }
-        return rebuilt.build();
     }
 
     // Runs deal-damage and take-damage abilities of equipped compat items; returns the damage multiplier they set.

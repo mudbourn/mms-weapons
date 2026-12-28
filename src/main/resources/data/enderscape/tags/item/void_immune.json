@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_shadoline_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadoline_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadoline_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadoline_boots",
+      "required": false
+    }
+  ]
+}

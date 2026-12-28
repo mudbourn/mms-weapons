@@ -1,0 +1,229 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_azurite_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_azurite_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_azurite_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_azurite_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_boots",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_feet",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_azurite_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadoline_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_arcane_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_fire_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_frost_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_bishop_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_head",
+      "required": false
+    }
+  ]
+}

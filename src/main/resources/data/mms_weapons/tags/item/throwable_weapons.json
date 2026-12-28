@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     {
+      "id": "aerialhell:forgotten_battle_trident",
+      "required": false
+    },
+    {
       "id": "basicweapons:wooden_pike",
       "required": false
     },

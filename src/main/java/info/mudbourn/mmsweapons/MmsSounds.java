@@ -46,6 +46,8 @@ public final class MmsSounds {
 
         public static final SoundEvent WEAPON_RETURN = sound("weapon_return");
 
+        public static final SoundEvent WEAPON_THUNDER = sound("weapon_thunder");
+
         public static final SoundEvent WEAPON_RIPTIDE_1 = sound("weapon_riptide_1");
 
         public static final SoundEvent WEAPON_RIPTIDE_2 = sound("weapon_riptide_2");
@@ -55,6 +57,8 @@ public final class MmsSounds {
         public static final SoundEvent TOMAHAWK_THROW = sound("tomahawk_throw");
 
         public static final SoundEvent TOMAHAWK_HIT = sound("tomahawk_hit");
+
+        public static final SoundEvent SEA_KINGS_OMEN = sound("sea_kings_omen");
     // END Thrown Weapons //
 
     // Sickles //

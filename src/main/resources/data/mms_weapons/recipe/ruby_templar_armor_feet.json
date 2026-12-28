@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "aerialhell:ruby"
+  },
+  "pattern": [
+    "I I",
+    "R R"
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_templar_armor_feet"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "paladins"
+      ]
+    }
+  ]
+}

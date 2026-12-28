@@ -1,6 +1,8 @@
 package info.mudbourn.mmsweapons.chainlink;
 
 import info.mudbourn.mmsweapons.MmsSounds;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -13,6 +15,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -25,7 +29,6 @@ import net.minecraft.world.phys.Vec3;
 import java.util.HashSet;
 import java.util.Set;
 
-// A Chainlink weapon in flight: flies out on its chain, then reels back to its thrower, striking whatever it passes.
 public class ThrownChainEntity extends Projectile {
 
     private static final EntityDataAccessor<ItemStack> DATA_WEAPON = SynchedEntityData.defineId(ThrownChainEntity.class, EntityDataSerializers.ITEM_STACK);
@@ -38,8 +41,9 @@ public class ThrownChainEntity extends Projectile {
     private static final double REEL_PULL = 0.9;
     private static final double HIT_PUSH = 1.2;
     private static final double LIFT = 0.3;
-    private static final double OVERHEAD_RISE = 0.25;
-    private static final float OVERHEAD_LIFT_DEGREES = 6.0F;
+    private static final double SIGHT_DROP = -0.15;
+    private static final double CHEST_DROP = -0.3;
+    private static final double LAUNCH_GAP = 0.5;
     private static final double SLAM_RADIUS = 3.0;
     private static final double SLAM_PUSH = 0.6;
     private static final double SLAM_LIFT = 0.55;
@@ -60,12 +64,86 @@ public class ThrownChainEntity extends Projectile {
         this.entityData.set(DATA_WEAPON, weapon.copyWithCount(1));
         this.charge = charge;
         this.maxRange = 8.0 + 16.0 * charge;
+        this.launch(
+            owner,
+            1.0 + 1.6 * charge
+        );
+    }
+
+    private void launch(LivingEntity owner, double speed) {
+        HitResult aimed = this.aim(owner);
+
+        Vec3 eye = owner.getEyePosition();
+
+        Vec3 target = aimed.getLocation();
+
+        boolean slams = Chainlink.slams(this.weapon);
+
+        double gap = Math.min(
+            LAUNCH_GAP,
+            eye.distanceTo(target) / 2.0
+        );
+
+        Vec3 start = eye.add(owner.getLookAngle().scale(gap)).add(
+            0.0,
+            slams ? CHEST_DROP : SIGHT_DROP,
+            0.0
+        );
+
+        this.setPos(start);
+
+        Vec3 path = target.subtract(start);
+
+        double ticks = path.length() / speed;
+
+        boolean arcs = slams && aimed.getType() != HitResult.Type.MISS;
+
+        double rise = arcs ? GRAVITY * (ticks + 1.0) / 2.0 : 0.0;
+
+        Vec3 velocity = path.normalize().scale(speed).add(
+            0.0,
+            rise,
+            0.0
+        );
+
+        this.shoot(
+            velocity.x,
+            velocity.y,
+            velocity.z,
+            (float) velocity.length(),
+            0.0F
+        );
+    }
+
+    private HitResult aim(LivingEntity owner) {
+        Vec3 eye = owner.getEyePosition();
+
         Vec3 look = owner.getLookAngle();
-        // The morningstar leaves the raised arm, from above the eyes and aimed a little high against the drop; the
-        // heavy anchor and hammer leave from the chest so they come down onto the floor and slam.
-        boolean overhead = !Chainlink.slams(weapon);
-        this.setPos(owner.getEyePosition().add(look.scale(0.5)).add(0.0, overhead ? OVERHEAD_RISE : -0.3, 0.0));
-        this.shootFromRotation(owner, owner.getXRot() - (overhead ? OVERHEAD_LIFT_DEGREES : 0.0F), owner.getYRot(), 0.0F, 1.0F + 1.6F * charge, 0.5F);
+
+        Vec3 end = eye.add(look.scale(this.maxRange));
+
+        if (this.isLoaded(eye, end)) {
+            return ProjectileUtil.getHitResultOnViewVector(
+                owner,
+                this::canHitEntity,
+                this.maxRange
+            );
+        }
+
+        return BlockHitResult.miss(
+            end,
+            Direction.getApproximateNearest(look),
+            BlockPos.containing(end)
+        );
+    }
+
+    private boolean isLoaded(Vec3 from, Vec3 to) {
+        AABB span = new AABB(from, to);
+
+        return ChunkPos.rangeClosed(
+            ChunkPos.containing(BlockPos.containing(span.getMinPosition())),
+            ChunkPos.containing(BlockPos.containing(span.getMaxPosition()))
+        ).allMatch(chunk -> this.level().getChunkSource().getChunkNow(chunk.x(), chunk.z()) != null);
     }
 
     @Override
@@ -74,7 +152,6 @@ public class ThrownChainEntity extends Projectile {
         builder.define(DATA_REELING, false);
     }
 
-    // The thrown weapon as the client sees it, for drawing.
     public ItemStack weaponForRender() {
         return this.entityData.get(DATA_WEAPON);
     }
@@ -92,7 +169,7 @@ public class ThrownChainEntity extends Projectile {
                 this.finish(owner);
                 return;
             }
-            if (!this.isReeling() && (this.distanceTo(owner) > this.maxRange || this.tickCount > 30)) {
+            if (!this.isReeling() && (this.position().distanceTo(owner.getEyePosition()) > this.maxRange || this.tickCount > 30)) {
                 this.startReeling();
             }
         }
@@ -104,12 +181,47 @@ public class ThrownChainEntity extends Projectile {
     }
 
     private void tickFlying() {
-        this.setDeltaMovement(this.getDeltaMovement().add(0.0, -GRAVITY, 0.0));
-        HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+        if (Chainlink.slams(this.weaponForRender())) {
+            this.setDeltaMovement(this.getDeltaMovement().add(
+                0.0,
+                -GRAVITY,
+                0.0
+            ));
+        }
+
+        HitResult hit = this.sweep();
+
         if (hit.getType() != HitResult.Type.MISS && !this.level().isClientSide()) {
             this.onHit(hit);
         }
+
         this.setPos(this.position().add(this.getDeltaMovement()));
+    }
+
+    private HitResult sweep() {
+        Vec3 from = this.position();
+
+        Vec3 movement = this.getDeltaMovement();
+
+        BlockHitResult block = this.level().clipIncludingBorder(new ClipContext(
+            from,
+            from.add(movement),
+            ClipContext.Block.COLLIDER,
+            ClipContext.Fluid.NONE,
+            this
+        ));
+
+        EntityHitResult entity = ProjectileUtil.getEntityHitResult(
+            this.level(),
+            this,
+            from,
+            block.getLocation(),
+            this.getBoundingBox().expandTowards(movement).inflate(1.0),
+            this::canHitEntity,
+            this.getBbWidth() / 2.0F
+        );
+
+        return entity == null ? block : entity;
     }
 
     private void tickReeling(Entity owner) {
@@ -147,7 +259,7 @@ public class ThrownChainEntity extends Projectile {
     @Override
     protected void onHitBlock(BlockHitResult result) {
         super.onHitBlock(result);
-        if (result.getDirection() == net.minecraft.core.Direction.UP && Chainlink.slams(this.weapon)) {
+        if (result.getDirection() == Direction.UP && Chainlink.slams(this.weapon)) {
             this.groundSlam(result.getLocation());
         } else {
             this.playSound(

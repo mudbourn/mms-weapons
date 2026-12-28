@@ -51,36 +51,30 @@ public final class CompatWeapons {
     private CompatWeapons() {
     }
 
-    /** The mod a material comes from, by the item or material name's prefix. */
-    static String source(String name) {
-        return SOURCES.entrySet().stream().filter(e -> name.startsWith(e.getKey() + "_") || name.equals(e.getKey()))
-            .max((a, b) -> a.getKey().length() - b.getKey().length()).map(Map.Entry::getValue).orElse("mms_weapons");
-    }
-
     public static void register() {
         FabricLoader loader = FabricLoader.getInstance();
+        boolean casters = loader.isModLoaded("spell_engine") && (loader.isModLoaded("wizards") || loader.isModLoaded("paladins"));
+        if (casters) {
+            WizardsGear.registerAttributes();
+        }
+
         MATERIALS.forEach((name, material) -> {
             if (!loader.isModLoaded(SOURCES.get(name))) {
                 return;
             }
             if (loader.isModLoaded("weaponsexpanded")) {
-                CompatOrigin.weaponMod("weaponsexpanded");
                 WeaponsExpandedWeapons.register(name, material);
             }
             if (loader.isModLoaded("expanded_weaponry")) {
-                CompatOrigin.weaponMod("expanded_weaponry");
                 ExpandedWeaponryWeapons.register(name, material);
             }
             if (loader.isModLoaded("paladins") && loader.isModLoaded("spell_engine")) {
-                CompatOrigin.weaponMod("paladins");
                 PaladinsWeapons.register(name, material);
             }
-            if (name.equals("arsonist") && (loader.isModLoaded("wizards") || loader.isModLoaded("paladins")) && loader.isModLoaded("spell_engine")) {
-                CompatOrigin.weaponMod(loader.isModLoaded("wizards") ? "wizards" : "paladins");
-                WizardsGear.register(material);
+            if (casters) {
+                WizardsGear.register(name, material);
             }
             if (name.equals("shadow")) {
-                CompatOrigin.weaponMod(null);
                 ShadowTools.register(material);
             }
         });
@@ -90,6 +84,5 @@ public final class CompatWeapons {
     static void add(ResourceKey<CreativeModeTab> tab, String name, Function<Item.Properties, Item> factory) {
         Item item = PhoenixNames.register(name, key -> factory.apply(name.startsWith("shadoline_") ? NebuliteFuel.fueled(new Item.Properties().setId(key)) : new Item.Properties().setId(key)));
         TABS.computeIfAbsent(tab, t -> new ArrayList<>()).add(item);
-        CompatOrigin.record(item, source(name));
     }
 }

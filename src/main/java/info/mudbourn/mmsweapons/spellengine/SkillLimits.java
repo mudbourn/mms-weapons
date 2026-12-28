@@ -50,10 +50,11 @@ public final class SkillLimits {
         return sources.stream().filter(source -> !OFF_HAND.equals(source.name())).toList();
     }
 
-    // The spell ids a relic grants, plus the wizard focus spell.
     public static Set<String> mouseSpellIds(List<SpellContainerSource.SourcedContainer> sources) {
         Set<String> ids = new HashSet<>();
         ids.add(WizardFocus.SPELL_ID);
+        ids.add(WeaponSkills.SEA_KINGS_OMEN.toString());
+
         for (SpellContainerSource.SourcedContainer source : sources) {
             if (source.itemStack() != null && source.itemStack().is(RELICS)) {
                 ids.addAll(source.container().spell_ids());

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_lunatic_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_boots",
+      "required": false
+    }
+  ]
+}

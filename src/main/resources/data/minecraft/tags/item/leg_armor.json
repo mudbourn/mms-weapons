@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_azurite_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadoline_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_arcane_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_fire_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_frost_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_bishop_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_legs",
+      "required": false
+    }
+  ]
+}

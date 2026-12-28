@@ -144,6 +144,16 @@
       }
     ]
   },
+  "weapon_thunder": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.weapon_thunder",
+    "sounds": [
+      {
+        "name": "minecraft:item.trident.thunder",
+        "type": "event"
+      }
+    ]
+  },
   "weapon_riptide_1": {
     "category": "player",
     "subtitle": "subtitles.mms_weapons.weapon_riptide",
@@ -360,6 +370,16 @@
     "sounds": [
       {
         "name": "spell_engine:weapon_dagger_throw",
+        "type": "event"
+      }
+    ]
+  },
+  "sea_kings_omen": {
+    "category": "player",
+    "subtitle": "subtitles.mms_weapons.sea_kings_omen",
+    "sounds": [
+      {
+        "name": "aerialhell:item.forgotten_battle_trident.use",
         "type": "event"
       }
     ]

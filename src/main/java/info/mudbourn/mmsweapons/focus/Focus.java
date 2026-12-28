@@ -1,7 +1,6 @@
 package info.mudbourn.mmsweapons.focus;
 
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
-import info.mudbourn.mmsweapons.jousting.Jousting;
 
 import com.mojang.serialization.Codec;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
@@ -175,10 +174,15 @@ public final class Focus {
         if (stack.is(MmsThrowables.THROWABLE_WEAPONS) || SickleThrowing.isSickle(stack) || stack.is(Items.TRIDENT) || stack.is(Items.MACE)) {
             return false;
         }
-        if ((stack.has(DataComponents.KINETIC_WEAPON) && !Jousting.jousts(stack.getItem()))
-                || BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("spear")) {
+
+        if (stack.has(DataComponents.KINETIC_WEAPON)) {
             return false;
         }
+
+        if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("spear")) {
+            return false;
+        }
+
         if (AERIAL_IDLE_USE.computeIfAbsent(stack.getItem(), Focus::aerialIdleUse)) {
             return true;
         }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "P": "minecraft:ender_pearl",
+    "R": "aerialhell:ruby",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " AP",
+    " SA",
+    "R  "
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_arcane_staff"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "wizards"
+      ]
+    }
+  ]
+}

@@ -179,9 +179,12 @@ public final class ShieldWeapons {
         return rebuilt.build();
     }
 
-    // Attack damage by material, read from the item id.
     private static double damage(Item item) {
         String path = BuiltInRegistries.ITEM.getKey(item).getPath();
+
+        if (path.contains("phoenix")) {
+            return 8.0;
+        }
         if (path.contains("netherite")) {
             return 7.5;
         }

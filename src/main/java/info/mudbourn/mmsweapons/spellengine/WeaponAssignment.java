@@ -6,6 +6,7 @@ import info.mudbourn.mmsweapons.focus.Focus;
 import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
 import info.mudbourn.mmsweapons.throwable.Hammers;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
+import info.mudbourn.mmsweapons.throwable.SeaKingsOmen;
 import info.mudbourn.mmsweapons.throwable.sickle.SickleThrowing;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -73,6 +74,22 @@ public final class WeaponAssignment {
                 }
                 changed = true;
             }
+
+            if (SeaKingsOmen.isTrident(item)) {
+                String omen = WeaponSkills.SEA_KINGS_OMEN.toString();
+                spells.remove(omen);
+
+                spells.add(
+                    Math.min(
+                        OWN_SKILL_SLOT + 1,
+                        spells.size()
+                    ),
+                    omen
+                );
+
+                changed = true;
+            }
+
             if (changed) {
                 SpellAssignments.containers.put(id, build(container, spells, own == WeaponSkills.SHIELD_RAM));
             }

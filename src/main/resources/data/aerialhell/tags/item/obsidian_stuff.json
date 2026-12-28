@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_obsidian_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_boots",
+      "required": false
+    }
+  ]
+}

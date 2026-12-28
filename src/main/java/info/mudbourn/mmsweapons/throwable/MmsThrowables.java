@@ -128,6 +128,12 @@ public final class MmsThrowables {
                     ThrownWeaponEntity::new, level, thrown, player,
                     0.0F, shootPower(thrown), 1.0F);
             weapon.setChargeScale(1.0F);
+
+            weapon.setDamageBonus(SeaKingsOmen.throwBonus(
+                player,
+                thrown
+            ));
+
             if (player.hasInfiniteMaterials()) {
                 weapon.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             }
@@ -211,7 +217,7 @@ public final class MmsThrowables {
         if (!isHeavy(stack)) {
             return 0.0F;
         }
-        return Hammers.weight(stack.getItem());
+        return Hammers.handling(stack.getItem());
     }
 
     public static int throwThreshold(ItemStack stack) {

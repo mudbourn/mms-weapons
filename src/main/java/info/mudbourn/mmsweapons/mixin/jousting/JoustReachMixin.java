@@ -26,7 +26,7 @@ public abstract class JoustReachMixin {
         Operation<AttackRange> original
     ) {
         if (Jousting.jousts(stack.getItem())) {
-            return Jousting.reach(stack.getItem());
+            return Jousting.reach(stack);
         }
 
         return original.call(

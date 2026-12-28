@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -12,17 +14,22 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.storage.ValueInput;
@@ -33,26 +40,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A melee weapon in flight.
- *
- * <p>This is vanilla's {@code ThrownTrident} rebuilt around an arbitrary item
- * rather than subclassed from it. Subclassing looked cheaper and isn't:
- * {@code ThrownTrident}'s useful constructors hard-code {@code EntityType.TRIDENT},
- * and the fields the return flight depends on — {@code dealtDamage}, the loyalty
- * accessor — are private, so every one of them would have to be reached through
- * an accessor mixin into a vanilla class. Owning the ~150 lines outright costs
- * less than owning four mixins into someone else's private state, and it is what
- * lets impact damage come from the weapon instead of the trident's flat 8.
- *
- * <p>Everything the trident enchantments hook into is preserved deliberately:
- * Loyalty rides {@code getTridentReturnToOwnerAcceleration}, Impaling rides
- * {@code EnchantmentHelper.modifyDamage}, and Channeling rides
- * {@code onHitBlock} — all generic hooks that fire for any weapon the
- * enchantment's {@code supported_items} tag accepts. Riptide never reaches this
- * class at all; it is handled item-side, where the player is launched instead of
- * the weapon.
- */
 public class ThrownWeaponEntity extends AbstractArrow {
 
     private static final EntityDataAccessor<Byte> ID_LOYALTY =
@@ -77,13 +64,9 @@ public class ThrownWeaponEntity extends AbstractArrow {
     private boolean dealtDamage;
     public int clientSideReturnTickCount;
 
-    /**
-     * How hard this throw was wound up, 0..1. Server-only — it is consumed the
-     * instant the weapon hits something and never needs to reach the client.
-     * Defaults to full so a weapon reloaded from a save (already in flight, its
-     * charge long spent) is never accidentally weakened.
-     */
     private float chargeScale = 1.0F;
+
+    private float damageBonus = 1.0F;
 
     public ThrownWeaponEntity(EntityType<? extends ThrownWeaponEntity> entityType, Level level) {
         super(entityType, level);
@@ -104,9 +87,12 @@ public class ThrownWeaponEntity extends AbstractArrow {
         builder.define(ID_WEAPON, ItemStack.EMPTY);
     }
 
-    /** Records how far the throw was drawn; scales impact damage. See {@link #onHitEntity}. */
     public void setChargeScale(float chargeScale) {
         this.chargeScale = chargeScale;
+    }
+
+    public void setDamageBonus(float damageBonus) {
+        this.damageBonus = damageBonus;
     }
 
     /** The stack the client should draw. Server-side callers want {@link #getWeaponItem()}. */
@@ -177,7 +163,11 @@ public class ThrownWeaponEntity extends AbstractArrow {
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
         Entity target = hitResult.getEntity();
-        float damage = MmsThrowables.throwDamage(this.getWeaponItem(), this.chargeScale);
+        float damage = this.damageBonus * MmsThrowables.throwDamage(
+            this.getWeaponItem(),
+            this.chargeScale
+        );
+
         Entity owner = this.getOwner();
         DamageSource source = this.damageSources().trident(this, owner == null ? this : owner);
         if (this.level() instanceof ServerLevel serverLevel) {
@@ -197,6 +187,11 @@ public class ThrownWeaponEntity extends AbstractArrow {
             if (this.level() instanceof ServerLevel serverLevel) {
                 EnchantmentHelper.doPostAttackEffectsWithItemSourceOnBreak(
                         serverLevel, target, source, this.getWeaponItem(), item -> this.kill(serverLevel));
+
+                this.callLightning(
+                    serverLevel,
+                    target.blockPosition()
+                );
             }
 
             if (target instanceof LivingEntity living) {
@@ -305,7 +300,6 @@ public class ThrownWeaponEntity extends AbstractArrow {
         );
     }
 
-    /** Channeling's lightning strike hangs off this. */
     @Override
     protected void hitBlockEnchantmentEffects(ServerLevel serverLevel, BlockHitResult hitResult, ItemStack stack) {
         Vec3 impact = hitResult.getBlockPos().clampLocationWithin(hitResult.getLocation());
@@ -318,6 +312,49 @@ public class ThrownWeaponEntity extends AbstractArrow {
                 impact,
                 serverLevel.getBlockState(hitResult.getBlockPos()),
                 item -> this.kill(serverLevel));
+
+        if (serverLevel.getBlockState(hitResult.getBlockPos()).is(BlockTags.LIGHTNING_RODS)) {
+            this.callLightning(
+                serverLevel,
+                BlockPos.containing(impact)
+            );
+        }
+    }
+
+    private void callLightning(
+        ServerLevel level,
+        BlockPos pos
+    ) {
+        if (!level.isThundering() || !level.canSeeSky(pos) || !this.hasChanneling(level)) return;
+
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.spawn(
+            level,
+            pos,
+            EntitySpawnReason.TRIGGERED
+        );
+
+        if (bolt == null) return;
+
+        if (this.getOwner() instanceof ServerPlayer player) {
+            bolt.setCause(player);
+        }
+
+        this.playSound(
+            MmsSounds.WEAPON_THUNDER,
+            5.0F,
+            1.0F
+        );
+    }
+
+    private boolean hasChanneling(ServerLevel level) {
+        Holder<Enchantment> channeling = level.registryAccess()
+            .lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(Enchantments.CHANNELING);
+
+        return EnchantmentHelper.getItemEnchantmentLevel(
+            channeling,
+            this.getWeaponItem()
+        ) > 0;
     }
 
     @Override
@@ -357,7 +394,17 @@ public class ThrownWeaponEntity extends AbstractArrow {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         this.dealtDamage = input.getBooleanOr("DealtDamage", false);
-        this.chargeScale = input.getFloatOr("ChargeScale", 1.0F);
+
+        this.chargeScale = input.getFloatOr(
+            "ChargeScale",
+            1.0F
+        );
+
+        this.damageBonus = input.getFloatOr(
+            "DamageBonus",
+            1.0F
+        );
+
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(this.getPickupItemStackOrigin()));
         this.entityData.set(ID_WEAPON, this.getPickupItemStackOrigin().copy());
     }
@@ -366,7 +413,16 @@ public class ThrownWeaponEntity extends AbstractArrow {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("DealtDamage", this.dealtDamage);
-        output.putFloat("ChargeScale", this.chargeScale);
+
+        output.putFloat(
+            "ChargeScale",
+            this.chargeScale
+        );
+
+        output.putFloat(
+            "DamageBonus",
+            this.damageBonus
+        );
     }
 
     private byte getLoyaltyFromItem(ItemStack stack) {

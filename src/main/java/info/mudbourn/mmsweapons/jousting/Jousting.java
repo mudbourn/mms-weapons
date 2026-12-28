@@ -1,10 +1,15 @@
 package info.mudbourn.mmsweapons.jousting;
 
+import net.bettercombat.api.WeaponAttributes;
+import net.bettercombat.logic.PlayerAttackHelper;
+import net.bettercombat.logic.WeaponRegistry;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.AttackRange;
 
@@ -128,8 +133,34 @@ public final class Jousting {
         );
     }
 
-    public static AttackRange reach(Item item) {
-        return spear(item).components().get(DataComponents.ATTACK_RANGE);
+    public static AttackRange reach(ItemStack stack) {
+        ItemStack spear = new ItemStack(spear(stack.getItem()));
+
+        AttackRange range = spear.get(DataComponents.ATTACK_RANGE);
+
+        float scale = (float) (swingRange(stack) / swingRange(spear));
+
+        return new AttackRange(
+            range.minReach(),
+            range.maxReach() * scale,
+            range.minCreativeReach(),
+            range.maxCreativeReach() * scale,
+            range.hitboxMargin(),
+            range.mobFactor()
+        );
+    }
+
+    private static double swingRange(ItemStack stack) {
+        WeaponAttributes attributes = WeaponRegistry.getAttributes(stack);
+
+        if (attributes == null) {
+            return Player.DEFAULT_ENTITY_INTERACTION_RANGE;
+        }
+
+        return PlayerAttackHelper.combineAttackRange(
+            attributes,
+            Player.DEFAULT_ENTITY_INTERACTION_RANGE
+        );
     }
 
     private static boolean named(

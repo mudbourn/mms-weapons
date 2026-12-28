@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_phoenix_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_leggings",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_boots",
+      "required": false
+    }
+  ]
+}

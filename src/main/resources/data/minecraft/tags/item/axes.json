@@ -6,7 +6,15 @@
       "required": false
     },
     {
+      "id": "mms_weapons:azurite_hatchet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:phoenix_battleaxe",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_hatchet",
       "required": false
     },
     {
@@ -14,7 +22,15 @@
       "required": false
     },
     {
+      "id": "mms_weapons:lunatic_hatchet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:magmatic_gel_battleaxe",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:magmatic_gel_hatchet",
       "required": false
     },
     {
@@ -22,7 +38,15 @@
       "required": false
     },
     {
+      "id": "mms_weapons:obsidian_hatchet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:volucite_battleaxe",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:volucite_hatchet",
       "required": false
     },
     {
@@ -30,7 +54,15 @@
       "required": false
     },
     {
+      "id": "mms_weapons:sky_wood_hatchet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:stellar_stone_battleaxe",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:stellar_stone_hatchet",
       "required": false
     },
     {
@@ -38,11 +70,23 @@
       "required": false
     },
     {
+      "id": "mms_weapons:ruby_hatchet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:shadoline_battleaxe",
       "required": false
     },
     {
+      "id": "mms_weapons:shadoline_hatchet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:shadow_battleaxe",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadow_hatchet",
       "required": false
     },
     "mms_weapons:shadow_axe",

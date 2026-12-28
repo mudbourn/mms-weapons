@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mms_weapons:heavy_azurite_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_ruby_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_lunatic_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_magmatic_gel_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_obsidian_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_volucite_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadow_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_shadoline_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_arcane_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_fire_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_frost_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_templar_armor_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_bishop_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_arcane_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_fire_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_frost_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_templar_armor_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_bishop_robe_chest",
+      "required": false
+    }
+  ]
+}

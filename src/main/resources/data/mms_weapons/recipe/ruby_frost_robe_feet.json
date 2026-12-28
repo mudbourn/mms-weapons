@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:prismarine_shard",
+    "R": "aerialhell:ruby"
+  },
+  "pattern": [
+    "L L",
+    "R R"
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_frost_robe_feet"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "wizards"
+      ]
+    }
+  ]
+}

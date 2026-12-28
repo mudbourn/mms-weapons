@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:snowball",
+    "P": "minecraft:prismarine_crystals",
+    "R": "aerialhell:ruby",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " AP",
+    " SA",
+    "R  "
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_frost_staff"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "wizards"
+      ]
+    }
+  ]
+}

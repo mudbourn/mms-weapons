@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:nether_brick",
+    "P": "minecraft:blaze_powder",
+    "R": "aerialhell:ruby",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " AP",
+    " SA",
+    "R  "
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_fire_staff"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "wizards"
+      ]
+    }
+  ]
+}

@@ -3,8 +3,10 @@
   "package": "info.mudbourn.mmsweapons.mixin.aerialcompat",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BattleTridentMixin",
     "ItemStackAerialCompatMixin",
     "LivingEntityAerialCompatMixin",
+    "PhoenixFireMixin",
     "PlayerAerialCompatMixin"
   ],
   "client": [

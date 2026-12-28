@@ -2,6 +2,7 @@ package info.mudbourn.mmsweapons.spellengine;
 
 import info.mudbourn.mmsweapons.throwable.Hammers;
 import info.mudbourn.mmsweapons.throwable.MaceSmash;
+import info.mudbourn.mmsweapons.throwable.SeaKingsOmen;
 
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
 import info.mudbourn.mmsweapons.shieldbash.ShieldRam;
@@ -32,6 +33,10 @@ public final class WeaponSkills {
     public static final Identifier CHAIN_THROW = Identifier.fromNamespaceAndPath("mms_weapons", "chain_throw");
     public static final Identifier SHIELD_RAM = Identifier.fromNamespaceAndPath("mms_weapons", "shield_ram");
     public static final Identifier HAMMER_SLAM = Identifier.fromNamespaceAndPath("mms_weapons", "hammer_slam");
+    public static final Identifier SEA_KINGS_OMEN = Identifier.fromNamespaceAndPath(
+        "mms_weapons",
+        "sea_kings_omen"
+    );
     public static final Identifier HULK_SMASH = Identifier.fromNamespaceAndPath("mms_weapons", "hulk_smash");
     public static final Identifier HULK_HAMMER = Identifier.fromNamespaceAndPath("mutantmonsters", "hulk_hammer");
 
@@ -56,6 +61,13 @@ public final class WeaponSkills {
             player -> MaceSmash.slam(player, Hammers.slamFall(player.getMainHandItem().getItem())));
         // The mutant zombie's smash: Mutant Monsters' own hulk hammer ground use, a line of seismic waves ahead.
         define(HULK_SMASH, player -> player.onGround() && isHulkHammer(player.getMainHandItem()), WeaponSkills::hulkSmash);
+
+        define(
+            SEA_KINGS_OMEN,
+            player -> SeaKingsOmen.isTrident(player.getMainHandItem()),
+            SeaKingsOmen::start
+        );
+
         SpellHandlers.registerCustomDelivery(EMPTY, (level, spell, caster, targets, context, position) -> false);
         SpellEvents.CASTING_ATTEMPT.PRE.register(args -> {
             if (args.spell().is(EMPTY)) {

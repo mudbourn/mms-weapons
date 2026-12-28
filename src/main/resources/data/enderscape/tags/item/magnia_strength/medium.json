@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "expanded_weaponry:heavy_iron_helmet",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:heavy_iron_chestplate",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:heavy_iron_leggings",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:heavy_iron_boots",
+      "required": false
+    }
+  ]
+}

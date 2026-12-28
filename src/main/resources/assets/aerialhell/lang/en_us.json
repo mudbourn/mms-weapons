@@ -23,6 +23,7 @@
   "ability.aerialhell.arsonist_tool.desc": "Ability: Phoenix Tool",
   "ability.aerialhell.arsonist_armor.desc": "Ability: Phoenix Knight Armor",
   "ability.aerialhell.arsonist_armor.desc_3": "If you equip full Phoenix Knight armor, the total reduction is -25%.",
+  "ability.aerialhell.arsonist_armor.desc_4": "When a creature hits you, this ignites it. Fire itself hurts 15% less per piece.",
   "aerialhell.guide_book.materials_1.materials_tier_list": "Materials tier list:\n\nSky Wood\n(equivalent of overworld loot)\nFluorite (equivalent of coal)\nStellar Stone (equivalent of Stone)\nRuby (equivalent of Iron)\nMagmatic Gel\nAzurite (equivalent of Gold)\nObsidian (equivalent of Diamond)\nLunar Crystal\n(equivalent of Netherite)\nCursed Crystal\nVolucite\nPhoenix",
   "aerialhell.guide_book.materials_6.arsonist_material": "- Phoenix"
 }

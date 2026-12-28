@@ -130,7 +130,6 @@ final class AerialHellHeavy {
     private static void register(String name, java.util.function.Function<ResourceKey<Item>, Item> factory) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("mms_weapons", name));
         Item item = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(key));
-        CompatOrigin.record(item, "aerialhell", "weaponsexpanded");
         WEAPONS.add(item);
     }
 

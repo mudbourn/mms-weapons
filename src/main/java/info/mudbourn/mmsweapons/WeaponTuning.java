@@ -15,6 +15,7 @@ import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 import java.util.Map;
+import java.util.Set;
 
 public final class WeaponTuning {
 
@@ -38,6 +39,11 @@ public final class WeaponTuning {
             LARGE_TUNA, 10.0);
 
     private static final double HATCHET_ATTACK_SPEED = 1.5;
+
+    private static final Set<String> COMPAT_WEAPON_MODS = Set.of(
+        "mms_weapons",
+        "weaponsexpanded"
+    );
 
     private static final double ENDERSOUL_HAND_ATTACK_SPEED = -1.5;
 
@@ -180,7 +186,7 @@ public final class WeaponTuning {
     public static boolean isHatchet(Item item) {
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
 
-        return "weaponsexpanded".equals(id.getNamespace()) && id.getPath().endsWith("_hatchet");
+        return COMPAT_WEAPON_MODS.contains(id.getNamespace()) && id.getPath().endsWith("_hatchet");
     }
 
     private static boolean isBlockingSword(Item item) {

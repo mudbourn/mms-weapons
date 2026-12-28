@@ -37,13 +37,13 @@ final class PaladinsWeapons {
 
     private static final Map<String, Tier> TIERS = Map.ofEntries(
         Map.entry("azurite", new Tier(3.0F, 4.5F)),
-        Map.entry("ruby", new Tier(4.0F, 5.0F)),
+        Map.entry("ruby", new Tier(5.0F, 6.0F)),
         Map.entry("shadoline", new Tier(5.0F, 6.0F)),
         Map.entry("magmatic_gel", new Tier(3.0F, 4.5F)),
         Map.entry("sky_wood", new Tier(3.0F, 4.5F)),
         Map.entry("stellar_stone", new Tier(3.0F, 4.5F)),
         Map.entry("obsidian", new Tier(4.0F, 5.0F)),
-        Map.entry("arsonist", new Tier(5.0F, 6.0F)),
+        Map.entry("arsonist", new Tier(8.25F, 10.5F)),
         Map.entry("lunatic", new Tier(5.0F, 6.0F)),
         Map.entry("volucite", new Tier(5.0F, 6.0F)),
         Map.entry("shadow", new Tier(4.0F, 5.0F))

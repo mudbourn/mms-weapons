@@ -1,0 +1,37 @@
+{
+  "school": "spell_power:physical_melee",
+  "range": 0.0,
+  "tier": 1,
+  "learn": {},
+  "active": {
+    "cast": {
+      "duration": 0.3,
+      "animation": {
+        "id": "spell_engine:one_handed_area_charge"
+      }
+    }
+  },
+  "release": {
+    "animation": {
+      "id": "spell_engine:one_handed_area_release"
+    }
+  },
+  "target": {
+    "type": "NONE"
+  },
+  "deliver": {
+    "type": "CUSTOM",
+    "custom": {
+      "handler": "mms_weapons:sea_kings_omen"
+    }
+  },
+  "cost": {
+    "exhaust": 0.0,
+    "durability": 1,
+    "cooldown": {
+      "duration": 32.0,
+      "haste_affected": false,
+      "hosting_item": false
+    }
+  }
+}

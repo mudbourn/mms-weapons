@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "expanded_weaponry:heavy_iron_helmet",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:heavy_iron_chestplate",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:heavy_netherite_helmet",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:heavy_netherite_chestplate",
+      "required": false
+    },
+    {
+      "id": "aerialhell:arsonist_helmet",
+      "required": false
+    },
+    {
+      "id": "aerialhell:arsonist_chestplate",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_helmet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:heavy_phoenix_chestplate",
+      "required": false
+    }
+  ]
+}

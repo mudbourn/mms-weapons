@@ -15,21 +15,17 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 import java.util.Map;
 
-/**
- * Hammers and the mace on one curve, driven by weight.
- *
- * <p>Weight runs from 0 (a pike) through 1 (the mace). It sets how slowly a hammer swings, how much of the mace's
- * falling smash it carries, and how badly it throws (see {@link MmsThrowables}). Each material's hit follows its tier.
- * The top Aerial Hell materials, and the heavy hammer, weigh more than the mace, so they smash harder than it
- * but swing slower, throw worse and slow their holder.
- *
- * <p>Aerial Hell hammers then get the rebalance's 1.5x on their hit, as all Aerial Hell weapons do. The smash share
- * is weight alone, so only hammers heavier than the mace out-smash it.
- */
 public final class Hammers {
 
-    /** weight: 0 pike to 1 mace. hit: the full swing (player base 1 included) before the Aerial Hell boost. */
-    record Stat(float weight, float hit) {
+    record Stat(float weight, float hit, float handling) {
+
+        Stat(float weight, float hit) {
+            this(
+                weight,
+                hit,
+                weight
+            );
+        }
     }
 
     /** The mace's own numbers: weight 1, a 9 hit (raised from 6), 0.6 swings a second. */
@@ -53,10 +49,16 @@ public final class Hammers {
         Map.entry("shadoline", new Stat(0.6F, 7.5F)),
         Map.entry("shadow", new Stat(0.85F, 8.0F)),
         Map.entry("obsidian", new Stat(0.9F, 8.5F)),
-        // Past the mace: heavier than it, so harder smashes and steeper drawbacks
         Map.entry("volucite", new Stat(1.05F, 9.5F)),
         Map.entry("lunatic", new Stat(1.1F, 9.5F)),
-        Map.entry("arsonist", new Stat(1.2F, 10.0F)),
+        Map.entry(
+            "arsonist",
+            new Stat(
+                1.2F,
+                10.0F,
+                0.8F
+            )
+        ),
         Map.entry("heavy", new Stat(1.3F, 11.7F)), // 1.3x the netherite hammer, as the Heavy Axe is to a netherite axe
         // Mutant Monsters' hulk hammer: mace weight, a step under the heavy hammer
         Map.entry("hulk", new Stat(1.0F, 9.0F))
@@ -88,7 +90,7 @@ public final class Hammers {
             context.modify(Hammers::isHammer, (builder, item) -> {
                 Stat stat = stat(item);
                 float hit = AerialGear.isAerial(item) ? stat.hit() * AerialGear.STAT_MULTIPLIER : stat.hit();
-                ItemAttributeModifiers attributes = attributes(hit, stat.weight(), isHeavyHammer(item));
+                ItemAttributeModifiers attributes = attributes(hit, stat.handling(), isHeavyHammer(item));
                 if (BuiltInRegistries.ITEM.getKey(item).equals(Identifier.fromNamespaceAndPath("mutantmonsters", "hulk_hammer"))) {
                     // The hulk hammer's swings knock back like a mutant zombie's fists.
                     attributes = attributes.withModifierAdded(Attributes.ATTACK_KNOCKBACK,
@@ -116,9 +118,8 @@ public final class Hammers {
             && (ns.equals("expanded_weaponry") || ns.equals("mms_weapons") || ns.equals("mutantmonsters"));
     }
 
-    /** Weight of a hammer, or 0 for anything that isn't one. */
-    public static float weight(Item item) {
-        return isHammer(item) ? stat(item).weight() : 0.0F;
+    public static float handling(Item item) {
+        return isHammer(item) ? stat(item).handling() : 0.0F;
     }
 
     /** Share of the mace's falling smash bonus this weapon deals: its weight. */
@@ -152,16 +153,16 @@ public final class Hammers {
     }
 
     // The heavy hammer takes the Heavy Axe's flat -10% (total) like the other heavy weapons, in place of the weight slowdown.
-    private static ItemAttributeModifiers attributes(float hit, float weight, boolean heavy) {
-        float speed = LIGHT_SPEED - SPEED_PER_WEIGHT * weight;
+    private static ItemAttributeModifiers attributes(float hit, float handling, boolean heavy) {
+        float speed = LIGHT_SPEED - SPEED_PER_WEIGHT * handling;
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder()
             .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, hit - 1.0F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
             .add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, speed - 4.0F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         if (heavy) {
             builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(SLOW_ID, -0.1F,
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND);
-        } else if (weight > 1.0F) {
-            builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(SLOW_ID, -(weight - 1.0F) * SLOW_PER_EXTRA_WEIGHT,
+        } else if (handling > 1.0F) {
+            builder.add(Attributes.MOVEMENT_SPEED, new AttributeModifier(SLOW_ID, -(handling - 1.0F) * SLOW_PER_EXTRA_WEIGHT,
                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE), EquipmentSlotGroup.MAINHAND);
         }
         return builder.build();

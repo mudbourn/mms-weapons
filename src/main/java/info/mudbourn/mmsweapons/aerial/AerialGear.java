@@ -2,6 +2,7 @@ package info.mudbourn.mmsweapons.aerial;
 
 import info.mudbourn.mmsweapons.material.PhoenixNames;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,6 +54,13 @@ public final class AerialGear {
 
     public static void register() {
         AerialCompat.registerComponents();
+
+        PhoenixArmor.register();
+
+        if (FabricLoader.getInstance().isModLoaded("frostiful")) {
+            PhoenixFrostResistance.register();
+        }
+
         DefaultItemComponentEvents.MODIFY.register(context ->
             context.modify(item -> isAerial(item) && isToolOrWeapon(item), (builder, item) -> {
                 Integer durability = item.components().get(DataComponents.MAX_DAMAGE);

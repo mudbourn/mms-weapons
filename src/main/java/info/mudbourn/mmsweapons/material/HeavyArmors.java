@@ -1,7 +1,10 @@
 package info.mudbourn.mmsweapons.material;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -18,13 +21,16 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 // Expanded Weaponry-style heavy armor in Aerial Hell and Enderscape materials.
 public final class HeavyArmors {
 
     private static final double SLOWNESS = -0.04;
     private static final List<Item> ITEMS = new ArrayList<>();
+    private static final Map<Item, Identifier> SHADOLINE = new LinkedHashMap<>();
 
     private HeavyArmors() {
     }
@@ -35,7 +41,7 @@ public final class HeavyArmors {
             ruby();
             // Aerial Hell's own armor, one tier heavier: +1 armor per slot, 20% more durability,
             // +1 toughness and +0.1 knockback resistance.
-            aerialHell("arsonist", 44, 6, 9, 10, 5, 13, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 4.0F, 0.2F);
+            aerialHell("arsonist", 44, 6, 9, 10, 5, 13, 15, SoundEvents.ARMOR_EQUIP_LEATHER, 6.0F, 0.2F);
             aerialHell("lunatic", 40, 5, 8, 9, 4, 12, 15, SoundEvents.ARMOR_EQUIP_GOLD, 2.5F, 0.1F);
             aerialHell("magmatic_gel", 8, 2, 4, 6, 3, 5, 25, SoundEvents.ARMOR_EQUIP_GOLD, 1.0F, 0.1F);
             aerialHell("obsidian", 44, 4, 7, 9, 4, 12, 10, SoundEvents.ARMOR_EQUIP_DIAMOND, 3.0F, 0.2F);
@@ -49,6 +55,8 @@ public final class HeavyArmors {
         }
         if (FabricLoader.getInstance().isModLoaded("enderscape")) {
             shadoline();
+
+            shadolineTraits();
         }
         CreativeModeTabEvents.modifyOutputEvent(CompatWeapons.EXPANDED_WEAPONRY_TAB).register(output -> ITEMS.forEach(output::accept));
         // Heavy helmets wear their own equipment asset, heavy_<material>_helmet, whose geo
@@ -141,6 +149,26 @@ public final class HeavyArmors {
         ));
     }
 
+    private static void shadolineTraits() {
+        DefaultItemComponentEvents.MODIFY.register(context -> SHADOLINE.forEach((item, original) -> context.modify(
+            item,
+            builder -> builder.set(
+                DataComponents.ATTRIBUTE_MODIFIERS,
+                ArmorExtras.add(
+                    modifiers(item),
+                    modifiers(BuiltInRegistries.ITEM.getValue(original))
+                )
+            )
+        )));
+    }
+
+    private static ItemAttributeModifiers modifiers(Item item) {
+        return item.components().getOrDefault(
+            DataComponents.ATTRIBUTE_MODIFIERS,
+            ItemAttributeModifiers.EMPTY
+        );
+    }
+
     private static final java.util.Set<String> AERIAL_HELL_ITEMS = java.util.Set.of("arsonist", "lunatic", "magmatic_gel", "obsidian", "volucite", "shadow");
 
     private static void set(String material, ArmorMaterial armor) {
@@ -152,7 +180,13 @@ public final class HeavyArmors {
             if (type == ArmorType.HELMET) {
                 HELMETS.put(item, material);
             }
-            CompatOrigin.record(item, CompatWeapons.source(material), "expanded_weaponry");
+
+            if (material.equals("shadoline")) {
+                SHADOLINE.put(
+                    item,
+                    Identifier.fromNamespaceAndPath("enderscape", "shadoline_" + type.getName())
+                );
+            }
         }
     }
 
