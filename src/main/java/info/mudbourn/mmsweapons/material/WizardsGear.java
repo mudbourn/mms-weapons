@@ -28,6 +28,7 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.spell_engine.api.item.weapon.StaffItem;
 import net.spell_engine.api.spell.SpellDataComponents;
+import net.spell_engine.api.spell.container.SpellChoice;
 import net.spell_engine.api.spell.container.SpellContainers;
 import net.spell_engine.rpg_series.item.Armor;
 
@@ -44,6 +45,7 @@ public final class WizardsGear {
     private static final String WIZARD_ROBES = "wizards:geo/wizard_robes.geo.json";
     private static final String PALADIN_ARMOR = "paladins:geo/paladin_armor.geo.json";
     private static final String PRIEST_ROBES = "paladins:geo/priest_robes.geo.json";
+    private static final String BARD_GARB = "bards_rpg:geo/troubadour_armor.geo.json";
     private static final float ETHERNANO_HASTE = 0.07457F;
     private static final float ETHERNANO_SPELL_BOOST = 1.3F;
     private static final int[] ROBE = {1, 3, 2, 1};
@@ -58,6 +60,9 @@ public final class WizardsGear {
     private record Caster(String school, String wandSpell, String staffSpell) {
     }
 
+    private record Instrument(String name, double damage, double speed, float arcane, float healing) {
+    }
+
     private record Tier(
         String name,
         TagKey<Item> repairs,
@@ -66,6 +71,7 @@ public final class WizardsGear {
         float castHaste,
         float wandPower,
         float staffPower,
+        float instrumentPower,
         int enchantability,
         Holder<SoundEvent> equipSound,
         Rarity rarity,
@@ -91,6 +97,23 @@ public final class WizardsGear {
         new Caster("frost", "frost_shard", "frostbolt")
     );
 
+    private static final List<Instrument> INSTRUMENTS = List.of(
+        new Instrument(
+            "lute",
+            4.0,
+            -3.0,
+            0.0F,
+            0.0F
+        ),
+        new Instrument(
+            "lyre",
+            2.0,
+            -2.2,
+            -1.5F,
+            1.5F
+        )
+    );
+
     private static final Map<String, Tier> TIERS = Map.of(
         "arsonist",
         new Tier(
@@ -101,6 +124,7 @@ public final class WizardsGear {
             ETHERNANO_HASTE,
             5.5F,
             7.0F,
+            4.5F,
             15,
             SoundEvents.ARMOR_EQUIP_NETHERITE,
             AerialHellRarities.MYTHICAL,
@@ -110,7 +134,19 @@ public final class WizardsGear {
                 new Set("wizards", "fire_robe", WIZARD_ROBES, ROBE, 30, List.of(mult("spell_power:fire", 0.3F), mult("spell_power:critical_chance", 0.03F))),
                 new Set("wizards", "frost_robe", WIZARD_ROBES, ROBE, 30, List.of(mult("spell_power:frost", 0.3F), mult("spell_power:critical_damage", 0.06F))),
                 new Set("paladins", "crusader_armor", PALADIN_ARMOR, PLATE, 37, List.of(add("minecraft:armor_toughness", 1.0F), add("spell_power:healing", 1.0F))),
-                new Set("paladins", "prior_robe", PRIEST_ROBES, ROBE, 30, List.of(mult("spell_power:healing", 0.3F), mult("spell_power:haste", 0.04F)))
+                new Set("paladins", "prior_robe", PRIEST_ROBES, ROBE, 30, List.of(mult("spell_power:healing", 0.3F), mult("spell_power:haste", 0.04F))),
+                new Set(
+                    "bards_rpg",
+                    "troubadour_garb",
+                    BARD_GARB,
+                    ROBE,
+                    30,
+                    List.of(
+                        mult("spell_power:arcane", 0.3F),
+                        mult("spell_power:healing", 0.3F),
+                        mult("minecraft:movement_speed", 0.05F)
+                    )
+                )
             )
         ),
         "ruby",
@@ -122,6 +158,7 @@ public final class WizardsGear {
             0.0F,
             5.0F,
             6.0F,
+            4.0F,
             14,
             SoundEvents.ARMOR_EQUIP_IRON,
             Rarity.COMMON,
@@ -131,7 +168,19 @@ public final class WizardsGear {
                 new Set("wizards", "fire_robe", WIZARD_ROBES, ROBE, 20, List.of(mult("spell_power:fire", 0.25F), mult("spell_power:critical_chance", 0.02F))),
                 new Set("wizards", "frost_robe", WIZARD_ROBES, ROBE, 20, List.of(mult("spell_power:frost", 0.25F), mult("spell_power:critical_damage", 0.05F))),
                 new Set("paladins", "templar_armor", PALADIN_ARMOR, PLATE, 25, List.of(add("spell_power:healing", 1.0F))),
-                new Set("paladins", "bishop_robe", PRIEST_ROBES, ROBE, 20, List.of(mult("spell_power:healing", 0.25F), mult("spell_power:haste", 0.03F)))
+                new Set("paladins", "bishop_robe", PRIEST_ROBES, ROBE, 20, List.of(mult("spell_power:healing", 0.25F), mult("spell_power:haste", 0.03F))),
+                new Set(
+                    "bards_rpg",
+                    "troubadour_garb",
+                    BARD_GARB,
+                    ROBE,
+                    20,
+                    List.of(
+                        mult("spell_power:arcane", 0.25F),
+                        mult("spell_power:healing", 0.25F),
+                        mult("minecraft:movement_speed", 0.05F)
+                    )
+                )
             )
         )
     );
@@ -171,6 +220,16 @@ public final class WizardsGear {
                 float staffPower = tier.staffPower() * tier.spellBoost();
                 CompatWeapons.add(tab("wizards"), item + "_wand", p -> staff(material, tier.style(p), 2.0, -2.4, power, wandPower, "wizards:" + caster.wandSpell()));
                 CompatWeapons.add(tab("wizards"), item + "_staff", p -> staff(material, tier.style(p), 4.0, -3.0, power, staffPower, "wizards:" + caster.staffSpell()));
+            }
+        }
+
+        if (loader.isModLoaded("bards_rpg")) {
+            for (Instrument instrument : INSTRUMENTS) {
+                CompatWeapons.add(
+                    tab("bards_rpg"),
+                    tier.name() + "_" + instrument.name(),
+                    p -> instrument(material, tier, instrument, p)
+                );
             }
         }
     }
@@ -257,7 +316,12 @@ public final class WizardsGear {
     }
 
     private static ResourceKey<CreativeModeTab> tab(String mod) {
-        return ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(mod, "generic"));
+        String path = mod.equals("bards_rpg") ? "general" : "generic";
+
+        return ResourceKey.create(
+            Registries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(mod, path)
+        );
     }
 
     private static Holder<Attribute> attribute(String id) {
@@ -272,6 +336,64 @@ public final class WizardsGear {
             .add(attribute(power), new AttributeModifier(BONUS_ID, amount, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
             .build());
         p.component(SpellDataComponents.SPELL_CONTAINER, SpellContainers.forMagicWeapon().withSpellId(Identifier.parse(spell)));
+        return new StaffItem(material, p);
+    }
+
+    private static Item instrument(ToolMaterial material, Tier tier, Instrument instrument, Item.Properties p) {
+        float arcane = (tier.instrumentPower() + instrument.arcane()) * tier.spellBoost();
+        float healing = (tier.instrumentPower() + instrument.healing()) * tier.spellBoost();
+
+        tier.style(p)
+            .durability(material.durability())
+            .enchantable(material.enchantmentValue())
+            .repairable(material.repairItems());
+
+        p.delayedComponent(DataComponents.ATTRIBUTE_MODIFIERS, context -> ItemAttributeModifiers.builder()
+            .add(
+                Attributes.ATTACK_DAMAGE,
+                new AttributeModifier(
+                    Item.BASE_ATTACK_DAMAGE_ID,
+                    instrument.damage(),
+                    AttributeModifier.Operation.ADD_VALUE
+                ),
+                EquipmentSlotGroup.MAINHAND
+            )
+            .add(
+                Attributes.ATTACK_SPEED,
+                new AttributeModifier(
+                    Item.BASE_ATTACK_SPEED_ID,
+                    instrument.speed(),
+                    AttributeModifier.Operation.ADD_VALUE
+                ),
+                EquipmentSlotGroup.MAINHAND
+            )
+            .add(
+                attribute("spell_power:arcane"),
+                new AttributeModifier(
+                    BONUS_ID,
+                    arcane,
+                    AttributeModifier.Operation.ADD_VALUE
+                ),
+                EquipmentSlotGroup.MAINHAND
+            )
+            .add(
+                attribute("spell_power:healing"),
+                new AttributeModifier(
+                    BONUS_ID,
+                    healing,
+                    AttributeModifier.Operation.ADD_VALUE
+                ),
+                EquipmentSlotGroup.MAINHAND
+            )
+            .build());
+
+        p.component(SpellDataComponents.SPELL_CONTAINER, SpellContainers.forMagicWeapon());
+
+        p.component(
+            SpellDataComponents.SPELL_CHOICE,
+            SpellChoice.of("bards_rpg:weapon/" + instrument.name())
+        );
+
         return new StaffItem(material, p);
     }
 }

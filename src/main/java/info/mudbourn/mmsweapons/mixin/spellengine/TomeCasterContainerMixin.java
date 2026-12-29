@@ -16,7 +16,9 @@ public abstract class TomeCasterContainerMixin {
     private static void mmsWeapons$castsMagic(ItemStack stack, CallbackInfoReturnable<SpellContainer> cir) {
         SpellContainer container = cir.getReturnValue();
         if (container != null && container.access() != SpellContainer.ContentType.MAGIC && TomeCasters.isCaster(stack)) {
-            cir.setReturnValue(container.withContentType(SpellContainer.ContentType.MAGIC));
+            boolean ranged = container.access() == SpellContainer.ContentType.ARCHERY;
+
+            cir.setReturnValue(container.withContentType(ranged ? SpellContainer.ContentType.ANY : SpellContainer.ContentType.MAGIC));
         }
     }
 }

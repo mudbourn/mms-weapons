@@ -8,6 +8,10 @@
     {
       "id": "mms_weapons:ruby_holy_staff",
       "required": false
+    },
+    {
+      "id": "#bards_rpg:lyres",
+      "required": false
     }
   ]
 }

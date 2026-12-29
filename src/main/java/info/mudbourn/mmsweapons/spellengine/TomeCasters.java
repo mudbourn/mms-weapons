@@ -29,26 +29,39 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// Daggers, morningstars, hammers, sickles and twin blades that cast tome spells at four fifths of a wand's power.
 public final class TomeCasters {
 
     public static final TagKey<Item> TAG = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("mms_weapons", "tome_casters"));
     private static final TagKey<Item> SPELL_BOOKS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("spell_engine", "spell_books"));
-    private static final Map<String, Float> TIER_POWER = Map.of("light", 2.4F, "medium", 4.0F, "heavy", 4.4F);
-    private static final List<String> SCHOOLS = List.of("arcane", "fire", "frost");
+    private static final TagKey<Item> BARD_WEAPONS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("mms_weapons", "bard_weapons"));
+
+    private static final Map<String, Map<String, Float>> TIER_POWER = Map.of(
+        "tome_casters/light",
+        tome(2.4F),
+        "tome_casters/medium",
+        tome(4.0F),
+        "tome_casters/heavy",
+        tome(4.4F),
+        "bard_weapons/light",
+        bard(1.5F, 1.0F),
+        "bard_weapons/medium",
+        bard(2.25F, 1.5F),
+        "bard_weapons/heavy",
+        bard(3.0F, 2.0F)
+    );
 
     private TomeCasters() {
     }
 
     public static void register() {
-        Map<Identifier, Float> power = loadPower();
+        Map<Identifier, Map<String, Float>> power = loadPower();
         DefaultItemComponentEvents.MODIFY.register(context ->
             context.modify(item -> power.containsKey(BuiltInRegistries.ITEM.getKey(item)), (builder, item) ->
                 builder.set(DataComponents.ATTRIBUTE_MODIFIERS, withPower(item, power.get(BuiltInRegistries.ITEM.getKey(item))))));
     }
 
     public static boolean isCaster(ItemStack stack) {
-        return stack.is(TAG);
+        return stack.is(TAG) || stack.is(BARD_WEAPONS);
     }
 
     public static List<SpellContainerSource.SourcedContainer> withoutLockedBooks(Player player, List<SpellContainerSource.SourcedContainer> sources) {
@@ -59,7 +72,7 @@ public final class TomeCasters {
         return sources.stream().filter(source -> !source.itemStack().is(SPELL_BOOKS)).toList();
     }
 
-    private static ItemAttributeModifiers withPower(Item item, float power) {
+    private static ItemAttributeModifiers withPower(Item item, Map<String, Float> power) {
         ItemAttributeModifiers.Builder rebuilt = ItemAttributeModifiers.builder();
         ItemAttributeModifiers current = item.components().get(DataComponents.ATTRIBUTE_MODIFIERS);
         if (current != null) {
@@ -67,19 +80,47 @@ public final class TomeCasters {
                 rebuilt.add(entry.attribute(), entry.modifier(), entry.slot());
             }
         }
-        for (String school : SCHOOLS) {
+        power.forEach((school, amount) -> {
             Holder<Attribute> attribute = BuiltInRegistries.ATTRIBUTE.get(Identifier.fromNamespaceAndPath("spell_power", school)).orElseThrow();
-            rebuilt.add(attribute,
-                new AttributeModifier(Identifier.fromNamespaceAndPath("mms_weapons", "tome_caster_" + school), power, AttributeModifier.Operation.ADD_VALUE),
-                EquipmentSlotGroup.MAINHAND);
-        }
+
+            rebuilt.add(
+                attribute,
+                new AttributeModifier(
+                    Identifier.fromNamespaceAndPath("mms_weapons", "tome_caster_" + school),
+                    amount,
+                    AttributeModifier.Operation.ADD_VALUE
+                ),
+                EquipmentSlotGroup.MAINHAND
+            );
+        });
+
         return rebuilt.build();
     }
 
-    private static Map<Identifier, Float> loadPower() {
-        Map<Identifier, Float> power = new HashMap<>();
-        for (Map.Entry<String, Float> tier : TIER_POWER.entrySet()) {
-            String path = "/data/mms_weapons/tags/item/tome_casters/" + tier.getKey() + ".json";
+    private static Map<String, Float> tome(float power) {
+        return Map.of(
+            "arcane",
+            power,
+            "fire",
+            power,
+            "frost",
+            power
+        );
+    }
+
+    private static Map<String, Float> bard(float arcane, float healing) {
+        return Map.of(
+            "arcane",
+            arcane,
+            "healing",
+            healing
+        );
+    }
+
+    private static Map<Identifier, Map<String, Float>> loadPower() {
+        Map<Identifier, Map<String, Float>> power = new HashMap<>();
+        for (Map.Entry<String, Map<String, Float>> tier : TIER_POWER.entrySet()) {
+            String path = "/data/mms_weapons/tags/item/" + tier.getKey() + ".json";
             try (Reader reader = new InputStreamReader(TomeCasters.class.getResourceAsStream(path), StandardCharsets.UTF_8)) {
                 for (JsonElement value : JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("values")) {
                     String id = value.isJsonObject() ? ((JsonObject) value).get("id").getAsString() : value.getAsString();

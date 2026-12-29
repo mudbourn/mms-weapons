@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:rabbit_hide",
+    "B": "#minecraft:wool",
+    "C": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "BAB",
+    "C C",
+    "A A"
+  ],
+  "result": {
+    "id": "bards_rpg:troubadour_garb_legs"
+  }
+}

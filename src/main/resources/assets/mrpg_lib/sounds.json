@@ -1,0 +1,85 @@
+{
+  "air_magic_cast1": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.air_magic_cast1",
+    "sounds": [
+      "mrpg_lib:air_magic_cast1"
+    ]
+  },
+  "air_magic_impact1": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.air_magic_impact1",
+    "sounds": [
+      "mrpg_lib:air_magic_impact1"
+    ]
+  },
+  "air_magic_impact2": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.air_magic_impact2",
+    "sounds": [
+      "mrpg_lib:air_magic_impact2"
+    ]
+  },
+  "air_magic_impact3": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.air_magic_impact3",
+    "sounds": [
+      "mrpg_lib:air_magic_impact3"
+    ]
+  },
+  "earth_magic_cast1": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.earth_magic_cast1",
+    "sounds": [
+      "mrpg_lib:earth_magic_cast1"
+    ]
+  },
+  "earth_magic_impact1": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.earth_magic_impact1",
+    "sounds": [
+      "mrpg_lib:earth_magic_impact1"
+    ]
+  },
+  "earth_magic_impact2": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.earth_magic_impact2",
+    "sounds": [
+      "mrpg_lib:earth_magic_impact2"
+    ]
+  },
+  "water_magic_impact1": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.water_magic_impact1",
+    "sounds": [
+      "mrpg_lib:water_magic_impact1"
+    ]
+  },
+  "water_release_1": {
+    "category": "player",
+    "subtitle": "subtitles.mrpg_lib.water_release_1",
+    "sounds": [
+      "mrpg_lib:water_release_1"
+    ]
+  },
+  "lightning_thunder": {
+    "category": "weather",
+    "subtitle": "subtitles.mrpg_lib.lightning_thunder",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.thunder",
+        "type": "event"
+      }
+    ]
+  },
+  "lightning_strike": {
+    "category": "weather",
+    "subtitle": "subtitles.mrpg_lib.lightning_strike",
+    "sounds": [
+      {
+        "name": "minecraft:entity.lightning_bolt.impact",
+        "type": "event"
+      }
+    ]
+  }
+}

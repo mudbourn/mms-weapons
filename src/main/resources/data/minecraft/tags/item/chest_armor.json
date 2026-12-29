@@ -76,6 +76,14 @@
     {
       "id": "mms_weapons:ruby_bishop_robe_chest",
       "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_troubadour_garb_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_troubadour_garb_chest",
+      "required": false
     }
   ]
 }

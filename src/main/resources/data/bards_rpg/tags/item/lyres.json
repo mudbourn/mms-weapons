@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "mms_weapons:ruby_lyre",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_lyre",
+      "required": false
+    }
+  ]
+}

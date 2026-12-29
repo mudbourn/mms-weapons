@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "mrpg_lib:warden_upgrade_crystal",
+      "required": false
+    },
+    {
+      "id": "mrpg_lib:virtuoso_upgrade_crystal",
+      "required": false
+    }
+  ]
+}

@@ -53,7 +53,8 @@ public final class CompatWeapons {
 
     public static void register() {
         FabricLoader loader = FabricLoader.getInstance();
-        boolean casters = loader.isModLoaded("spell_engine") && (loader.isModLoaded("wizards") || loader.isModLoaded("paladins"));
+        boolean casters = loader.isModLoaded("spell_engine")
+            && (loader.isModLoaded("wizards") || loader.isModLoaded("paladins") || loader.isModLoaded("bards_rpg"));
         if (casters) {
             WizardsGear.registerAttributes();
         }

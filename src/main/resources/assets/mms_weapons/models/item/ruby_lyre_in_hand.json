@@ -1,0 +1,7 @@
+{
+  "parent": "bards_rpg:item/generic_lyre",
+  "textures": {
+    "0": "mms_weapons:item/ruby_lyre_in_hand",
+    "particle": "mms_weapons:item/ruby_lyre_in_hand"
+  }
+}

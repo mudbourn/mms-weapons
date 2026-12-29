@@ -24,6 +24,10 @@
     {
       "id": "mms_weapons:ruby_frost_staff",
       "required": false
+    },
+    {
+      "id": "#bards_rpg:lutes",
+      "required": false
     }
   ]
 }

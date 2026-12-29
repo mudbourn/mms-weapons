@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "group": "disassemble",
+  "ingredient": "bards_rpg:troubadour_garb_feet",
+  "result": {
+    "id": "minecraft:iron_nugget"
+  }
+}

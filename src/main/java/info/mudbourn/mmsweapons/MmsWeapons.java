@@ -65,8 +65,16 @@ public class MmsWeapons implements ModInitializer {
             info.mudbourn.mmsweapons.spellengine.TomeCasters.register();
         }
 
+        if (info.mudbourn.mmsweapons.magic.Magic.active()) {
+            info.mudbourn.mmsweapons.magic.Magic.register();
+        }
+
         if (FabricLoader.getInstance().isModLoaded("paladins")) {
             info.mudbourn.mmsweapons.paladins.PaladinsTrades.register();
+        }
+
+        if (FabricLoader.getInstance().isModLoaded("bards_rpg")) {
+            info.mudbourn.mmsweapons.bard.BardRecipes.register();
         }
 
         LOG.info("MMS Weapons loaded: weapon tuning, throwable melee, anchor chain throw, focus barrage, mace smash, longbow tuning.");

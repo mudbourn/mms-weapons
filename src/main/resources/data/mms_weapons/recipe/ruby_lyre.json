@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": "aerialhell:ruby",
+    "R": "minecraft:string"
+  },
+  "pattern": [
+    "MRM",
+    "MRM",
+    " M "
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_lyre"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "bards_rpg"
+      ]
+    }
+  ]
+}

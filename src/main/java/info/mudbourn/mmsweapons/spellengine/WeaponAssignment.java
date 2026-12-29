@@ -3,13 +3,16 @@ package info.mudbourn.mmsweapons.spellengine;
 import info.mudbourn.mmsweapons.WeaponTuning;
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
 import info.mudbourn.mmsweapons.focus.Focus;
+import info.mudbourn.mmsweapons.magic.MagicSpells;
 import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
 import info.mudbourn.mmsweapons.throwable.Hammers;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
 import info.mudbourn.mmsweapons.throwable.SeaKingsOmen;
 import info.mudbourn.mmsweapons.throwable.sickle.SickleThrowing;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.spell_engine.api.spell.container.SpellContainer;
@@ -25,6 +28,13 @@ public final class WeaponAssignment {
     private static final Logger LOG = LoggerFactory.getLogger("mms_weapons");
 
     private static final int OWN_SKILL_SLOT = 2;
+
+    private static final String SWIFT_STRIKES = "rpg_series:swift_strikes";
+
+    private static final TagKey<Item> RAPIERS = TagKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath("mms_weapons", "rapiers")
+    );
 
     private WeaponAssignment() {
     }
@@ -43,6 +53,11 @@ public final class WeaponAssignment {
             boolean changed = false;
             if (Focus.spellFocus(stack)) {
                 continue;
+            }
+            if (stack.is(RAPIERS)) {
+                spells.remove(SWIFT_STRIKES);
+                spells.addFirst(SWIFT_STRIKES);
+                changed = true;
             }
             String focusSkill = info.mudbourn.mmsweapons.aerial.AerialGear.isHeavy(item) ? SpellEngineBarrage.SHOCKWAVE_ID : SpellEngineBarrage.SPELL_ID;
             if (info.mudbourn.mmsweapons.focus.Whirlwind.guardWeapon(stack)) {
@@ -111,6 +126,10 @@ public final class WeaponAssignment {
 
         if (WeaponTuning.isHatchet(stack.getItem())) {
             return WeaponSkills.TOMAHAWK_THROW;
+        }
+
+        if (stack.is(RAPIERS)) {
+            return MagicSpells.puncture.id();
         }
 
         return null;

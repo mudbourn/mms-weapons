@@ -1,0 +1,7 @@
+{
+  "parent": "bards_rpg:item/generic_lute",
+  "textures": {
+    "4": "mms_weapons:item/ruby_lute_in_hand",
+    "particle": "mms_weapons:item/ruby_lute_in_hand"
+  }
+}

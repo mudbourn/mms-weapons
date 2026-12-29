@@ -1,6 +1,7 @@
 package info.mudbourn.mmsweapons.focus;
 
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
+import info.mudbourn.mmsweapons.jousting.Jousting;
 
 import com.mojang.serialization.Codec;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
@@ -175,7 +176,7 @@ public final class Focus {
             return false;
         }
 
-        if (stack.has(DataComponents.KINETIC_WEAPON)) {
+        if (stack.has(DataComponents.KINETIC_WEAPON) && !Jousting.isRapier(stack.getItem())) {
             return false;
         }
 

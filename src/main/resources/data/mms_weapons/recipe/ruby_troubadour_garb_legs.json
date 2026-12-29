@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:rabbit_hide",
+    "B": "#minecraft:wool",
+    "C": "aerialhell:ruby"
+  },
+  "pattern": [
+    "BAB",
+    "C C",
+    "A A"
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_troubadour_garb_legs"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "bards_rpg"
+      ]
+    }
+  ]
+}

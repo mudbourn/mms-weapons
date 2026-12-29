@@ -5,6 +5,9 @@
   "name": "MMS Weapons",
   "description": "Melee and ranged weapon compat for MMSLive01. Per-item combat tuning, throwable pikes and sickles, the Bountiful Fish anchor chain throw, the focus barrage, the mace smash on hammers, tuna swing sounds, Expanded Weaponry longbow tuning, and 3D models for other mods' weapons.",
   "environment": "*",
+  "provides": [
+    "mrpg_lib"
+  ],
   "entrypoints": {
     "main": [
       "info.mudbourn.mmsweapons.MmsWeapons"
@@ -26,6 +29,7 @@
     "mms_weapons.aerial.mixins.json",
     "mms_weapons.aerialcompat.mixins.json",
     "mms_weapons.enchant.mixins.json",
+    "mms_weapons.magic.mixins.json",
     "mms_weapons.jousting.mixins.json",
     {
       "config": "mms_weapons.combatamenities.client.mixins.json",
@@ -97,6 +101,7 @@
     "sounds": "*",
     "frostiful": "*",
     "spell_engine": "*",
+    "spell_power": "*",
     "paladins": "*"
   }
 }

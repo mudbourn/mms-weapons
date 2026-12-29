@@ -24,6 +24,14 @@
     {
       "id": "mms_weapons:ruby_frost_staff",
       "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_lute",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_lyre",
+      "required": false
     }
   ]
 }

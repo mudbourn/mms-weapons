@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class MeleeAttackRangeMixin {
 
     @WrapOperation(
-        method = "createMeleeAttacks",
+        method = "convert",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;entityInteractionRange()D")
     )
     private static double mms$weaponReach(ServerPlayer player, Operation<Double> original) {

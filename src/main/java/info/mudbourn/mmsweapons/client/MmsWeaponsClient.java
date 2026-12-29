@@ -46,6 +46,10 @@ public class MmsWeaponsClient implements ClientModInitializer {
             info.mudbourn.mmsweapons.client.spellengine.SpellBindsClient.register();
         }
 
+        if (info.mudbourn.mmsweapons.magic.Magic.active()) {
+            info.mudbourn.mmsweapons.client.magic.MagicClient.register();
+        }
+
         GlowItemModel.register();
 
         // Class sets wear their netherite set's 3D model with their own texture, and Ethernano accents glow.

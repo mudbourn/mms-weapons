@@ -128,6 +128,38 @@
     {
       "id": "mms_weapons:ruby_bishop_robe_feet",
       "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_troubadour_garb_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_troubadour_garb_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_troubadour_garb_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_troubadour_garb_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_troubadour_garb_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_troubadour_garb_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_troubadour_garb_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_troubadour_garb_feet",
+      "required": false
     }
   ]
 }

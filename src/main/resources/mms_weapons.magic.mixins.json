@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "package": "info.mudbourn.mmsweapons.mixin.magic",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "info.mudbourn.mmsweapons.mixin.spellengine.SpellEngineMixinGate",
+  "mixins": [
+    "SpellSchoolWeaknessMixin",
+    "SpellSchoolsMixin"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:feather",
+    "B": "minecraft:rabbit_hide",
+    "C": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    "B B"
+  ],
+  "result": {
+    "id": "bards_rpg:troubadour_garb_head"
+  }
+}

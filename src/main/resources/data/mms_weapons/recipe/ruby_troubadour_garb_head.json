@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:feather",
+    "B": "minecraft:rabbit_hide",
+    "C": "aerialhell:ruby"
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    "B B"
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_troubadour_garb_head"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "bards_rpg"
+      ]
+    }
+  ]
+}

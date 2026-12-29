@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "weaponsexpanded:iron_rapier",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:diamond_rapier",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:azurite_rapier",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_rapier",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadoline_rapier",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:shadow_rapier",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:stellar_stone_rapier",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:chain_crossbow",
+      "required": false
+    }
+  ]
+}
