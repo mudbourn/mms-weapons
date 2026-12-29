@@ -2,14 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "I": "minecraft:iron_ingot",
+    "G": "minecraft:gold_ingot",
     "R": "aerialhell:ruby",
     "T": "minecraft:ghast_tear"
   },
   "pattern": [
-    "RTR",
-    "I I",
-    "R R"
+    "GTG",
+    "R R",
+    "G G"
   ],
   "result": {
     "id": "mms_weapons:ruby_templar_armor_legs"

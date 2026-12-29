@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "I": "minecraft:iron_ingot",
+    "G": "minecraft:gold_ingot",
     "R": "aerialhell:ruby"
   },
   "pattern": [
-    "I I",
-    "R R"
+    "R R",
+    "G G"
   ],
   "result": {
     "id": "mms_weapons:ruby_templar_armor_feet"
