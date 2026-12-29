@@ -44,6 +44,8 @@ public final class WizardsGear {
     private static final String WIZARD_ROBES = "wizards:geo/wizard_robes.geo.json";
     private static final String PALADIN_ARMOR = "paladins:geo/paladin_armor.geo.json";
     private static final String PRIEST_ROBES = "paladins:geo/priest_robes.geo.json";
+    private static final float ETHERNANO_HASTE = 0.07457F;
+    private static final float ETHERNANO_SPELL_BOOST = 1.3F;
     private static final int[] ROBE = {1, 3, 2, 1};
     private static final int[] PLATE = {3, 8, 6, 3};
 
@@ -60,6 +62,8 @@ public final class WizardsGear {
         String name,
         TagKey<Item> repairs,
         float boost,
+        float spellBoost,
+        float castHaste,
         float wandPower,
         float staffPower,
         int enchantability,
@@ -78,7 +82,7 @@ public final class WizardsGear {
     private record Piece(Tier tier, Set set) {
     }
 
-    public record Worn(Identifier geo, Identifier texture, List<Item> pieces) {
+    public record Worn(Identifier geo, Identifier texture, boolean glowing, List<Item> pieces) {
     }
 
     private static final List<Caster> CASTERS = List.of(
@@ -93,6 +97,8 @@ public final class WizardsGear {
             "arsonist",
             repairs("repairs_arsonist_material"),
             AerialGear.STAT_MULTIPLIER,
+            ETHERNANO_SPELL_BOOST,
+            ETHERNANO_HASTE,
             5.5F,
             7.0F,
             15,
@@ -112,6 +118,8 @@ public final class WizardsGear {
             "ruby",
             repairs("repairs_ruby_material"),
             1.0F,
+            1.0F,
+            0.0F,
             5.0F,
             6.0F,
             14,
@@ -159,8 +167,8 @@ public final class WizardsGear {
             for (Caster caster : CASTERS) {
                 String item = tier.name() + "_" + caster.school();
                 String power = "spell_power:" + caster.school();
-                float wandPower = tier.wandPower() * tier.boost();
-                float staffPower = tier.staffPower() * tier.boost();
+                float wandPower = tier.wandPower() * tier.spellBoost();
+                float staffPower = tier.staffPower() * tier.spellBoost();
                 CompatWeapons.add(tab("wizards"), item + "_wand", p -> staff(material, tier.style(p), 2.0, -2.4, power, wandPower, "wizards:" + caster.wandSpell()));
                 CompatWeapons.add(tab("wizards"), item + "_staff", p -> staff(material, tier.style(p), 4.0, -3.0, power, staffPower, "wizards:" + caster.staffSpell()));
             }
@@ -199,6 +207,7 @@ public final class WizardsGear {
         WORN.add(new Worn(
             Identifier.parse(set.geo()),
             Identifier.fromNamespaceAndPath("mms_weapons", "textures/armor/" + name + ".png"),
+            tier.castHaste() > 0.0F,
             pieces
         ));
     }
@@ -214,7 +223,14 @@ public final class WizardsGear {
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder()
             .add(Attributes.ARMOR, new AttributeModifier(id, armor, AttributeModifier.Operation.ADD_VALUE), slot);
         for (Bonus bonus : piece.set().bonuses()) {
-            builder.add(attribute(bonus.attribute()), new AttributeModifier(id, bonus.value() * boost, bonus.op()), slot);
+            builder.add(attribute(bonus.attribute()), new AttributeModifier(id, bonus.value() * piece.tier().spellBoost(), bonus.op()), slot);
+        }
+        if (piece.tier().castHaste() > 0.0F) {
+            Identifier castingId = Identifier.fromNamespaceAndPath("mms_weapons", "ethernano_casting." + type.getName());
+            builder.add(
+                attribute("spell_power:haste"),
+                new AttributeModifier(castingId, piece.tier().castHaste(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+                slot);
         }
         return builder.build();
     }

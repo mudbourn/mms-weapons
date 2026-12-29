@@ -75,6 +75,7 @@ jar {
     from("LICENSE") {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
+    from("LICENSE_ARMOR_ART.md")
 }
 
 // Fails the build when a helper class sits in a mixin package.

@@ -2,11 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
+    "E": "mms_weapons:holy_ethernano",
     "h": "aerialhell:arsonist_ingot",
     "s": "aerialhell:sky_stick"
   },
   "pattern": [
-    "hhh",
+    "hEh",
     "hsh",
     " s "
   ],

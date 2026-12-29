@@ -20,7 +20,7 @@ import net.spell_engine.rpg_series.item.Shield;
 import java.util.List;
 import java.util.Map;
 
-// Holy wands, holy staves and kite shields in the pack materials, built the way Paladins builds its own.
+// Kite shields in the pack materials, and holy wands and staves in ruby and phoenix, built the way Paladins builds its own.
 final class PaladinsWeapons {
 
     private static final ResourceKey<CreativeModeTab> TAB = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath("paladins", "generic"));
@@ -31,22 +31,24 @@ final class PaladinsWeapons {
     private static final Identifier TOUGHNESS_ID = Identifier.fromNamespaceAndPath("mms_weapons", "kite_shield_toughness");
     private static final Identifier HEALTH_ID = Identifier.fromNamespaceAndPath("mms_weapons", "kite_shield_health");
 
-    // The Paladins tier each pack material is matched to: its wand and staff healing power. Kite shields follow ShieldTiers.
     private record Tier(float wandPower, float staffPower) {
     }
 
-    private static final Map<String, Tier> TIERS = Map.ofEntries(
-        Map.entry("azurite", new Tier(3.0F, 4.5F)),
-        Map.entry("ruby", new Tier(5.0F, 6.0F)),
-        Map.entry("shadoline", new Tier(5.0F, 6.0F)),
-        Map.entry("magmatic_gel", new Tier(3.0F, 4.5F)),
-        Map.entry("sky_wood", new Tier(3.0F, 4.5F)),
-        Map.entry("stellar_stone", new Tier(3.0F, 4.5F)),
-        Map.entry("obsidian", new Tier(4.0F, 5.0F)),
-        Map.entry("arsonist", new Tier(8.25F, 10.5F)),
-        Map.entry("lunatic", new Tier(5.0F, 6.0F)),
-        Map.entry("volucite", new Tier(5.0F, 6.0F)),
-        Map.entry("shadow", new Tier(4.0F, 5.0F))
+    private static final Map<String, Tier> TIERS = Map.of(
+        "ruby", new Tier(5.0F, 6.0F),
+        "arsonist", new Tier(7.15F, 9.1F)
+    );
+
+    private static final Map<String, String> RETIRED = Map.of(
+        "azurite", "",
+        "magmatic_gel", "",
+        "sky_wood", "",
+        "stellar_stone", "",
+        "obsidian", "",
+        "shadow", "",
+        "shadoline", "diamond_",
+        "lunatic", "diamond_",
+        "volucite", "diamond_"
     );
 
     private PaladinsWeapons() {
@@ -54,9 +56,21 @@ final class PaladinsWeapons {
 
     static void register(String name, ToolMaterial material) {
         Tier tier = TIERS.get(name);
-        CompatWeapons.add(TAB, name + "_holy_wand", p -> staff(material, p, 2.0, -2.4, tier.wandPower(), HEAL));
-        CompatWeapons.add(TAB, name + "_holy_staff", p -> staff(material, p, 4.0, -3.0, tier.staffPower(), HOLY_SHOCK));
+        if (tier != null) {
+            CompatWeapons.add(TAB, name + "_holy_wand", p -> staff(material, p, 2.0, -2.4, tier.wandPower(), HEAL));
+            CompatWeapons.add(TAB, name + "_holy_staff", p -> staff(material, p, 4.0, -3.0, tier.staffPower(), HOLY_SHOCK));
+        } else {
+            retire(name, "holy_wand");
+            retire(name, "holy_staff");
+        }
         CompatWeapons.add(TAB, name + "_kite_shield", p -> kiteShield(name, material, p));
+    }
+
+    private static void retire(String name, String kind) {
+        BuiltInRegistries.ITEM.addAlias(
+            Identifier.fromNamespaceAndPath("mms_weapons", name + "_" + kind),
+            Identifier.fromNamespaceAndPath("paladins", RETIRED.get(name) + kind)
+        );
     }
 
     private static Item staff(ToolMaterial material, Item.Properties p, double damage, double speed, float power, Identifier spell) {

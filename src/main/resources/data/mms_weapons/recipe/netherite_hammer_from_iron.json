@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "expanded_weaponry:iron_hammer",
+  "addition": "#minecraft:netherite_tool_materials",
+  "result": {
+    "id": "expanded_weaponry:netherite_hammer"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "expanded_weaponry"
+      ]
+    }
+  ]
+}

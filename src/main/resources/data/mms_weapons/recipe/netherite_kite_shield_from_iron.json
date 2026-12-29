@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "paladins:iron_kite_shield",
+  "addition": "#minecraft:netherite_tool_materials",
+  "result": {
+    "id": "paladins:netherite_kite_shield"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "paladins"
+      ]
+    }
+  ]
+}

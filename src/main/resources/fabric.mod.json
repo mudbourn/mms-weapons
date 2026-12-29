@@ -54,6 +54,10 @@
     {
       "config": "mms_weapons.spellengine.client.mixins.json",
       "environment": "client"
+    },
+    {
+      "config": "mms_weapons.plate.client.mixins.json",
+      "environment": "client"
     }
   ],
   "depends": {

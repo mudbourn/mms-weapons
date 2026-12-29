@@ -78,6 +78,9 @@ public final class CompatWeapons {
                 ShadowTools.register(material);
             }
         });
+        if (casters && loader.isModLoaded("aerialhell")) {
+            Ethernano.register();
+        }
         TABS.forEach((tab, items) -> CreativeModeTabEvents.modifyOutputEvent(tab).register(output -> items.forEach(output::accept)));
     }
 

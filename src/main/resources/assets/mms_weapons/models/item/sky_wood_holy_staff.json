@@ -1,6 +1,0 @@
-{
-  "parent": "paladins:item/base/staff_24",
-  "textures": {
-    "layer0": "mms_weapons:item/sky_wood_holy_staff"
-  }
-}

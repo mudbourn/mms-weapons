@@ -4,8 +4,17 @@
     "cases": [
       {
         "model": {
-          "type": "minecraft:model",
-          "model": "mms_weapons:item/arsonist_hammer"
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "mms_weapons:item/arsonist_hammer"
+            },
+            {
+              "type": "mms_weapons:glow",
+              "model": "mms_weapons:item/arsonist_hammer_glow"
+            }
+          ]
         },
         "when": [
           "gui",
@@ -15,8 +24,17 @@
       }
     ],
     "fallback": {
-      "type": "minecraft:model",
-      "model": "mms_weapons:item/arsonist_hammer_in_hand"
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "mms_weapons:item/arsonist_hammer_in_hand"
+        },
+        {
+          "type": "mms_weapons:glow",
+          "model": "mms_weapons:item/arsonist_hammer_in_hand_glow"
+        }
+      ]
     },
     "property": "minecraft:display_context"
   }

@@ -11,8 +11,17 @@
           "on_shelf"
         ],
         "model": {
-          "type": "minecraft:model",
-          "model": "mms_weapons:item/arsonist_morningstar"
+          "type": "minecraft:composite",
+          "models": [
+            {
+              "type": "minecraft:model",
+              "model": "mms_weapons:item/arsonist_morningstar"
+            },
+            {
+              "type": "mms_weapons:glow",
+              "model": "mms_weapons:item/arsonist_morningstar_glow"
+            }
+          ]
         }
       }
     ],
@@ -24,8 +33,17 @@
         "type": "minecraft:empty"
       },
       "on_false": {
-        "type": "minecraft:model",
-        "model": "mms_weapons:item/arsonist_morningstar"
+        "type": "minecraft:composite",
+        "models": [
+          {
+            "type": "minecraft:model",
+            "model": "mms_weapons:item/arsonist_morningstar"
+          },
+          {
+            "type": "mms_weapons:glow",
+            "model": "mms_weapons:item/arsonist_morningstar_glow"
+          }
+        ]
       }
     }
   }

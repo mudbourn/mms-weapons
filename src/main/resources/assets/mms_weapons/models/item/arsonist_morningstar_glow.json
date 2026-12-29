@@ -1,0 +1,7 @@
+{
+  "parent": "paladins:item/base/mace",
+  "textures": {
+    "1": "mms_weapons:item/arsonist_morningstar_3d_glow",
+    "particle": "mms_weapons:item/arsonist_morningstar_3d_glow"
+  }
+}

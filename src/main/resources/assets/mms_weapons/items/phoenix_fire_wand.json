@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
+    "type": "mms_weapons:glow",
     "model": "mms_weapons:item/arsonist_fire_wand"
   }
 }

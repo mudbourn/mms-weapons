@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mms_weapons:prismatic_shard",
+    "runes:arcane_stone"
+  ],
+  "result": {
+    "id": "mms_weapons:arcane_prismatic_shard"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "runes",
+        "wizards"
+      ]
+    }
+  ]
+}

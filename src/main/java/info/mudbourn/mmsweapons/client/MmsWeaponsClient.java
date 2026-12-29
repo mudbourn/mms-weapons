@@ -6,6 +6,7 @@ import info.mudbourn.mmsweapons.client.focus.BarrageClient;
 import info.mudbourn.mmsweapons.client.focus.FocusHoldOffClient;
 import info.mudbourn.mmsweapons.client.spellengine.SpellEngineBarrageClient;
 import info.mudbourn.mmsweapons.client.material.CompatShieldClient;
+import info.mudbourn.mmsweapons.client.material.GlowItemModel;
 import info.mudbourn.mmsweapons.client.shieldbash.ShieldRamClient;
 import info.mudbourn.mmsweapons.client.throwable.ThrownSickleRenderer;
 import info.mudbourn.mmsweapons.client.throwable.ThrownWeaponRenderer;
@@ -45,10 +46,13 @@ public class MmsWeaponsClient implements ClientModInitializer {
             info.mudbourn.mmsweapons.client.spellengine.SpellBindsClient.register();
         }
 
-        // Arsonist class sets wear their netherite set's 3D model with an arsonist texture.
+        GlowItemModel.register();
+
+        // Class sets wear their netherite set's 3D model with their own texture, and Ethernano accents glow.
         for (info.mudbourn.mmsweapons.material.WizardsGear.Worn worn : info.mudbourn.mmsweapons.material.WizardsGear.WORN) {
+            net.rpg_foundation.armor_api.client.GeoArmorRenderer renderer = net.rpg_foundation.armor_api.client.GeoArmorRenderer.of(worn.geo(), worn.texture());
             net.rpg_foundation.armor_api.client.ArmorRenderers.register(
-                net.rpg_foundation.armor_api.client.GeoArmorRenderer.of(worn.geo(), worn.texture()),
+                worn.glowing() ? renderer.glow() : renderer,
                 worn.pieces().toArray(new net.minecraft.world.level.ItemLike[0]));
         }
 

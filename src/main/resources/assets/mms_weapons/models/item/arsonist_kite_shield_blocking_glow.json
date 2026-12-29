@@ -1,0 +1,7 @@
+{
+  "parent": "paladins:item/base/metal_kite_shield_b_blocking",
+  "textures": {
+    "0": "mms_weapons:item/arsonist_kite_shield_glow",
+    "particle": "mms_weapons:item/arsonist_kite_shield_glow"
+  }
+}

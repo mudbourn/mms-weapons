@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "info.mudbourn.mmsweapons.mixin.plate",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "info.mudbourn.mmsweapons.mixin.plate.PlateMixinGate",
+  "client": [
+    "HumanoidArmorLayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
