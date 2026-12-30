@@ -2,6 +2,7 @@ package info.mudbourn.mmsweapons.client.mixin.focus;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import info.mudbourn.mmsweapons.client.focus.FocusSmokeClient;
+import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
@@ -13,13 +14,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// Marks the main-hand weapon while the hand layer draws it, for the focus smoke.
 @Mixin(ItemInHandLayer.class)
 public abstract class HandSmokeMixin {
 
     @Inject(method = "submitArmWithItem", at = @At("HEAD"))
     private void mmsWeapons$beginSmoke(ArmedEntityRenderState state, ItemStackRenderState itemState, ItemStack stack, HumanoidArm arm, PoseStack poseStack, SubmitNodeCollector collector, int light, CallbackInfo ci) {
-        if (arm == state.mainArm) {
+        if (arm == state.mainArm || ShieldWeapons.isShield(stack.getItem())) {
             FocusSmokeClient.beginHand(stack);
         } else {
             FocusSmokeClient.endHand();

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "expanded_weaponry:netherite_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:lunatic_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:obsidian_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:volucite_twin_blade_sword",
+      "required": false
+    }
+  ]
+}

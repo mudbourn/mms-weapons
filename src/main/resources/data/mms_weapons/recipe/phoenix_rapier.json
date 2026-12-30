@@ -1,15 +1,8 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
-  "key": {
-    "M": "aerialhell:arsonist_ingot",
-    "S": "aerialhell:sky_stick"
-  },
-  "pattern": [
-    " M ",
-    " M ",
-    "MS "
-  ],
+  "type": "minecraft:smithing_transform",
+  "template": "aerialhell:arsonist_upgrade_smithing_template",
+  "base": "bards_rpg:netherite_rapier",
+  "addition": "mms_weapons:arcane_ethernano",
   "result": {
     "id": "mms_weapons:phoenix_rapier"
   },
@@ -17,7 +10,8 @@
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
-        "aerialhell"
+        "aerialhell",
+        "bards_rpg"
       ]
     }
   ]

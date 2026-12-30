@@ -67,6 +67,7 @@ public class MmsWeapons implements ModInitializer {
 
         if (info.mudbourn.mmsweapons.magic.Magic.active()) {
             info.mudbourn.mmsweapons.magic.Magic.register();
+            info.mudbourn.mmsweapons.magic.RobeRepair.register();
         }
 
         if (FabricLoader.getInstance().isModLoaded("paladins")) {

@@ -66,10 +66,6 @@ public final class Chainlink {
         return id.equals(BOUNTIFUL_ANCHOR) || MORNINGSTARS.contains(id) || id.equals(HULK_HAMMER);
     }
 
-    public static boolean keepsBarrage(ItemStack stack) {
-        return fueled(stack);
-    }
-
     public static boolean slams(ItemStack stack) {
         return throwable(stack) && !MORNINGSTARS.contains(BuiltInRegistries.ITEM.getKey(stack.getItem()));
     }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:phantom_membrane",
+    "R": "aerialhell:ruby"
+  },
+  "pattern": [
+    " A",
+    "R "
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_wind_wand"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "elemental_wizards_rpg"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
   "values": [
     "#mms_weapons:bard_weapons/light",
     "#mms_weapons:bard_weapons/medium",
-    "#mms_weapons:bard_weapons/heavy"
+    "#mms_weapons:bard_weapons/heavy",
+    "#mms_weapons:bard_weapons/phoenix"
   ]
 }

@@ -194,6 +194,54 @@
       "required": false
     },
     {
+      "id": "mms_weapons:ruby_aqua_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_robe_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_robe_feet",
+      "required": false
+    },
+    {
       "id": "mms_weapons:ruby_templar_armor_head",
       "required": false
     },

@@ -1,5 +1,12 @@
 {
   "values": [
-    "#mms_weapons:rapiers"
+    {
+      "id": "mms_weapons:ruby_rapier",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_rapier",
+      "required": false
+    }
   ]
 }

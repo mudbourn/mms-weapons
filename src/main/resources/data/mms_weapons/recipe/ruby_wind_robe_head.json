@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:wind_charge",
+    "R": "aerialhell:ruby",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "  W",
+    " R ",
+    "RLR"
+  ],
+  "result": {
+    "id": "mms_weapons:ruby_wind_robe_head"
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "aerialhell",
+        "elemental_wizards_rpg"
+      ]
+    }
+  ]
+}

@@ -50,6 +50,18 @@
       "required": false
     },
     {
+      "id": "mms_weapons:phoenix_aqua_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_wind_robe_head",
+      "required": false
+    },
+    {
       "id": "mms_weapons:phoenix_templar_armor_head",
       "required": false
     },
@@ -67,6 +79,18 @@
     },
     {
       "id": "mms_weapons:ruby_frost_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_robe_head",
       "required": false
     },
     {

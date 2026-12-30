@@ -11,12 +11,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.equipment.Equippable;
 
 import java.util.List;
 
 public final class PhoenixArmor {
 
     private static final float FIRE_CUT_PER_PIECE = 0.15F;
+    private static final float PURE_POTENCY = 1.0F;
+    private static final float ETHERNANO_POTENCY = 0.5F;
 
     private static final List<EquipmentSlot> SLOTS = List.of(
         EquipmentSlot.HEAD,
@@ -30,7 +33,7 @@ public final class PhoenixArmor {
 
     static void register() {
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(
-            PhoenixArmor::matches,
+            item -> potency(item) == PURE_POTENCY,
             (builder, item) -> builder.set(
                 DataComponents.ATTRIBUTE_MODIFIERS,
                 withoutLongerBurning(item)
@@ -43,24 +46,33 @@ public final class PhoenixArmor {
             return 1.0F;
         }
 
-        long pieces = SLOTS.stream()
-            .filter(slot -> matches(wearer.getItemBySlot(slot).getItem()))
-            .count();
+        float worn = 0.0F;
 
-        return 1.0F - FIRE_CUT_PER_PIECE * pieces;
+        for (EquipmentSlot slot : SLOTS) {
+            worn += potency(wearer.getItemBySlot(slot).getItem());
+        }
+
+        return 1.0F - FIRE_CUT_PER_PIECE * worn;
     }
 
-    private static boolean matches(Item item) {
-        if (!item.components().has(DataComponents.EQUIPPABLE)) {
-            return false;
+    static float potency(Item item) {
+        Equippable equippable = item.components().get(DataComponents.EQUIPPABLE);
+
+        if (equippable == null || equippable.slot().getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
+            return 0.0F;
         }
 
         Identifier id = BuiltInRegistries.ITEM.getKey(item);
+        String path = id.getPath();
 
         return switch (id.getNamespace()) {
-            case "aerialhell" -> id.getPath().startsWith("arsonist_");
-            case "mms_weapons" -> id.getPath().startsWith("heavy_phoenix_");
-            default -> false;
+            case "aerialhell" -> path.startsWith("arsonist_") ? PURE_POTENCY : 0.0F;
+            case "mms_weapons" -> {
+                if (path.startsWith("heavy_phoenix_")) yield PURE_POTENCY;
+
+                yield path.startsWith("phoenix_") ? ETHERNANO_POTENCY : 0.0F;
+            }
+            default -> 0.0F;
         };
     }
 

@@ -22,7 +22,31 @@
       "required": false
     },
     {
+      "id": "mms_weapons:ruby_aqua_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_wand",
+      "required": false
+    },
+    {
       "id": "mms_weapons:ruby_frost_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_staff",
       "required": false
     },
     {

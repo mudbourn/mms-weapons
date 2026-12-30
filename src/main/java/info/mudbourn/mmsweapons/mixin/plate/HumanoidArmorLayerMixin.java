@@ -22,7 +22,15 @@ public abstract class HumanoidArmorLayerMixin {
     private void mms$renderPlateArmor(PoseStack matrices, SubmitNodeCollector queue, ItemStack stack, EquipmentSlot slot,
                                       int light, HumanoidRenderState state, CallbackInfo ci) {
         if (((RenderLayer<?, ?>) (Object) this).getParentModel() instanceof HumanoidModel<?> parent
-                && PlateArmor.render(matrices, queue, stack, slot, light, state, (HumanoidModel<HumanoidRenderState>) parent)) {
+                && PlateArmor.render(
+                    matrices,
+                    queue,
+                    stack,
+                    slot,
+                    light,
+                    state,
+                    (HumanoidModel<HumanoidRenderState>) parent,
+                    false)) {
             ci.cancel();
         }
     }

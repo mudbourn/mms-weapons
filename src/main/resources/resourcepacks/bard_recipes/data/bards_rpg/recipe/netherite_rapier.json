@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "bards_rpg:diamond_rapier",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "bards_rpg:netherite_rapier"
+  }
+}

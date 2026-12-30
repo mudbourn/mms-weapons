@@ -21,43 +21,7 @@
       "required": false
     },
     {
-      "id": "expanded_weaponry:copper_hammer",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:copper_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:golden_hammer",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:golden_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:stone_hammer",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:stone_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:wooden_hammer",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:wooden_twin_blade_sword",
-      "required": false
-    },
-    {
       "id": "fangs_n_claws:fang_dagger",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:copper_morningstar",
       "required": false
     },
     {
@@ -65,23 +29,7 @@
       "required": false
     },
     {
-      "id": "mms_weapons:magmatic_gel_twin_blade_sword",
-      "required": false
-    },
-    {
       "id": "mms_weapons:sky_wood_sickle",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:sky_wood_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:stone_morningstar",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:wooden_morningstar",
       "required": false
     },
     {

@@ -19,6 +19,7 @@ import java.util.Set;
 public final class Jousting {
     private static final Set<String> NAMESPACES = Set.of(
         "weaponsexpanded",
+        "bards_rpg",
         "mms_weapons"
     );
 

@@ -14,6 +14,18 @@
       "required": false
     },
     {
+      "id": "mms_weapons:phoenix_aqua_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_wind_wand",
+      "required": false
+    },
+    {
       "id": "mms_weapons:ruby_arcane_wand",
       "required": false
     },
@@ -23,6 +35,18 @@
     },
     {
       "id": "mms_weapons:ruby_frost_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_wand",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_wand",
       "required": false
     }
   ]

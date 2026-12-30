@@ -1,23 +1,11 @@
 {
   "values": [
     {
-      "id": "weaponsexpanded:netherite_rapier",
+      "id": "bards_rpg:netherite_rapier",
       "required": false
     },
     {
-      "id": "mms_weapons:lunatic_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:obsidian_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:phoenix_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:volucite_rapier",
+      "id": "mms_weapons:ruby_rapier",
       "required": false
     }
   ]

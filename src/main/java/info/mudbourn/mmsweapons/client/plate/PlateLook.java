@@ -5,5 +5,5 @@ import net.rpg_foundation.armor_api.client.GeoArmorRenderer;
 import org.jspecify.annotations.Nullable;
 
 public record PlateLook(Identifier trimMap, @Nullable Identifier ownMaterial, @Nullable Identifier ownPalette, GeoArmorRenderer renderer,
-                        @Nullable Identifier overlay) {
+                        GeoArmorRenderer icon, @Nullable Identifier overlay) {
 }

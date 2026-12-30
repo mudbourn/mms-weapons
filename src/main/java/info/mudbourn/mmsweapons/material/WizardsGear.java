@@ -48,6 +48,7 @@ public final class WizardsGear {
     private static final String BARD_GARB = "bards_rpg:geo/troubadour_armor.geo.json";
     private static final float ETHERNANO_HASTE = 0.07457F;
     private static final float ETHERNANO_SPELL_BOOST = 1.3F;
+    private static final float RAPIER_SPEED = -2.0F;
     private static final int[] ROBE = {1, 3, 2, 1};
     private static final int[] PLATE = {3, 8, 6, 3};
 
@@ -57,7 +58,7 @@ public final class WizardsGear {
     private record Set(String mod, String name, String geo, int[] armor, int durability, List<Bonus> bonuses) {
     }
 
-    private record Caster(String school, String wandSpell, String staffSpell) {
+    private record Caster(String mod, String name, String school, String wandSpell, String staffSpell) {
     }
 
     private record Instrument(String name, double damage, double speed, float arcane, float healing) {
@@ -72,6 +73,7 @@ public final class WizardsGear {
         float wandPower,
         float staffPower,
         float instrumentPower,
+        float rapierDamage,
         int enchantability,
         Holder<SoundEvent> equipSound,
         Rarity rarity,
@@ -92,9 +94,48 @@ public final class WizardsGear {
     }
 
     private static final List<Caster> CASTERS = List.of(
-        new Caster("arcane", "arcane_bolt", "arcane_blast"),
-        new Caster("fire", "fireball", "fire_blast"),
-        new Caster("frost", "frost_shard", "frostbolt")
+        new Caster(
+            "wizards",
+            "arcane",
+            "arcane",
+            "arcane_bolt",
+            "arcane_blast"
+        ),
+        new Caster(
+            "wizards",
+            "fire",
+            "fire",
+            "fireball",
+            "fire_blast"
+        ),
+        new Caster(
+            "wizards",
+            "frost",
+            "frost",
+            "frost_shard",
+            "frostbolt"
+        ),
+        new Caster(
+            "elemental_wizards_rpg",
+            "aqua",
+            "water",
+            "aqua_splash",
+            "aqua_water_whip"
+        ),
+        new Caster(
+            "elemental_wizards_rpg",
+            "terra",
+            "earth",
+            "terra_stone_throw",
+            "terra_stone_spear"
+        ),
+        new Caster(
+            "elemental_wizards_rpg",
+            "wind",
+            "air",
+            "wind_gust",
+            "wind_air_cutter"
+        )
     );
 
     private static final List<Instrument> INSTRUMENTS = List.of(
@@ -125,6 +166,7 @@ public final class WizardsGear {
             5.5F,
             7.0F,
             4.5F,
+            -0.5F,
             15,
             SoundEvents.ARMOR_EQUIP_NETHERITE,
             AerialHellRarities.MYTHICAL,
@@ -146,6 +188,39 @@ public final class WizardsGear {
                         mult("spell_power:healing", 0.3F),
                         mult("minecraft:movement_speed", 0.05F)
                     )
+                ),
+                new Set(
+                    "elemental_wizards_rpg",
+                    "aqua_robe",
+                    WIZARD_ROBES,
+                    ROBE,
+                    30,
+                    List.of(
+                        mult("spell_power:water", 0.3F),
+                        mult("spell_power:haste", 0.03F)
+                    )
+                ),
+                new Set(
+                    "elemental_wizards_rpg",
+                    "terra_robe",
+                    WIZARD_ROBES,
+                    ROBE,
+                    30,
+                    List.of(
+                        mult("spell_power:earth", 0.3F),
+                        mult("spell_power:critical_chance", 0.03F)
+                    )
+                ),
+                new Set(
+                    "elemental_wizards_rpg",
+                    "wind_robe",
+                    WIZARD_ROBES,
+                    ROBE,
+                    30,
+                    List.of(
+                        mult("spell_power:air", 0.3F),
+                        mult("spell_power:critical_damage", 0.06F)
+                    )
                 )
             )
         ),
@@ -159,6 +234,7 @@ public final class WizardsGear {
             5.0F,
             6.0F,
             4.0F,
+            2.0F,
             14,
             SoundEvents.ARMOR_EQUIP_IRON,
             Rarity.COMMON,
@@ -179,6 +255,39 @@ public final class WizardsGear {
                         mult("spell_power:arcane", 0.25F),
                         mult("spell_power:healing", 0.25F),
                         mult("minecraft:movement_speed", 0.05F)
+                    )
+                ),
+                new Set(
+                    "elemental_wizards_rpg",
+                    "aqua_robe",
+                    WIZARD_ROBES,
+                    ROBE,
+                    20,
+                    List.of(
+                        mult("spell_power:water", 0.25F),
+                        mult("spell_power:haste", 0.02F)
+                    )
+                ),
+                new Set(
+                    "elemental_wizards_rpg",
+                    "terra_robe",
+                    WIZARD_ROBES,
+                    ROBE,
+                    20,
+                    List.of(
+                        mult("spell_power:earth", 0.25F),
+                        mult("spell_power:critical_chance", 0.02F)
+                    )
+                ),
+                new Set(
+                    "elemental_wizards_rpg",
+                    "wind_robe",
+                    WIZARD_ROBES,
+                    ROBE,
+                    20,
+                    List.of(
+                        mult("spell_power:air", 0.25F),
+                        mult("spell_power:critical_damage", 0.05F)
                     )
                 )
             )
@@ -212,14 +321,9 @@ public final class WizardsGear {
             }
         }
 
-        if (loader.isModLoaded("wizards")) {
-            for (Caster caster : CASTERS) {
-                String item = tier.name() + "_" + caster.school();
-                String power = "spell_power:" + caster.school();
-                float wandPower = tier.wandPower() * tier.spellBoost();
-                float staffPower = tier.staffPower() * tier.spellBoost();
-                CompatWeapons.add(tab("wizards"), item + "_wand", p -> staff(material, tier.style(p), 2.0, -2.4, power, wandPower, "wizards:" + caster.wandSpell()));
-                CompatWeapons.add(tab("wizards"), item + "_staff", p -> staff(material, tier.style(p), 4.0, -3.0, power, staffPower, "wizards:" + caster.staffSpell()));
+        for (Caster caster : CASTERS) {
+            if (loader.isModLoaded(caster.mod())) {
+                casterWeapons(material, tier, caster);
             }
         }
 
@@ -231,7 +335,49 @@ public final class WizardsGear {
                     p -> instrument(material, tier, instrument, p)
                 );
             }
+
+            CompatWeapons.add(
+                tab("bards_rpg"),
+                tier.name() + "_rapier",
+                p -> new Item(tier.style(p).sword(
+                    material,
+                    tier.rapierDamage(),
+                    RAPIER_SPEED
+                ))
+            );
         }
+    }
+
+    private static void casterWeapons(ToolMaterial material, Tier tier, Caster caster) {
+        String item = tier.name() + "_" + caster.name();
+        String power = "spell_power:" + caster.school();
+
+        CompatWeapons.add(
+            tab(caster.mod()),
+            item + "_wand",
+            p -> staff(
+                material,
+                tier.style(p),
+                2.0,
+                -2.4,
+                power,
+                tier.wandPower() * tier.spellBoost(),
+                caster.mod() + ":" + caster.wandSpell()
+            )
+        );
+        CompatWeapons.add(
+            tab(caster.mod()),
+            item + "_staff",
+            p -> staff(
+                material,
+                tier.style(p),
+                4.0,
+                -3.0,
+                power,
+                tier.staffPower() * tier.spellBoost(),
+                caster.mod() + ":" + caster.staffSpell()
+            )
+        );
     }
 
     private static void armorSet(Tier tier, Set set) {

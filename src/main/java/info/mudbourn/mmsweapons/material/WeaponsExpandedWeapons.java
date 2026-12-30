@@ -18,7 +18,6 @@ final class WeaponsExpandedWeapons {
     static void register(String name, ToolMaterial material) {
         float quicker = name.equals("arsonist") ? PHOENIX_SPEED : 0.0F;
 
-        CompatWeapons.add(CreativeModeTabs.COMBAT, name + "_rapier", p -> new Item(ModItemProperties.pierce(material, 1.5F, -2.2F, p)));
         CompatWeapons.add(CreativeModeTabs.COMBAT, name + "_sickle", p -> new Item(p.sword(material, 4.0F, -2.6F)));
         CompatWeapons.add(CreativeModeTabs.COMBAT, name + "_longsword", p -> new BastardSwordItem(material, 6.0F, -3.0F, 7.0F, -3.0F, p));
         CompatWeapons.add(CreativeModeTabs.COMBAT, name + "_katana", p -> new Item(p.sword(material, 3.0F, -2.2F)));

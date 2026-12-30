@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "mms_weapons:ruby_terra_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_robe_feet",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_robe_head",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_robe_chest",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_robe_legs",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_robe_feet",
+      "required": false
+    }
+  ]
+}

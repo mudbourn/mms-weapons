@@ -14,6 +14,18 @@
       "required": false
     },
     {
+      "id": "mms_weapons:phoenix_aqua_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_terra_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:phoenix_wind_staff",
+      "required": false
+    },
+    {
       "id": "mms_weapons:ruby_arcane_staff",
       "required": false
     },
@@ -23,6 +35,18 @@
     },
     {
       "id": "mms_weapons:ruby_frost_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_aqua_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_terra_staff",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:ruby_wind_staff",
       "required": false
     },
     {

@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "info.mudbourn.mmsweapons.mixin.plate.PlateMixinGate",
   "client": [
-    "HumanoidArmorLayerMixin"
+    "GeoParserMixin",
+    "HumanoidArmorLayerMixin",
+    "ItemModelResolverMixin"
   ],
   "injectors": {
     "defaultRequire": 1

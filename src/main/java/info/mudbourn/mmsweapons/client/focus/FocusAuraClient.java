@@ -32,7 +32,7 @@ public final class FocusAuraClient {
         RandomSource random = level.getRandom();
         for (Player player : level.players()) {
             ItemStack held = player.getMainHandItem();
-            if (!Focus.spellFocus(held) || !Focus.showsSmoke(held) || player.isInvisible()) {
+            if (!Focus.spellFocus(held) || !Focus.showsSmoke(held) || FocusSmokeClient.flat(held) || player.isInvisible()) {
                 continue;
             }
             // Skip the local player's own aura in first person, where it would only cloud the view.

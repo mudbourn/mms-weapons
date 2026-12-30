@@ -2,35 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "mms_weapons:azurite_rapier",
-      "required": false
-    },
-    {
       "id": "mms_weapons:phoenix_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:lunatic_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:magmatic_gel_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:obsidian_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:volucite_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:sky_wood_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:stellar_stone_rapier",
       "required": false
     },
     {
@@ -74,15 +46,7 @@
       "required": false
     },
     {
-      "id": "mms_weapons:shadoline_rapier",
-      "required": false
-    },
-    {
       "id": "mms_weapons:shadoline_halberd",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:shadow_rapier",
       "required": false
     },
     {
@@ -91,6 +55,22 @@
     },
     {
       "id": "mms_weapons:heavy_halberd",
+      "required": false
+    },
+    {
+      "id": "bards_rpg:golden_rapier",
+      "required": false
+    },
+    {
+      "id": "bards_rpg:iron_rapier",
+      "required": false
+    },
+    {
+      "id": "bards_rpg:diamond_rapier",
+      "required": false
+    },
+    {
+      "id": "bards_rpg:netherite_rapier",
       "required": false
     }
   ]

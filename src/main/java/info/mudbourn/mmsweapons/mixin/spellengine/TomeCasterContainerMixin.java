@@ -1,6 +1,7 @@
 package info.mudbourn.mmsweapons.mixin.spellengine;
 
 import info.mudbourn.mmsweapons.spellengine.TomeCasters;
+import info.mudbourn.mmsweapons.spellengine.WeaponAssignment;
 import net.minecraft.world.item.ItemStack;
 import net.spell_engine.api.spell.container.SpellContainer;
 import net.spell_engine.api.spell.container.SpellContainerHelper;
@@ -14,7 +15,12 @@ public abstract class TomeCasterContainerMixin {
 
     @Inject(method = "containerFromItemStack", at = @At("RETURN"), cancellable = true)
     private static void mmsWeapons$castsMagic(ItemStack stack, CallbackInfoReturnable<SpellContainer> cir) {
-        SpellContainer container = cir.getReturnValue();
+        SpellContainer original = cir.getReturnValue();
+        SpellContainer container = WeaponAssignment.resolve(stack, original);
+        if (container != original) {
+            cir.setReturnValue(container);
+        }
+
         if (container != null && container.access() != SpellContainer.ContentType.MAGIC && TomeCasters.isCaster(stack)) {
             boolean ranged = container.access() == SpellContainer.ContentType.ARCHERY;
 

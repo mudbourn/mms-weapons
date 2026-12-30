@@ -1,9 +1,13 @@
 package info.mudbourn.mmsweapons.client.focus;
 
+import info.mudbourn.mmsweapons.aerial.AerialGear;
 import info.mudbourn.mmsweapons.chainlink.Chainlink;
 import info.mudbourn.mmsweapons.focus.Barrage;
 import info.mudbourn.mmsweapons.focus.Focus;
 import info.mudbourn.mmsweapons.focus.FocusSkill;
+import info.mudbourn.mmsweapons.focus.Whirlwind;
+import info.mudbourn.mmsweapons.shieldbash.ShieldWeapons;
+import info.mudbourn.mmsweapons.spellengine.SpellEngineBarrage;
 import info.mudbourn.mmsweapons.throwable.MmsThrowables;
 import info.mudbourn.mmsweapons.throwable.sickle.SickleThrowing;
 import net.bettercombat.client.animation.PlayerAttackAnimatable;
@@ -17,8 +21,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BlocksAttacks;
+import net.spell_engine.api.spell.SpellDataComponents;
+import net.spell_engine.api.spell.container.SpellContainer;
 
-// Plays the barrage swings on the local player, and tags each weapon's tooltip with what its skill does.
 public final class BarrageClient {
 
     private static ItemStack weapon = ItemStack.EMPTY;
@@ -44,7 +49,6 @@ public final class BarrageClient {
         });
     }
 
-    // The tooltip line naming what this weapon's skill does, or null when it has none of ours.
     private static Component skillTag(ItemStack stack) {
         if (stack.isEmpty()) {
             return null;
@@ -52,10 +56,11 @@ public final class BarrageClient {
         if (Chainlink.throwable(stack)) {
             return Component.translatable("tooltip.mms_weapons.chain_throw").withStyle(ChatFormatting.GRAY);
         }
-        if (info.mudbourn.mmsweapons.focus.Whirlwind.guardWeapon(stack)) {
-            return guardTag(stack).append(" - ")
-                .append(Component.translatable("tooltip.mms_weapons.focus", Component.translatable("spell.mms_weapons.whirlwind.name"), (int) Focus.focus(stack), (int) Focus.MAX_FOCUS)
-                    .withStyle(Focus.focused(stack) ? ChatFormatting.DARK_RED : ChatFormatting.GRAY));
+        if (Whirlwind.guardWeapon(stack)) {
+            return guardTag(stack).append(" - ").append(focusTag(stack, "spell.mms_weapons.whirlwind.name"));
+        }
+        if (ShieldWeapons.isShield(stack.getItem())) {
+            return guardTag(stack).append(" - ").append(focusTag(stack, "spell.mms_weapons.shockwave.name"));
         }
         if (stack.has(DataComponents.BLOCKS_ATTACKS)) {
             return guardTag(stack);
@@ -64,13 +69,33 @@ public final class BarrageClient {
             return Component.translatable("tooltip.mms_weapons.throwable").withStyle(ChatFormatting.GRAY);
         }
         if (Focus.builds(stack)) {
-            // Names the skill the full bar unleashes: Empower on a spellcaster's weapon, Shockwave on the rest.
+            if (ownAttack(stack)) {
+                return Component.translatable("tooltip.mms_weapons.own_focus", (int) Focus.focus(stack), (int) Focus.MAX_FOCUS).withStyle(focusColor(stack));
+            }
             String skill = Focus.spellFocus(stack) ? "spell.mms_weapons.empower.name"
-                : info.mudbourn.mmsweapons.aerial.AerialGear.isHeavy(stack.getItem()) ? "spell.mms_weapons.shockwave.name" : "spell.mms_weapons.barrage.name";
-            return Component.translatable("tooltip.mms_weapons.focus", Component.translatable(skill), (int) Focus.focus(stack), (int) Focus.MAX_FOCUS)
-                    .withStyle(Focus.focused(stack) ? ChatFormatting.DARK_RED : ChatFormatting.GRAY);
+                : AerialGear.isHeavy(stack.getItem()) ? "spell.mms_weapons.shockwave.name" : "spell.mms_weapons.barrage.name";
+            return focusTag(stack, skill);
         }
         return null;
+    }
+
+    private static MutableComponent focusTag(ItemStack stack, String skill) {
+        return Component.translatable(
+            "tooltip.mms_weapons.focus",
+            Component.translatable(skill),
+            (int) Focus.focus(stack),
+            (int) Focus.MAX_FOCUS
+        ).withStyle(focusColor(stack));
+    }
+
+    private static ChatFormatting focusColor(ItemStack stack) {
+        return Focus.focused(stack) ? ChatFormatting.DARK_RED : ChatFormatting.GRAY;
+    }
+
+    private static boolean ownAttack(ItemStack stack) {
+        SpellContainer container = stack.get(SpellDataComponents.SPELL_CONTAINER);
+
+        return container != null && !Focus.spellFocus(stack) && !container.spell_ids().contains(SpellEngineBarrage.SPELL_ID);
     }
 
     private static MutableComponent guardTag(ItemStack stack) {

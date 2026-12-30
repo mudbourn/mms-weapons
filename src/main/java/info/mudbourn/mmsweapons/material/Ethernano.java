@@ -22,7 +22,15 @@ import java.util.Map;
 final class Ethernano {
 
     private static final ResourceKey<CreativeModeTab> TAB = CreativeModeTabs.INGREDIENTS;
-    private static final List<String> MAGIC = List.of("arcane", "fire", "frost", "holy");
+    private static final List<String> MAGIC = List.of(
+        "arcane",
+        "fire",
+        "frost",
+        "holy",
+        "aqua",
+        "terra",
+        "wind"
+    );
 
     private record Drop(int min, int max, int misses) {
     }

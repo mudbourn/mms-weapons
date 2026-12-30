@@ -2,6 +2,12 @@
   "values": [
     "#mms_weapons:tome_casters/light",
     "#mms_weapons:tome_casters/medium",
-    "#mms_weapons:tome_casters/heavy"
+    "#mms_weapons:tome_casters/heavy",
+    "#mms_weapons:twin_blades/light",
+    "#mms_weapons:twin_blades/medium",
+    "#mms_weapons:twin_blades/heavy",
+    "#mms_weapons:paladin_weapons/light",
+    "#mms_weapons:paladin_weapons/medium",
+    "#mms_weapons:paladin_weapons/heavy"
   ]
 }

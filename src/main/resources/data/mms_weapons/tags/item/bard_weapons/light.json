@@ -1,27 +1,15 @@
 {
   "values": [
     {
-      "id": "weaponsexpanded:wooden_rapier",
+      "id": "bards_rpg:golden_rapier",
       "required": false
     },
     {
-      "id": "weaponsexpanded:stone_rapier",
+      "id": "bards_rpg:iron_rapier",
       "required": false
     },
     {
-      "id": "weaponsexpanded:copper_rapier",
-      "required": false
-    },
-    {
-      "id": "weaponsexpanded:golden_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:magmatic_gel_rapier",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:sky_wood_rapier",
+      "id": "weaponsexpanded:chain_crossbow",
       "required": false
     }
   ]

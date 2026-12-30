@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "expanded_weaponry:diamond_hammer",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:iron_hammer",
+      "required": false
+    },
+    {
+      "id": "weaponsexpanded:iron_morningstar",
+      "required": false
+    }
+  ]
+}

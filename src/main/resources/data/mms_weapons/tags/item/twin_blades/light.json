@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "expanded_weaponry:copper_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:golden_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:stone_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "expanded_weaponry:wooden_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:magmatic_gel_twin_blade_sword",
+      "required": false
+    },
+    {
+      "id": "mms_weapons:sky_wood_twin_blade_sword",
+      "required": false
+    }
+  ]
+}

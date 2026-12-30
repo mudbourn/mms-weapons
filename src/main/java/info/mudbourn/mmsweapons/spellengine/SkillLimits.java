@@ -1,5 +1,6 @@
 package info.mudbourn.mmsweapons.spellengine;
 
+import info.mudbourn.mmsweapons.focus.Focus;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -16,12 +17,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-// Which skills a player may use: none from the off hand, at most four, or six for a magic user (holding a spellcaster's
-// weapon, or in a full wizard robe).
 public final class SkillLimits {
 
     public static final int MAX_SKILLS = 4;
-    // The most the spell hotbar shows at once, even in a full wizard robe.
     public static final int MAX_SKILLS_ROBE = 6;
 
     public static final TagKey<Item> RELICS =
@@ -45,9 +43,16 @@ public final class SkillLimits {
         return ARMOR_SLOTS.stream().allMatch(slot -> player.getItemBySlot(slot).is(WIZARD_ROBE));
     }
 
-    // The containers that may give usable skills: everything except the off hand.
-    public static List<SpellContainerSource.SourcedContainer> withoutOffHand(List<SpellContainerSource.SourcedContainer> sources) {
+    public static List<SpellContainerSource.SourcedContainer> usable(List<SpellContainerSource.SourcedContainer> sources) {
         return sources.stream().filter(source -> !OFF_HAND.equals(source.name())).toList();
+    }
+
+    private static int maxSkills(Player player) {
+        if (fullRobe(player) || Focus.spellFocus(player.getMainHandItem())) {
+            return MAX_SKILLS_ROBE;
+        }
+
+        return MAX_SKILLS;
     }
 
     public static Set<String> mouseSpellIds(List<SpellContainerSource.SourcedContainer> sources) {
@@ -71,14 +76,13 @@ public final class SkillLimits {
         return spell.unwrapKey().orElseThrow().identifier().toString();
     }
 
-    // Keeps the mouse spells first and then the rest in order until the cap, dropping placeholders that no kept spell follows.
     public static SpellContainerSource.MergeResult cap(
         Player player,
         List<SpellContainerSource.SourcedContainer> sources,
         SpellContainerSource.MergeResult merged
     ) {
         List<Holder<Spell>> spells = merged.spells();
-        int max = fullRobe(player) || info.mudbourn.mmsweapons.focus.Focus.spellFocus(player.getMainHandItem()) ? MAX_SKILLS_ROBE : MAX_SKILLS;
+        int max = maxSkills(player);
         if (spells.stream().filter(spell -> !isEmpty(spell)).count() <= max) {
             return merged;
         }

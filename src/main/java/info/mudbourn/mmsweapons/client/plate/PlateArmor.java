@@ -252,11 +252,15 @@ public final class PlateArmor {
     private static void register(String model, String metal, @Nullable Identifier ownMaterial,
                                  @Nullable Identifier ownPalette, boolean dyed, String... assets) {
         String texture = "textures/armor/" + model + "_" + metal;
+        GeoArmorRenderer renderer = GeoArmorRenderer.of(
+            id("geo/armor/" + model + ".geo.json"),
+            id(texture + ".png"));
         PlateLook look = new PlateLook(
             id("textures/armor/trim_map/" + model + ".png"),
             ownMaterial,
             ownPalette,
-            GeoArmorRenderer.of(id("geo/armor/" + model + ".geo.json"), id(texture + ".png")),
+            renderer,
+            new GeoArmorRenderer(renderer.config()),
             dyed ? id(texture + "_overlay.png") : null);
         for (String asset : assets) LOOKS.put(Identifier.parse(asset), look);
     }
@@ -265,15 +269,20 @@ public final class PlateArmor {
         return Identifier.fromNamespaceAndPath("mms_weapons", path);
     }
 
+    public static @Nullable PlateLook look(@Nullable Identifier asset) {
+        return LOOKS.get(asset);
+    }
+
     public static boolean render(PoseStack matrices, SubmitNodeCollector queue, ItemStack stack, EquipmentSlot slot,
-                                 int light, HumanoidRenderState state, HumanoidModel<HumanoidRenderState> parent) {
+                                 int light, HumanoidRenderState state, HumanoidModel<HumanoidRenderState> parent,
+                                 boolean icon) {
         Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
         if (equippable == null || equippable.slot() != slot || equippable.assetId().isEmpty()) return false;
         Identifier asset = equippable.assetId().get().identifier();
         PlateLook look = LOOKS.get(asset);
         if (look == null || state.isBaby && !(state instanceof ArmorStandRenderState)) return false;
 
-        GeoArmorRenderer renderer = look.renderer();
+        GeoArmorRenderer renderer = icon ? look.icon() : look.renderer();
         GeoArmorBones model = state instanceof AvatarRenderState ? renderer.playerModel(slot) : renderer.model(slot);
         if (model == null) return false;
 

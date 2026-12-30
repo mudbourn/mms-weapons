@@ -5,10 +5,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import info.mudbourn.mmsweapons.focus.Focus;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -28,6 +30,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public final class TomeCasters {
 
@@ -35,19 +39,84 @@ public final class TomeCasters {
     private static final TagKey<Item> SPELL_BOOKS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("spell_engine", "spell_books"));
     private static final TagKey<Item> BARD_WEAPONS = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("mms_weapons", "bard_weapons"));
 
-    private static final Map<String, Map<String, Float>> TIER_POWER = Map.of(
-        "tome_casters/light",
-        tome(2.4F),
-        "tome_casters/medium",
-        tome(4.0F),
-        "tome_casters/heavy",
-        tome(4.4F),
-        "bard_weapons/light",
-        bard(1.5F, 1.0F),
-        "bard_weapons/medium",
-        bard(2.25F, 1.5F),
-        "bard_weapons/heavy",
-        bard(3.0F, 2.0F)
+    private static final List<String> SCHOOLS = List.of(
+        "arcane",
+        "fire",
+        "frost",
+        "healing",
+        "lightning",
+        "soul",
+        "earth",
+        "water",
+        "air",
+        "nature"
+    );
+
+    private static final Map<String, Map<String, Float>> TIER_POWER = Map.ofEntries(
+        Map.entry(
+            "tome_casters/light",
+            tome(2.4F)
+        ),
+        Map.entry(
+            "tome_casters/medium",
+            tome(4.0F)
+        ),
+        Map.entry(
+            "tome_casters/heavy",
+            tome(4.4F)
+        ),
+        Map.entry(
+            "paladin_weapons/light",
+            paladin(2.4F)
+        ),
+        Map.entry(
+            "paladin_weapons/medium",
+            paladin(4.0F)
+        ),
+        Map.entry(
+            "paladin_weapons/heavy",
+            paladin(4.4F)
+        ),
+        Map.entry(
+            "bard_weapons/light",
+            bard(
+                2.25F,
+                1.5F
+            )
+        ),
+        Map.entry(
+            "bard_weapons/medium",
+            bard(
+                2.6F,
+                1.75F
+            )
+        ),
+        Map.entry(
+            "bard_weapons/heavy",
+            bard(
+                3.0F,
+                2.0F
+            )
+        ),
+        Map.entry(
+            "bard_weapons/phoenix",
+            bard(
+                5.0F,
+                3.3F
+            )
+        ),
+        Map.entry(
+            "twin_blades/light",
+            everySchool(2.0F)
+        ),
+        Map.entry(
+            "twin_blades/medium",
+            everySchool(3.0F)
+        ),
+        Map.entry(
+            "twin_blades/heavy",
+            everySchool(4.0F)
+        )
     );
 
     private TomeCasters() {
@@ -77,9 +146,17 @@ public final class TomeCasters {
         ItemAttributeModifiers current = item.components().get(DataComponents.ATTRIBUTE_MODIFIERS);
         if (current != null) {
             for (ItemAttributeModifiers.Entry entry : current.modifiers()) {
-                rebuilt.add(entry.attribute(), entry.modifier(), entry.slot());
+                rebuilt.add(
+                    entry.attribute(),
+                    entry.modifier(),
+                    entry.slot(),
+                    entry.display()
+                );
             }
         }
+
+        boolean everySchool = power.keySet().containsAll(SCHOOLS);
+
         power.forEach((school, amount) -> {
             Holder<Attribute> attribute = BuiltInRegistries.ATTRIBUTE.get(Identifier.fromNamespaceAndPath("spell_power", school)).orElseThrow();
 
@@ -90,7 +167,10 @@ public final class TomeCasters {
                     amount,
                     AttributeModifier.Operation.ADD_VALUE
                 ),
-                EquipmentSlotGroup.MAINHAND
+                EquipmentSlotGroup.MAINHAND,
+                everySchool
+                    ? sharedLine(school, amount)
+                    : ItemAttributeModifiers.Display.attributeModifiers()
             );
         });
 
@@ -105,6 +185,40 @@ public final class TomeCasters {
             power,
             "frost",
             power
+        );
+    }
+
+    private static Map<String, Float> paladin(float power) {
+        return Map.of(
+            "arcane",
+            power,
+            "fire",
+            power,
+            "frost",
+            power,
+            "healing",
+            power
+        );
+    }
+
+    private static Map<String, Float> everySchool(float power) {
+        return SCHOOLS.stream().collect(Collectors.toMap(
+            Function.identity(),
+            school -> power
+        ));
+    }
+
+    private static ItemAttributeModifiers.Display sharedLine(String school, float amount) {
+        if (!school.equals(SCHOOLS.getFirst())) return ItemAttributeModifiers.Display.hidden();
+
+        return ItemAttributeModifiers.Display.override(
+            Component
+                .translatable(
+                    "attribute.modifier.plus.0",
+                    ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(amount),
+                    Component.translatable("attribute.mms_weapons.all_spell_power")
+                )
+                .withStyle(ChatFormatting.BLUE)
         );
     }
 

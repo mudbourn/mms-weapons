@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/handheld",
+  "parent": "bards_rpg:item/rapier_model",
   "textures": {
     "layer0": "mms_weapons:item/arsonist_rapier"
   }

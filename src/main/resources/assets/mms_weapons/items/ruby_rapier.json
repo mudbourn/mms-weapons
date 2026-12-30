@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "mms_weapons:item/ruby_rapier"
+    "model": "bards_rpg:item/ruby_rapier"
   }
 }

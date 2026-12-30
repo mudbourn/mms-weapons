@@ -37,7 +37,7 @@ public abstract class SpellActivesMixin {
         if (type != Spell.Type.ACTIVE) {
             return original.call(castable, held, type, world);
         }
-        List<SpellContainerSource.SourcedContainer> usable = SkillLimits.withoutOffHand(castable);
+        List<SpellContainerSource.SourcedContainer> usable = SkillLimits.usable(castable);
         return SkillLimits.cap(player, usable, original.call(usable, held, type, world));
     }
 }

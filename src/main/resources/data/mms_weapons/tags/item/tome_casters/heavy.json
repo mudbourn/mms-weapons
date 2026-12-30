@@ -5,14 +5,6 @@
       "required": false
     },
     {
-      "id": "expanded_weaponry:netherite_hammer",
-      "required": false
-    },
-    {
-      "id": "expanded_weaponry:netherite_twin_blade_sword",
-      "required": false
-    },
-    {
       "id": "fangs_n_claws:netherite_dagger",
       "required": false
     },
@@ -21,35 +13,11 @@
       "required": false
     },
     {
-      "id": "mms_weapons:lunatic_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:netherite_morningstar",
-      "required": false
-    },
-    {
       "id": "mms_weapons:obsidian_sickle",
       "required": false
     },
     {
-      "id": "mms_weapons:obsidian_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:phoenix_hammer",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:phoenix_morningstar",
-      "required": false
-    },
-    {
       "id": "mms_weapons:phoenix_sickle",
-      "required": false
-    },
-    {
-      "id": "mms_weapons:phoenix_twin_blade_sword",
       "required": false
     },
     {
@@ -61,19 +29,7 @@
       "required": false
     },
     {
-      "id": "mms_weapons:volucite_twin_blade_sword",
-      "required": false
-    },
-    {
-      "id": "mutantmonsters:hulk_hammer",
-      "required": false
-    },
-    {
       "id": "paladins:aeternium_mace",
-      "required": false
-    },
-    {
-      "id": "weaponsexpanded:netherite_morningstar",
       "required": false
     },
     {
