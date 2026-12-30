@@ -6,11 +6,13 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.equipment.Equippable;
 import net.rpg_foundation.armor_api.client.ArmorOverrides;
 import net.rpg_foundation.armor_api.client.ArmorRenderContext;
@@ -26,6 +28,27 @@ public final class PlateArmor {
     private static final Map<Identifier, PlateLook> LOOKS = new HashMap<>();
 
     static {
+        dyedLook(
+            "leather_armor",
+            "leather",
+            "minecraft:leather");
+        plainLook(
+            "chainmail_plate",
+            "chainmail",
+            "minecraft:chainmail");
+        look(
+            "plate",
+            "copper",
+            "minecraft:copper",
+            "minecraft:trim/copper_darker",
+            "minecraft:copper");
+        look(
+            "heavy_plate",
+            "copper",
+            "minecraft:copper",
+            "minecraft:trim/copper_darker",
+            "expanded_weaponry:heavy_copper",
+            "mms_weapons:expanded_heavy_copper_helmet");
         look(
             "plate",
             "iron",
@@ -52,6 +75,19 @@ public final class PlateArmor {
             "minecraft:trim/gold_darker",
             "expanded_weaponry:heavy_gold",
             "mms_weapons:expanded_heavy_gold_helmet");
+        look(
+            "diamond_plate",
+            "diamond",
+            "minecraft:diamond",
+            "minecraft:trim/diamond_darker",
+            "minecraft:diamond");
+        look(
+            "heavy_diamond_plate",
+            "diamond",
+            "minecraft:diamond",
+            "minecraft:trim/diamond_darker",
+            "expanded_weaponry:heavy_diamond",
+            "mms_weapons:expanded_heavy_diamond_helmet");
         look(
             "netherite_plate",
             "netherite",
@@ -189,6 +225,7 @@ public final class PlateArmor {
             metal,
             Identifier.parse(ownMaterial),
             Identifier.parse(ownPalette),
+            false,
             assets);
     }
 
@@ -198,16 +235,29 @@ public final class PlateArmor {
             metal,
             null,
             null,
+            false,
+            assets);
+    }
+
+    private static void dyedLook(String model, String metal, String... assets) {
+        register(
+            model,
+            metal,
+            null,
+            null,
+            true,
             assets);
     }
 
     private static void register(String model, String metal, @Nullable Identifier ownMaterial,
-                                 @Nullable Identifier ownPalette, String... assets) {
+                                 @Nullable Identifier ownPalette, boolean dyed, String... assets) {
+        String texture = "textures/armor/" + model + "_" + metal;
         PlateLook look = new PlateLook(
             id("textures/armor/trim_map/" + model + ".png"),
             ownMaterial,
             ownPalette,
-            GeoArmorRenderer.of(id("geo/armor/" + model + ".geo.json"), id("textures/armor/" + model + "_" + metal + ".png")));
+            GeoArmorRenderer.of(id("geo/armor/" + model + ".geo.json"), id(texture + ".png")),
+            dyed ? id(texture + "_overlay.png") : null);
         for (String asset : assets) LOOKS.put(Identifier.parse(asset), look);
     }
 
@@ -231,10 +281,15 @@ public final class PlateArmor {
         ArmorRenderContext context = new ArmorRenderContext(
             matrices, queue, stack, state, slot, light, renderer, model, parent, texture, ArmorOverrides.NONE);
         boolean glint = stack.hasFoil() && !context.glintPending();
-        context.submit(
-            glint ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.armorCutoutNoCull(texture), light, -1, null);
+        int color = look.overlay() == null ? -1 : DyedItemColor.getOrDefault(stack, DyedItemColor.LEATHER_COLOR);
+        context.submit(layer(texture, glint), light, color, null);
+        if (look.overlay() != null) context.submit(layer(look.overlay(), glint), light, -1, null);
         PlateTrims.render(context, look, asset);
         context.submitPendingGlint();
         return true;
+    }
+
+    private static RenderType layer(Identifier texture, boolean glint) {
+        return glint ? RenderTypes.armorCutoutNoCullGlint(texture) : RenderTypes.armorCutoutNoCull(texture);
     }
 }

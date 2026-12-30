@@ -31,6 +31,7 @@
     "mms_weapons.enchant.mixins.json",
     "mms_weapons.magic.mixins.json",
     "mms_weapons.jousting.mixins.json",
+    "mms_weapons.attribute.mixins.json",
     {
       "config": "mms_weapons.combatamenities.client.mixins.json",
       "environment": "client"

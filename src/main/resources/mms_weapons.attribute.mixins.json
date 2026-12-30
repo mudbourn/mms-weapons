@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "info.mudbourn.mmsweapons.mixin.attribute",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AttributeRefreshMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
